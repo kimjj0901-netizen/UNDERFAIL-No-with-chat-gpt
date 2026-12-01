@@ -456,7 +456,11 @@
 - 가격·화폐·아이템 효과·판매자 설정은 PROTOTYPE이며 정사로 확정하지 않았다.
 - `npm test`는 Node 내장 테스트 러너의 기본 탐색으로 변경하여 전투 테스트와 세션/인벤토리 테스트를 함께 실행하도록 했다.
 
-### 검증 상태
-- 코드 및 문서를 Git tree에 반영했다.
-- GitHub Actions 결과는 커밋 이후 확인하여 별도 기재한다.
+### 검증 및 수정 이력
+- 첫 전체 테스트에서 새 `GameSession.ts`가 extensionless `prototypeSnackContent` import를 사용해 Node 22의 ESM resolver가 모듈을 찾지 못했다. 기존 테스트를 약화하지 않고 import에 `.ts`를 명시하고 `tsconfig.app.json`에 `allowImportingTsExtensions: true`를 설정했다.
+- 최종 HEAD `a72772d1ed91f323eb9e07a1c4fd0d4668a3f941`의 GitHub Actions push run `46654220075`: completed / success.
+- `npm install`: PASS, 0 vulnerabilities.
+- `npm run build`: PASS (TypeScript + Vite production build).
+- `npm test`: 13 tests / 13 pass / 0 fail (기존 전투 8개 + GameSession/인벤토리 5개).
+- Vite minified JS chunk >500 kB warning은 남아 있으며, 빌드는 성공했지만 실제 초기 로딩 성능은 브라우저에서 검증되지 않았다.
 - 브라우저 직접 플레이/화면 캡처/실제 키 입력: UNVERIFIED.
