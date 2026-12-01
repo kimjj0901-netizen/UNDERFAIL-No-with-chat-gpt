@@ -1,6 +1,6 @@
 # M2B 1.8 — 간식 코너 Vertical Slice
 
-상태: PROTOTYPE 구현 / GitHub Actions 결과 확인 대기 / 브라우저 QA UNVERIFIED.
+상태: PROTOTYPE IMPLEMENTED / AUTOMATED VERIFIED / 브라우저 QA UNVERIFIED.
 
 ## 플레이 흐름
 
@@ -37,6 +37,15 @@
 - 구매 성공 후 잔액/수량 변경.
 - 잔액 부족/가격 오류에서 상태 불변.
 - 기존 전투 테스트와 함께 Node 내장 테스트 러너로 실행.
+
+## 자동 검증 결과 — 2026-12-01
+
+- Commit: `a72772d1ed91f323eb9e07a1c4fd0d4668a3f941`
+- GitHub Actions run `46654220075`: completed / success.
+- `npm run build`: PASS.
+- `npm test`: 13 tests / 13 pass / 0 fail.
+- Vite bundle warning: minified JavaScript chunk exceeds 500 kB. Build remains successful; actual loading performance is not yet browser-verified.
+- An initial test run exposed an extensionless TypeScript import that Node 22 could not resolve. The source import now uses the explicit `.ts` extension and `tsconfig.app.json` enables `allowImportingTsExtensions`; the subsequent full run passed.
 
 ## 브라우저 QA 절차
 
