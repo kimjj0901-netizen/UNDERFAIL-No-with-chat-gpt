@@ -5,9 +5,12 @@ on:
     branches:
       - main
       - feature/milestone-1-vertical-slice
+      - feature/**
+      - rebuild/**
   pull_request:
     branches:
       - main
+      - rebuild/input-and-visual-baseline
 
 jobs:
   build:
@@ -24,5 +27,5 @@ jobs:
         run: npm install
       - name: TypeScript and production build
         run: npm run build
-      - name: Combat logic tests
+      - name: Full Node test suite
         run: npm test
