@@ -1,4 +1,4 @@
-import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent";
+import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
 
 export interface GameSessionState {
   playerName: string;
