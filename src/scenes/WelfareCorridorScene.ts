@@ -191,6 +191,20 @@ export class WelfareCorridorScene extends Phaser.Scene {
         .setDepth(16);
     }
 
+    const snackSign = this.add.graphics().setDepth(11);
+    snackSign.fillStyle(0x142823, 0.94).fillRoundedRect(300, 126, 122, 58, 8);
+    snackSign.lineStyle(2, 0xbba477, 0.9).strokeRoundedRect(300, 126, 122, 58, 8);
+    this.add.text(361, 143, "간식 코너", {
+      fontFamily: "'Noto Serif KR', serif",
+      fontSize: "13px",
+      color: "#ead8ad",
+    }).setOrigin(0.5).setDepth(12);
+    this.add.text(361, 164, "복도 모퉁이", {
+      fontFamily: "'Noto Sans KR', sans-serif",
+      fontSize: "9px",
+      color: "#aebcaf",
+    }).setOrigin(0.5).setDepth(12);
+
     this.add.text(486, 85, "벽면의 표식은 순서를 기억하고 있다.", {
       fontFamily: "'Noto Sans KR', sans-serif",
       fontSize: "11px",
@@ -204,6 +218,7 @@ export class WelfareCorridorScene extends Phaser.Scene {
     const session = GameSession.get();
     this.targets = [
       { id: "return", label: "교육복지반으로 돌아가기", x: 112, y: 410, radius: 66 },
+      { id: "snackCorner", label: "복도 모퉁이 간식 코너", x: 361, y: 205, radius: 62 },
       { id: "phone", label: "도미토리엘에게 전화하기", x: 620, y: 286, radius: 60 },
       ...(!session.proggithubGuideHidden && !session.proggithubTutorialDone
         ? [{ id: "proggithubGuide", label: "안내 프로깃허브", x: 250, y: 260, radius: 62 }]
@@ -274,6 +289,9 @@ export class WelfareCorridorScene extends Phaser.Scene {
         break;
       case "phone":
         this.callDomitoriell();
+        break;
+      case "snackCorner":
+        this.scene.start("SnackCornerScene");
         break;
       case "puzzleHint":
         this.openDialogue("벽의 표식", [

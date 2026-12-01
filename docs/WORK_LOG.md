@@ -438,3 +438,25 @@
 - workflow 내부 런타임 경고를 줄이기 위해 actions/checkout 및 actions/setup-node를 v7로 갱신했다.
 - 프로젝트가 사용하는 Node.js 실행 버전은 계속 22로 유지한다. 액션 내부 런타임 갱신과 프로젝트 실행 버전 변경은 서로 다른 일이다.
 - 이 CI 액션 갱신 커밋 이후의 새 실행은 이 기록 작성 시점에 아직 확인되지 않았으므로 별도 PASS로 주장하지 않는다.
+
+
+## 2026-12-01 — M2B 1.8 간식 코너 수직 단면 구현
+
+### 작업 판단
+- PR #2 `rebuild/input-and-visual-baseline`은 Draft / open 상태로 유지한다.
+- 해당 HEAD의 GitHub Actions에서 의존성 설치, TypeScript/Vite production build, 전투 로직 테스트가 모두 성공했다.
+- M2A의 브라우저 직접 조작·화면·오디오 검증은 미실행이므로 M2A를 COMPLETE로 선언하지 않는다.
+- 브라우저 검증과 독립적으로 구현 가능한 다음 콘텐츠를 별도 브랜치 `feature/m2b-1-8-snack-corner`에서 작업한다. 이 분리는 M2A가 브라우저 검증을 통과했다는 의미가 아니다.
+
+### 구현
+- WelfareCorridorScene에 선택형 간식 코너 진입 표식과 상호작용을 추가.
+- SnackCornerScene에 이동, 바구니 조사, 거미 모양 과자 판매대, 구매/취소 선택, 잔액 부족 처리, 복도 복귀를 연결.
+- GameSession에 최소 inventory 수량 API(add/remove/has)와 원자적 프로토타입 구매, 임시 교환권, 재방문 플래그를 추가.
+- 임시 교환권 8개와 상품 가격 5개를 사용해 구매 성공 후 잔액 부족 경로를 같은 세션에서 확인할 수 있도록 했다.
+- 가격·화폐·아이템 효과·판매자 설정은 PROTOTYPE이며 정사로 확정하지 않았다.
+- `npm test`는 Node 내장 테스트 러너의 기본 탐색으로 변경하여 전투 테스트와 세션/인벤토리 테스트를 함께 실행하도록 했다.
+
+### 검증 상태
+- 코드 및 문서를 Git tree에 반영했다.
+- GitHub Actions 결과는 커밋 이후 확인하여 별도 기재한다.
+- 브라우저 직접 플레이/화면 캡처/실제 키 입력: UNVERIFIED.
