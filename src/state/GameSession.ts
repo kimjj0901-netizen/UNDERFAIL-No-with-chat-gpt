@@ -1,5 +1,7 @@
 import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
 
+export type PaprikaApproach = "help" | "listen" | "ask" | "leave";
+
 export interface GameSessionState {
   playerName: string;
   hp: number;
@@ -37,6 +39,13 @@ export interface GameSessionState {
   domitoriellFightCommandUsed: boolean;
   welfareRoomReturnedAfterDeparture: boolean;
   welfareRoomReturnVisitPending: boolean;
+  /** [PROTOTYPE] Paprika response; not a relationship/affection score. */
+  paprikaIntroduced: boolean;
+  paprikaApproach: PaprikaApproach | null;
+  /** [PROTOTYPE] Home-economics sequence puzzle progress. */
+  homeEconomicsPuzzleStep: number;
+  homeEconomicsPuzzleMistakes: number;
+  homeEconomicsPuzzleSolved: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -75,6 +84,11 @@ const initialState = (): GameSessionState => ({
   domitoriellFightCommandUsed: false,
   welfareRoomReturnedAfterDeparture: false,
   welfareRoomReturnVisitPending: false,
+  paprikaIntroduced: false,
+  paprikaApproach: null,
+  homeEconomicsPuzzleStep: 0,
+  homeEconomicsPuzzleMistakes: 0,
+  homeEconomicsPuzzleSolved: false,
 });
 
 let state = initialState();
@@ -255,5 +269,40 @@ export const GameSession = {
   resolveNerdstablook(friendly: boolean): void {
     state.nerdstablookResolved = true;
     state.nerdstablookFriendly = friendly;
+  },
+
+  /** [PROTOTYPE] Returns true on the first meeting with Paprika in this run. */
+  meetPaprika(): boolean {
+    const firstMeeting = !state.paprikaIntroduced;
+    state.paprikaIntroduced = true;
+    return firstMeeting;
+  },
+
+  /** [PROTOTYPE] Stores the player's approach without inventing an affinity score. */
+  recordPaprikaApproach(approach: PaprikaApproach): void {
+    state.paprikaApproach = approach;
+  },
+
+  /** [PROTOTYPE] A safe ordering puzzle made from abstract preparation markers. */
+  useHomeEconomicsStation(
+    stationId: string,
+  ): "advanced" | "solved" | "incorrect" | "already-solved" | "invalid-station" {
+    const order = ["sort", "balance", "present"] as const;
+    if (!order.includes(stationId as (typeof order)[number])) return "invalid-station";
+    if (state.homeEconomicsPuzzleSolved) return "already-solved";
+
+    const expected = order[state.homeEconomicsPuzzleStep];
+    if (stationId !== expected) {
+      state.homeEconomicsPuzzleMistakes += 1;
+      return "incorrect";
+    }
+
+    state.homeEconomicsPuzzleStep += 1;
+    if (state.homeEconomicsPuzzleStep >= order.length) {
+      state.homeEconomicsPuzzleStep = order.length;
+      state.homeEconomicsPuzzleSolved = true;
+      return "solved";
+    }
+    return "advanced";
   },
 };

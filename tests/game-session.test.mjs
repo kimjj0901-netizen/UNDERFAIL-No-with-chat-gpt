@@ -107,3 +107,41 @@ test("post-departure welfare-room return is shown once and resets on new game", 
   assert.equal(GameSession.get().welfareRoomReturnedAfterDeparture, false);
   assert.equal(GameSession.get().welfareRoomReturnVisitPending, false);
 });
+
+
+test("Paprika first meeting and approach are tracked without a generic relationship score", () => {
+  assert.equal(GameSession.get().paprikaIntroduced, false);
+  assert.equal(GameSession.meetPaprika(), true);
+  assert.equal(GameSession.meetPaprika(), false);
+  GameSession.recordPaprikaApproach("help");
+  assert.equal(GameSession.get().paprikaApproach, "help");
+});
+
+test("home-economics sequence puzzle rejects wrong order and preserves progress", () => {
+  assert.equal(GameSession.useHomeEconomicsStation("balance"), "incorrect");
+  assert.equal(GameSession.get().homeEconomicsPuzzleStep, 0);
+  assert.equal(GameSession.get().homeEconomicsPuzzleMistakes, 1);
+
+  assert.equal(GameSession.useHomeEconomicsStation("sort"), "advanced");
+  assert.equal(GameSession.useHomeEconomicsStation("balance"), "advanced");
+  assert.equal(GameSession.get().homeEconomicsPuzzleStep, 2);
+  assert.equal(GameSession.get().homeEconomicsPuzzleSolved, false);
+
+  assert.equal(GameSession.useHomeEconomicsStation("present"), "solved");
+  assert.equal(GameSession.get().homeEconomicsPuzzleSolved, true);
+  assert.equal(GameSession.useHomeEconomicsStation("sort"), "already-solved");
+  assert.equal(GameSession.useHomeEconomicsStation("unknown"), "invalid-station");
+});
+
+test("new game resets Paprika and home-economics prototype progress", () => {
+  GameSession.meetPaprika();
+  GameSession.recordPaprikaApproach("ask");
+  GameSession.useHomeEconomicsStation("sort");
+  GameSession.startNew("새 플레이어");
+
+  assert.equal(GameSession.get().paprikaIntroduced, false);
+  assert.equal(GameSession.get().paprikaApproach, null);
+  assert.equal(GameSession.get().homeEconomicsPuzzleStep, 0);
+  assert.equal(GameSession.get().homeEconomicsPuzzleMistakes, 0);
+  assert.equal(GameSession.get().homeEconomicsPuzzleSolved, false);
+});

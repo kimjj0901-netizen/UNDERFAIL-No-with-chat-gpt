@@ -3,7 +3,7 @@ import { GameInput } from "../input/GameInput";
 import { GameSession } from "../state/GameSession";
 
 type Target = {
-  id: "sanz" | "specimen" | "return";
+  id: "sanz" | "specimen" | "return" | "homeEconomics";
   label: string;
   x: number;
   y: number;
@@ -37,6 +37,7 @@ export class GeneralClassroomScene extends Phaser.Scene {
       { id: "sanz", label: "기술실 앞의 SANZ", x: 670, y: 276, radius: 88 },
       { id: "specimen", label: "SAN 수지 표본", x: 340, y: 280, radius: 76 },
       { id: "return", label: "교육복지실 쪽으로 돌아가기", x: 86, y: 438, radius: 76 },
+      { id: "homeEconomics", label: "가정실로 들어가기", x: 874, y: 438, radius: 82 },
     ];
     this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(42, 63).setDepth(24);
     this.prompt = this.add.text(480, 480, "", {
@@ -132,6 +133,18 @@ export class GeneralClassroomScene extends Phaser.Scene {
     g.fillStyle(0x314944, 1).fillRoundedRect(39, 370, 90, 142, 4);
     g.fillStyle(0xd3b57a, 1).fillCircle(116, 440, 4);
 
+    // Adjacent home-economics doorway for the next story slice.
+    g.fillStyle(0x1a2828, 1).fillRoundedRect(818, 356, 118, 166, 7);
+    g.lineStyle(3, 0xbba77f, 0.94).strokeRoundedRect(818, 356, 118, 166, 7);
+    g.fillStyle(0x52655e, 1).fillRoundedRect(830, 368, 94, 142, 4);
+    g.fillStyle(0xd9c28e, 1).fillCircle(908, 438, 4);
+    this.add.text(877, 386, "가정실", {
+      fontFamily: "'Noto Serif KR', serif", fontSize: "14px", color: "#f1ead7",
+    }).setOrigin(0.5).setDepth(4);
+    this.add.text(877, 406, "HOME", {
+      fontFamily: "monospace", fontSize: "9px", color: "#d9c28e",
+    }).setOrigin(0.5).setDepth(4);
+
     this.add.text(480, 30, "일반 교실 구역 · 기술실 앞", {
       fontFamily: "'Noto Serif KR', serif", fontSize: "19px", color: "#f0e3c7",
       stroke: "#15272b", strokeThickness: 3,
@@ -155,6 +168,10 @@ export class GeneralClassroomScene extends Phaser.Scene {
   private interact(): void {
     const target = this.nearest;
     if (!target) return;
+    if (target.id === "homeEconomics") {
+      this.scene.start("HomeEconomicsScene");
+      return;
+    }
     if (target.id === "sanz") {
       const first = GameSession.inspect("general-sanz-first");
       this.openDialogue("SANZ · 기술 교사", first
