@@ -29,10 +29,11 @@
 ## 현재 진행 상황
 
 - M0 및 교육복지실 첫 Vertical Slice는 이전 구현 이력으로 보존한다.
-- PR #2 `rebuild/input-and-visual-baseline`에는 공통 입력/UI 기준선과 M2A 박자 먼지 기준 조우가 구현되어 있다.
-- M2A의 TypeScript/Vite production build 및 Node 전투 로직 테스트는 GitHub Actions에서 통과했다.
-- M2A의 실제 브라우저 조작·화면·오디오 검증은 미실행이므로 COMPLETE로 선언하지 않는다.
-- M2B 1.8 간식 코너는 별도 기능 브랜치의 PROTOTYPE 수직 단면으로 개발한다. 이것은 M2A Browser QA를 통과했다는 주장이 아니다.
+- M2A 공통 입력/UI 기준선과 박자 먼지 기준 조우는 2026-12-03 PR #2를 통해 main에 병합되었다.
+- M2B 1.8 간식 코너도 2026-12-03 PR #4를 통해 main에 병합되었다.
+- M2A 및 M2B의 TypeScript/Vite production build와 Node 자동 테스트는 GitHub Actions에서 통과했다.
+- 두 구간 모두 실제 브라우저 조작·화면·오디오 검증은 미완료이므로 Browser QA를 완료로 표시하지 않는다.
+- 과자 가격·화폐·아이템 효과는 PROTOTYPE이며 정사로 확정되지 않았다.
 
 현재 단계와 의존성은 `docs/IMPLEMENTATION_ROADMAP.md`를 기준으로 판단한다. `docs/implementation/REBUILD_PLAN.md`는 과거 리빌드 기록으로 보존하며 최신 전체 로드맵을 대신하지 않는다.
 
@@ -45,8 +46,16 @@
 - 실제 브라우저를 확인하지 않고 Browser PASS를 주장하지 않는다.
 - 일반적인 코드 구조 선택은 스스로 판단한다. 정사·핵심 인물 설정·루트·엔딩·HP 0·SAVE/RESET의 세계관 의미는 임의로 확정하지 않는다.
 - 미승인 가격·화폐·아이템 효과·대사는 PROTOTYPE/PROPOSAL로 분리한다.
-- 의미 있는 단위마다 현재 작업 브랜치에 커밋한다. main 직접 push, 자동 PR 병합, 사용자 변경 삭제는 금지한다.
-- 사용자가 실행할 수 있도록 저장소, 브랜치, HEAD, 커밋, 변경 파일, 테스트 결과, 실행 명령을 실제 값으로 보고한다.
+## 기본 Git 작업 정책 — main 직접 작업
+
+- 이 프로젝트의 기본 작업 브랜치는 `main`이다.
+- 일반적인 구현·수정·문서 작업은 별도 feature 브랜치나 PR을 만들지 않고 `main`에서 직접 진행한다.
+- 작업 시작 시 저장소와 브랜치 상태를 확인하고, main의 최신 변경을 가져온 뒤 작업한다.
+- 기존 사용자 변경이나 미커밋 파일이 있으면 절대 버리거나 강제로 덮어쓰지 않는다. 안전하게 보존하면서 main 기준으로 작업한다.
+- 기능을 실제 구현하고 `npm test`, `npm run build`를 실행한 뒤 의미 있는 단위로 main에 커밋한다.
+- 사용자가 별도로 요청하지 않는 한 PR 생성, feature 브랜치 분기, 브랜치 간 이동을 기본 절차로 만들지 않는다.
+- force push, reset --hard, 사용자 변경 삭제는 금지한다.
+- 사용자가 실행할 수 있도록 Repository / Branch / HEAD / Commit / 변경 파일 / 테스트 결과 / 실행 명령을 실제 값으로 보고한다.
 
 ## 반드시 지킬 미정 항목
 
