@@ -154,7 +154,7 @@ export class ClassroomWingScene extends Phaser.Scene {
     if(GameSession.get().classroomTilePuzzleSolved){this.open("타일 경로",["타일은 이미 안전한 순서로 정렬되어 있다."]);return;}
     const route=[[0,2],[1,2],[1,1],[2,1],[2,0]] as const;
     const step=GameSession.get().classroomTilePuzzleStep;
-    const pos=route[step]??route[0];
+    const pos=route[Math.max(0,step-1)]??route[0];
     this.tileCursorX=pos[0];this.tileCursorY=pos[1];this.tileMode=true;this.player.setVisible(false);
     this.drawTilePuzzle();
   }
@@ -190,8 +190,6 @@ export class ClassroomWingScene extends Phaser.Scene {
     if(!this.controls.justPressed("CONFIRM"))return;
     const result=GameSession.advanceClassroomTile(this.tileCursorX,this.tileCursorY);this.refreshStatus();
     if(result==="advanced"){
-      const route=[[0,2],[1,2],[1,1],[2,1],[2,0]] as const;const pos=route[GameSession.get().classroomTilePuzzleStep];
-      if(pos){this.tileCursorX=pos[0];this.tileCursorY=pos[1];}
       this.drawTilePuzzle();
     }else if(result==="incorrect"){this.tileCursorX=0;this.tileCursorY=2;this.drawTilePuzzle();}
     else if(result==="solved"){this.tileMode=false;this.clearTileObjects();this.player.setVisible(true);this.open("타일 경로",["발판의 빛이 길을 따라 이어진다.","통로 가장자리의 잠금 장치가 해제되었다. [PROTOTYPE]"]);}
