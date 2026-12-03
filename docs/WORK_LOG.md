@@ -464,3 +464,25 @@
 - `npm test`: 13 tests / 13 pass / 0 fail (기존 전투 8개 + GameSession/인벤토리 5개).
 - Vite minified JS chunk >500 kB warning은 남아 있으며, 빌드는 성공했지만 실제 초기 로딩 성능은 브라우저에서 검증되지 않았다.
 - 브라우저 직접 플레이/화면 캡처/실제 키 입력: UNVERIFIED.
+
+
+## 2026-12-03 — main 직접 작업 체계로 전환
+
+### 병합
+- 기본 저장소: `kimjj0901-netizen/UNDERFAIL-No-with-chat-gpt`
+- 기본 브랜치: `main`
+- PR #2 (M2A input/visual baseline): merged, merge commit `55b5fee285f0cd33cdb99000980a9bdc114d765c`.
+- PR #4 (M2B 1.8 snack-corner vertical slice): merged, merge commit `4e8d0a9eef36a92fb3e917e2d3fd44db1fac50b5`.
+- PR #3은 동일한 변경을 기존 중간 브랜치 대상으로 열어둔 중복 Draft였으므로 병합하지 않고 closed 처리했다.
+- main에 M2A와 M2B 변경이 모두 반영되었다.
+
+### 검증 상태
+- M2A의 병합 전 GitHub Actions는 PASS였으나 브라우저 직접 플레이/입력/레이아웃/오디오 QA는 미실행이다.
+- M2B의 main 대상 동일 HEAD Actions: production build PASS, Node 13/13 PASS.
+- 브라우저 QA는 여전히 UNVERIFIED이며 이 로그는 실제 플레이 검증 완료를 의미하지 않는다.
+- 임시 교환권, 시작 잔액, 상품 가격, 아이템 효과 등은 PROTOTYPE으로 유지한다.
+
+### 이후 Git 운영
+- 사용자 요청에 따라 기본 개발 브랜치를 main으로 고정한다.
+- 일반 구현은 feature 브랜치/PR을 생성하지 않고 main에서 직접 진행한다.
+- 기존 사용자 변경을 보호하고 테스트 및 빌드 통과 후 의미 있는 커밋을 남긴다.
