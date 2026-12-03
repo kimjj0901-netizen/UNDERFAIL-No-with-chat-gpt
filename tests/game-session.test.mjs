@@ -145,3 +145,35 @@ test("new game resets Paprika and home-economics prototype progress", () => {
   assert.equal(GameSession.get().homeEconomicsPuzzleMistakes, 0);
   assert.equal(GameSession.get().homeEconomicsPuzzleSolved, false);
 });
+
+
+test("classroom tech puzzle follows power-reflection-resonance and keeps solved state", () => {
+  assert.equal(GameSession.useClassroomTechStation("reflect"), "incorrect");
+  assert.equal(GameSession.get().classroomTechPuzzleStep, 0);
+  assert.equal(GameSession.useClassroomTechStation("power"), "advanced");
+  assert.equal(GameSession.useClassroomTechStation("reflect"), "advanced");
+  assert.equal(GameSession.useClassroomTechStation("resonance"), "solved");
+  assert.equal(GameSession.useClassroomTechStation("power"), "already-solved");
+});
+
+test("paper-ball score is bounded and the reward is one-time", () => {
+  assert.equal(GameSession.recordClassroomPaperBallResult(4), false);
+  assert.equal(GameSession.recordClassroomPaperBallResult(2), true);
+  assert.equal(GameSession.get().classroomPaperBallBestScore, 2);
+  const credits = GameSession.get().prototypeCredits;
+  assert.equal(GameSession.claimClassroomPaperBallReward(), true);
+  assert.equal(GameSession.get().prototypeCredits, credits + 2);
+  assert.equal(GameSession.claimClassroomPaperBallReward(), false);
+});
+
+test("new game resets classroom technology and paper-ball state", () => {
+  GameSession.useClassroomTechStation("power");
+  GameSession.recordClassroomPaperBallResult(3);
+  GameSession.claimClassroomPaperBallReward();
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().classroomTechPuzzleStep, 0);
+  assert.equal(GameSession.get().classroomTechPuzzleSolved, false);
+  assert.equal(GameSession.get().classroomPaperBallBestScore, 0);
+  assert.equal(GameSession.get().classroomPaperBallAttempts, 0);
+  assert.equal(GameSession.get().classroomPaperBallRewardClaimed, false);
+});

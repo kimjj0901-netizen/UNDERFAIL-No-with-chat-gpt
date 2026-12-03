@@ -16,6 +16,7 @@ import { BattleScene } from "./scenes/BattleScene";
 import { PrototypeEndScene } from "./scenes/PrototypeEndScene";
 import { GeneralClassroomScene } from "./scenes/GeneralClassroomScene";
 import { HomeEconomicsScene } from "./scenes/HomeEconomicsScene";
+import { ClassroomWingScene } from "./scenes/ClassroomWingScene";
 import "./style.css";
 
 const config: Phaser.Types.Core.GameConfig = {
@@ -43,6 +44,7 @@ const config: Phaser.Types.Core.GameConfig = {
     PrototypeEndScene,
     GeneralClassroomScene,
     HomeEconomicsScene,
+    ClassroomWingScene,
   ],
   scale: {
     mode: Phaser.Scale.FIT,

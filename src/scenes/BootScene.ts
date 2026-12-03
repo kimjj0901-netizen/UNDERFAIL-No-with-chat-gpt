@@ -29,6 +29,7 @@ export class BootScene extends Phaser.Scene {
     this.load.svg("character-nerdstablook", "/assets/characters/nerdstablook.svg", { width: 180, height: 230 });
     this.load.svg("home-economics-room", "/assets/rooms/home_economics_room.svg", { width: 960, height: 540 });
     this.load.svg("character-paprika-prototype", "/assets/characters/paprika_teacher_prototype.svg", { width: 150, height: 210 });
+    this.load.svg("classroom-wing-room", "/assets/rooms/classroom_wing_room.svg", { width: 960, height: 540 });
     this.load.svg("welfare-timid", "/assets/characters/welfare_timid.svg", { width: 100, height: 120 });
     this.load.svg("welfare-rhythm", "/assets/characters/welfare_rhythm.svg", { width: 110, height: 110 });
     this.load.svg("welfare-prism", "/assets/characters/welfare_prism.svg", { width: 110, height: 110 });

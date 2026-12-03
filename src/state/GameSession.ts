@@ -1,6 +1,7 @@
 import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
 
 export type PaprikaApproach = "help" | "listen" | "ask" | "leave";
+export type ClassroomTechStation = "power" | "reflect" | "resonance";
 
 export interface GameSessionState {
   playerName: string;
@@ -46,6 +47,14 @@ export interface GameSessionState {
   homeEconomicsPuzzleStep: number;
   homeEconomicsPuzzleMistakes: number;
   homeEconomicsPuzzleSolved: boolean;
+  /** [PROTOTYPE] SANZ connection-room puzzle. */
+  classroomTechPuzzleStep: number;
+  classroomTechPuzzleMistakes: number;
+  classroomTechPuzzleSolved: boolean;
+  /** [PROTOTYPE] Paper-ball mini-game. */
+  classroomPaperBallBestScore: number;
+  classroomPaperBallAttempts: number;
+  classroomPaperBallRewardClaimed: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -89,6 +98,12 @@ const initialState = (): GameSessionState => ({
   homeEconomicsPuzzleStep: 0,
   homeEconomicsPuzzleMistakes: 0,
   homeEconomicsPuzzleSolved: false,
+  classroomTechPuzzleStep: 0,
+  classroomTechPuzzleMistakes: 0,
+  classroomTechPuzzleSolved: false,
+  classroomPaperBallBestScore: 0,
+  classroomPaperBallAttempts: 0,
+  classroomPaperBallRewardClaimed: false,
 });
 
 let state = initialState();
@@ -296,7 +311,6 @@ export const GameSession = {
       state.homeEconomicsPuzzleMistakes += 1;
       return "incorrect";
     }
-
     state.homeEconomicsPuzzleStep += 1;
     if (state.homeEconomicsPuzzleStep >= order.length) {
       state.homeEconomicsPuzzleStep = order.length;
@@ -304,5 +318,40 @@ export const GameSession = {
       return "solved";
     }
     return "advanced";
+  },
+
+  /** [PROTOTYPE] Light → reflection → resonance order. */
+  useClassroomTechStation(stationId: string):
+    "advanced" | "solved" | "incorrect" | "already-solved" | "invalid-station" {
+    const order: readonly ClassroomTechStation[] = ["power", "reflect", "resonance"];
+    if (!order.includes(stationId as ClassroomTechStation)) return "invalid-station";
+    if (state.classroomTechPuzzleSolved) return "already-solved";
+    if (stationId !== order[state.classroomTechPuzzleStep]) {
+      state.classroomTechPuzzleMistakes += 1;
+      return "incorrect";
+    }
+    state.classroomTechPuzzleStep += 1;
+    if (state.classroomTechPuzzleStep >= order.length) {
+      state.classroomTechPuzzleStep = order.length;
+      state.classroomTechPuzzleSolved = true;
+      return "solved";
+    }
+    return "advanced";
+  },
+
+  recordClassroomPaperBallResult(score: number): boolean {
+    if (!Number.isSafeInteger(score) || score < 0 || score > 3) return false;
+    state.classroomPaperBallAttempts += 1;
+    state.classroomPaperBallBestScore = Math.max(state.classroomPaperBallBestScore, score);
+    return true;
+  },
+
+  claimClassroomPaperBallReward(): boolean {
+    if (state.classroomPaperBallRewardClaimed || state.classroomPaperBallBestScore < 2) return false;
+    const nextCredits = state.prototypeCredits + 2;
+    if (!Number.isSafeInteger(nextCredits)) return false;
+    state.prototypeCredits = nextCredits;
+    state.classroomPaperBallRewardClaimed = true;
+    return true;
   },
 };

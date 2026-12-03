@@ -7,7 +7,7 @@ import {
 } from "../data/homeEconomicsContent.ts";
 import { GameSession, type PaprikaApproach } from "../state/GameSession";
 
-type TargetId = HomeEconomicsStationId | "paprika" | "hint" | "return";
+type TargetId = HomeEconomicsStationId | "paprika" | "hint" | "return" | "classroomWing";
 type Target = {
   id: TargetId;
   label: string;
@@ -68,6 +68,15 @@ export class HomeEconomicsScene extends Phaser.Scene {
       padding: { x: 5, y: 3 },
     }).setOrigin(0.5).setDepth(19);
 
+    const exitArt = this.add.graphics().setDepth(14);
+    exitArt.fillStyle(0x1a2824, 1).fillRoundedRect(430, 92, 100, 126, 8);
+    exitArt.lineStyle(3, 0xbba77f, 0.95).strokeRoundedRect(430, 92, 100, 126, 8);
+    exitArt.fillStyle(0x52655e, 1).fillRoundedRect(441, 103, 78, 104, 4);
+    exitArt.fillStyle(0xd9c28e, 1).fillCircle(508, 160, 4);
+    this.add.text(480, 72, "연결 복도", {
+      fontFamily: "'Noto Serif KR', serif", fontSize: "12px", color: "#f1ead7",
+    }).setOrigin(0.5).setDepth(15);
+
     this.add.text(480, 28, "가정실 · 실습 준비대", {
       fontFamily: "'Noto Serif KR', serif",
       fontSize: "20px",
@@ -108,6 +117,7 @@ export class HomeEconomicsScene extends Phaser.Scene {
       { id: "paprika", label: "파프리카 선생님", x: 830, y: 362, radius: 96 },
       { id: "hint", label: "실습 안내 카드", x: 118, y: 330, radius: 82 },
       { id: "return", label: "일반 교실 복도로 돌아가기", x: 72, y: 454, radius: 80 },
+      { id: "classroomWing", label: "연결 복도로 나가기", x: 480, y: 178, radius: 74 },
     ];
 
     this.controls = new GameInput(this);
@@ -226,6 +236,18 @@ export class HomeEconomicsScene extends Phaser.Scene {
   private interact(): void {
     const target = this.nearest;
     if (!target) return;
+
+    if (target.id === "classroomWing") {
+      if (!GameSession.get().homeEconomicsPuzzleSolved) {
+        this.openDialogue("잠긴 연결문", [
+          "문 옆의 작은 표식이 아직 희미하게 깜빡인다.",
+          "실습 준비대의 순서를 완성해야 연결 통로가 열린다.",
+        ]);
+      } else {
+        this.scene.start("ClassroomWingScene");
+      }
+      return;
+    }
 
     if (target.id === "return") {
       this.openDialogue("가정실 출입문", [

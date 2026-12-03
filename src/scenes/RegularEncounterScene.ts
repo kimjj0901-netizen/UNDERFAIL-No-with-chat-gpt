@@ -19,12 +19,14 @@ type Bullet = {
   velocityX: number;
   velocityY: number;
 };
-type SceneInput = { enemyId: WelfareRegularEnemyId; withCompanion?: boolean };
+type SceneInput = { enemyId: WelfareRegularEnemyId; withCompanion?: boolean; returnScene?: string; backgroundKey?: string };
 
 const MAIN_OPTIONS = ["FIGHT", "ACT", "ITEM", "MERCY"];
 
 export class RegularEncounterScene extends Phaser.Scene {
   private enemyId: WelfareRegularEnemyId = "timidPeer";
+  private returnScene = "WelfareCorridorScene";
+  private backgroundKey = "welfare-corridor";
   private withCompanion = false;
   private readonly flow = new EncounterFlowController("intro");
   private get mode(): EncounterPhase { return this.flow.phase; }
@@ -72,6 +74,8 @@ export class RegularEncounterScene extends Phaser.Scene {
   init(data: SceneInput): void {
     this.enemyId = data?.enemyId ?? "timidPeer";
     this.withCompanion = Boolean(data?.withCompanion);
+    this.returnScene = data?.returnScene ?? "WelfareCorridorScene";
+    this.backgroundKey = data?.backgroundKey ?? "welfare-corridor";
     this.flow.reset("intro");
     this.menuIndex = 0;
     this.actIndex = 0;
@@ -96,7 +100,7 @@ export class RegularEncounterScene extends Phaser.Scene {
 
   create(): void {
     const enemy = WELFARE_REGULAR_ENCOUNTERS[this.enemyId];
-    this.add.image(480, 270, "welfare-corridor").setDisplaySize(960, 540).setAlpha(0.58);
+    this.add.image(480, 270, this.backgroundKey).setDisplaySize(960, 540).setAlpha(0.58);
     this.add.rectangle(480, 270, 960, 540, 0x07151c, 0.6);
 
     this.add.text(48, 28, "교육복지반 · 일반 조우", {
@@ -795,7 +799,7 @@ export class RegularEncounterScene extends Phaser.Scene {
     const resolvedOutcome = outcome ?? this.pendingOutcome;
     if (resolvedOutcome) GameSession.recordWelfareEncounter(this.enemyId, resolvedOutcome);
     else if (this.withdrawAfterResponse) GameSession.recordWelfareEncounter(this.enemyId, "withdrew");
-    this.scene.start("WelfareCorridorScene");
+    this.scene.start(this.returnScene);
   }
 
   private clearBullets(): void {
