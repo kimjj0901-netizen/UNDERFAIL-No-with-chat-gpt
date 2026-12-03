@@ -61,6 +61,12 @@ export interface GameSessionState {
   paprikaPracticeMistakes: number;
   paprikaPracticeSolved: boolean;
   paprikaFriendshipEventSeen: boolean;
+  reactivePropTouchCount: number;
+  reactivePropCalmed: boolean;
+  classroomTilePuzzleStep: number;
+  classroomTilePuzzleMistakes: number;
+  classroomTilePuzzleSolved: boolean;
+  classroomSecretRoomVisited: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -114,6 +120,12 @@ const initialState = (): GameSessionState => ({
   paprikaPracticeMistakes: 0,
   paprikaPracticeSolved: false,
   paprikaFriendshipEventSeen: false,
+  reactivePropTouchCount: 0,
+  reactivePropCalmed: false,
+  classroomTilePuzzleStep: 0,
+  classroomTilePuzzleMistakes: 0,
+  classroomTilePuzzleSolved: false,
+  classroomSecretRoomVisited: false,
 });
 
 let state = initialState();
@@ -386,6 +398,46 @@ export const GameSession = {
   markPaprikaFriendshipEventSeen(): boolean {
     if (state.paprikaFriendshipEventSeen) return false;
     state.paprikaFriendshipEventSeen = true;
+    return true;
+  },
+
+  recordReactivePropAction(action: "touch" | "pause" | "distance"):
+    "lively" | "overexcited" | "settled" {
+    if (state.reactivePropCalmed) return "settled";
+    if (action === "touch") {
+      state.reactivePropTouchCount = Math.min(3, state.reactivePropTouchCount + 1);
+      return state.reactivePropTouchCount >= 3 ? "overexcited" : "lively";
+    }
+    if (state.reactivePropTouchCount >= 2) {
+      state.reactivePropCalmed = true;
+      return "settled";
+    }
+    return "lively";
+  },
+
+  advanceClassroomTile(x: number, y: number):
+    "advanced" | "solved" | "incorrect" | "already-solved" | "invalid-tile" {
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x > 2 || y < 0 || y > 2) return "invalid-tile";
+    if (state.classroomTilePuzzleSolved) return "already-solved";
+    const route = [[0,2],[1,2],[1,1],[2,1],[2,0]] as const;
+    const expected = route[state.classroomTilePuzzleStep];
+    if (!expected || expected[0] !== x || expected[1] !== y) {
+      state.classroomTilePuzzleMistakes += 1;
+      state.classroomTilePuzzleStep = 0;
+      return "incorrect";
+    }
+    state.classroomTilePuzzleStep += 1;
+    if (state.classroomTilePuzzleStep >= route.length) {
+      state.classroomTilePuzzleStep = route.length;
+      state.classroomTilePuzzleSolved = true;
+      return "solved";
+    }
+    return "advanced";
+  },
+
+  markClassroomSecretRoomVisited(): boolean {
+    if (state.classroomSecretRoomVisited) return false;
+    state.classroomSecretRoomVisited = true;
     return true;
   },
 };

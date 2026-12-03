@@ -211,3 +211,42 @@ test("Paprika encounter is a distinct three-step ACT resolution with a custom pa
   assert.deepEqual(paprika.actOptions.map((act) => act.id), ["recognize", "question", "explain"]);
   assert.equal(paprika.actOptions.every((act) => act.advances), true);
 });
+
+
+test("reactive classroom prop becomes overexcited after repeated touches and settles with space", () => {
+  assert.equal(GameSession.recordReactivePropAction("touch"), "lively");
+  assert.equal(GameSession.recordReactivePropAction("touch"), "lively");
+  assert.equal(GameSession.recordReactivePropAction("touch"), "overexcited");
+  assert.equal(GameSession.recordReactivePropAction("distance"), "settled");
+  assert.equal(GameSession.recordReactivePropAction("touch"), "settled");
+});
+
+test("classroom tile path requires the five-tile route and retries after mistakes", () => {
+  assert.equal(GameSession.advanceClassroomTile(0,2), "advanced");
+  assert.equal(GameSession.advanceClassroomTile(1,1), "incorrect");
+  assert.equal(GameSession.get().classroomTilePuzzleStep,0);
+  assert.equal(GameSession.advanceClassroomTile(0,2), "advanced");
+  assert.equal(GameSession.advanceClassroomTile(1,2), "advanced");
+  assert.equal(GameSession.advanceClassroomTile(1,1), "advanced");
+  assert.equal(GameSession.advanceClassroomTile(2,1), "advanced");
+  assert.equal(GameSession.advanceClassroomTile(2,0), "solved");
+  assert.equal(GameSession.get().classroomTilePuzzleSolved,true);
+});
+
+test("new game resets reactive prop and optional classroom puzzle state", () => {
+  GameSession.recordReactivePropAction("touch");
+  GameSession.advanceClassroomTile(0,2);
+  GameSession.markClassroomSecretRoomVisited();
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().reactivePropTouchCount,0);
+  assert.equal(GameSession.get().reactivePropCalmed,false);
+  assert.equal(GameSession.get().classroomTilePuzzleStep,0);
+  assert.equal(GameSession.get().classroomTilePuzzleSolved,false);
+  assert.equal(GameSession.get().classroomSecretRoomVisited,false);
+});
+
+test("large patrol and secret encounter definitions have distinct patterns", () => {
+  assert.equal(WELFARE_REGULAR_ENCOUNTERS.largePatrol.pattern,"approach");
+  assert.equal(WELFARE_REGULAR_ENCOUNTERS.largePatrol.resolveAt,2);
+  assert.equal(WELFARE_REGULAR_ENCOUNTERS.secretMote.pattern,"secret");
+});

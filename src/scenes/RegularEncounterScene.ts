@@ -708,6 +708,15 @@ export class RegularEncounterScene extends Phaser.Scene {
       const fromTop = index % 2 === 0;
       this.spawnGlyph(x, fromTop ? 228 : 382, (index % 2 === 0 ? 1 : -1) * 34, fromTop ? 118 : -118, 0xd4bd87, 7);
       if (index % 3 === 0) this.spawnGlyph(480, 236, index % 2 === 0 ? -96 : 96, 0, 0x9aafa3, 6);
+    } else if (pattern === "approach") {
+      const y = 246 + (index % 3) * 48;
+      this.spawnGlyph(index % 2 === 0 ? 306 : 654, y, index % 2 === 0 ? 142 : -142, 0, 0xc2aa7d, 8);
+      if (index % 2 === 0) this.spawnGlyph(480, 238 + (index % 3) * 38, 0, 106, 0x8fa99d, 6);
+    } else if (pattern === "secret") {
+      const angle = (index % 6) * (Math.PI / 3);
+      const x = 480 + Math.cos(angle) * 142;
+      const y = 305 + Math.sin(angle) * 52;
+      this.spawnGlyph(x, y, -Math.cos(angle) * 120, -Math.sin(angle) * 82, 0xb9c4b4, 6);
     } else {
       const fromLeft = index % 2 === 0;
       const x = fromLeft ? 302 : 658;

@@ -9,9 +9,11 @@ export type WelfareRegularEnemyId =
   | "watchfulPrism"
   | "lunchSprout"
   | "echoPair"
-  | "paprika";
+  | "paprika"
+  | "largePatrol"
+  | "secretMote";
 
-export type WelfareEnemyPattern = "drift" | "rhythm" | "sweep" | "fall" | "echo" | "cook";
+export type WelfareEnemyPattern = "drift" | "rhythm" | "sweep" | "fall" | "echo" | "cook" | "approach" | "secret";
 export type WelfareEncounterOutcome = "peaceful" | "withdrew";
 
 export interface WelfareActOption {
@@ -180,6 +182,33 @@ export const WELFARE_REGULAR_ENCOUNTERS: Record<WelfareRegularEnemyId, WelfareEn
     attackHint: "색이 다른 원형 표식이 차례로 움직인다. 겹치지 않는 틈을 찾아 이동하자.",
     patternDurationMs: 3000,
     patternIntervalMs: 480,
+  },
+  largePatrol: {
+    id: "largePatrol",
+    name: "큰 순찰자", textureKey: "welfare-prism",
+    intro: ["큰 순찰자는 복도를 지키라는 지시를 받은 채 길을 막고 있다.", "그는 가까이 다가오는 움직임을 경계하지만, 당신의 태도를 살피고 있다."],
+    fightResponses: ["큰 순찰자는 거리를 유지하며 복도의 폭을 재어 본다.", "그의 시선은 당신의 걸음 속도를 따라 움직인다.", "큰 순찰자는 지시를 잠시 멈추고 한쪽으로 물러난다."],
+    actOptions: [
+      {id:"approachSlowly",label:"천천히 다가간다",response:"당신이 속도를 낮추자 순찰자는 경계를 조금 푼다.",repeatResponse:"큰 순찰자는 당신의 걸음이 일정하다는 사실을 알아차린다.",advances:true},
+      {id:"respectSpace",label:"거리를 존중한다",response:"당신이 적당한 거리를 남기자 순찰자는 길을 가로막지 않는다.",repeatResponse:"순찰자는 더 이상 거리를 넓히지 않아도 된다는 듯 고개를 끄덕인다.",advances:true},
+      {id:"askOwnChoice",label:"스스로 선택한 일인지 묻는다",response:"순찰자는 잠시 멈춰 자신이 왜 이곳에 서 있는지 생각한다.",repeatResponse:"그는 지시와 자기 생각이 항상 같지는 않다고 말한다.",advances:true},
+    ],
+    pattern:"approach",resolveAt:2,mercyReady:"큰 순찰자는 당신이 자신의 공간을 존중했다는 것을 이해했다.",
+    peacefulExit:["큰 순찰자는 복도 옆으로 비켜선다.","“이 길은 지나가도 괜찮아.”"],withdrewExit:["큰 순찰자는 더 대화를 이어가지 않고 벽 쪽으로 물러난다."],
+    attackHint:"양쪽에서 천천히 좁혀 오는 빛의 선 사이에 빈 공간이 생긴다.",patternDurationMs:3000,patternIntervalMs:560,
+  },
+  secretMote: {
+    id:"secretMote",name:"숨은 메아리",textureKey:"welfare-echo",
+    intro:["비밀 문 안쪽에서 작은 메아리 빛이 모습을 드러낸다.","그것은 공격하려는 듯하기보다, 누군가 자신의 말을 들어 주길 기다리는 것 같다."],
+    fightResponses:["메아리 빛은 소리를 접어 작은 원 안에 숨긴다.","울림이 겹치며 주변의 빛이 잠깐 흔들린다.","숨은 메아리는 작게 빛나며 벽 쪽으로 물러선다."],
+    actOptions:[
+      {id:"listen",label:"조용히 귀 기울인다",response:"메아리는 벽 안쪽에 남은 오래된 안내 방송의 일부를 들려준다.",repeatResponse:"이번에는 문장 끝까지 소리를 이어 준다.",advances:true},
+      {id:"answer",label:"들었다고 답한다",response:"메아리는 누군가 대답해 준 것이 기쁜 듯 빛을 키운다.",repeatResponse:"메아리는 더 이상 같은 말을 반복하지 않는다.",advances:true},
+      {id:"wait",label:"대답을 기다린다",response:"메아리는 스스로 말을 마치고 조용해진다.",repeatResponse:"빛무리는 잠시 쉰 뒤 편안하게 흔들린다.",advances:true},
+    ],
+    pattern:"secret",resolveAt:2,mercyReady:"메아리는 이제 자신의 이야기를 전할 수 있게 되었다.",
+    peacefulExit:["숨은 메아리는 오래된 학교의 작은 이야기를 남긴다.","벽 안쪽의 통로가 조용히 열린다."],withdrewExit:["메아리는 소리를 접고 비밀 공간 안쪽으로 사라진다."],
+    attackHint:"작은 빛이 둥근 궤도를 그리며 번갈아 움직인다.",patternDurationMs:2800,patternIntervalMs:500,
   },
   echoPair: {
     id: "echoPair",

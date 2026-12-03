@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { GameInput } from "../input/GameInput";
 import { GameSession } from "../state/GameSession";
 
-type TargetId = "solo" | "pair" | "power" | "reflect" | "resonance" | "note" | "paper" | "snack" | "return";
+type TargetId = "solo" | "pair" | "power" | "reflect" | "resonance" | "note" | "paper" | "snack" | "return" | "reactiveProp" | "largePatrol" | "tilePath" | "secretDoor";
 type Target = {id:TargetId;label:string;x:number;y:number;radius:number};
 type Dialogue = {speaker:string;lines:readonly string[];page:number;choices?:readonly string[];choiceIndex:number;onChoice?:(index:number)=>void};
 const TECH = [
@@ -17,6 +17,9 @@ export class ClassroomWingScene extends Phaser.Scene {
   private targets:Target[]=[]; private nearest?:Target; private dialogue?:Dialogue;
   private dialogueObjects:Phaser.GameObjects.GameObject[]=[];
   private miniActive=false; private miniObjects:Phaser.GameObjects.GameObject[]=[];
+  private tileMode=false; private tileObjects:Phaser.GameObjects.GameObject[]=[];
+  private tileCursorX=0; private tileCursorY=2; private tileCursor?:Phaser.GameObjects.Rectangle;
+  private propBody?:Phaser.GameObjects.Arc;
   private marker?:Phaser.GameObjects.Rectangle; private miniInfo?:Phaser.GameObjects.Text;
   private position=0; private direction=1; private round=0; private score=0;
 
@@ -38,6 +41,10 @@ export class ClassroomWingScene extends Phaser.Scene {
       {id:"paper",label:"종이 공 굴리기",x:820,y:454,radius:85},
       {id:"snack",label:"간이 간식 판매대",x:842,y:170,radius:82},
       {id:"return",label:"가정실로 돌아가기",x:72,y:454,radius:78},
+      {id:"reactiveProp",label:"과하게 반응하는 교구",x:470,y:370,radius:82},
+      {id:"largePatrol",label:"큰 순찰자",x:760,y:370,radius:86},
+      {id:"tilePath",label:"색이 바뀌는 타일 경로",x:480,y:275,radius:76},
+      {id:"secretDoor",label:"벽 가장자리의 작은 문",x:900,y:282,radius:70},
     ];
     this.controls=new GameInput(this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.clearDialogue();this.clearMini();});
@@ -52,6 +59,7 @@ export class ClassroomWingScene extends Phaser.Scene {
 
   update(_time:number,delta:number):void{
     if(this.dialogue){this.handleDialogue();return;}
+    if(this.tileMode){this.updateTilePuzzle();return;}
     if(this.miniActive){this.updateMini(delta);return;}
     const speed=184*Math.min(delta,40)/1000;let dx=0;let dy=0;
     if(this.controls.isDown("LEFT"))dx-=1;if(this.controls.isDown("RIGHT"))dx+=1;
@@ -72,13 +80,19 @@ export class ClassroomWingScene extends Phaser.Scene {
     this.add.text(860,170,"간식",{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"12px",color:"#e5d6b5"}).setOrigin(0.5).setDepth(10);
     this.add.image(310,330,"welfare-prism").setDisplaySize(62,62).setAlpha(0.86).setDepth(13);
     this.add.image(650,330,"welfare-echo").setDisplaySize(78,62).setAlpha(0.86).setDepth(13);
+    this.propBody=this.add.circle(470,356,22,0xb5a078,0.96).setStrokeStyle(3,0xe3d2aa,0.9).setDepth(15);
+    this.add.circle(463,351,3,0x263b35,1).setDepth(16);
+    this.add.circle(477,351,3,0x263b35,1).setDepth(16);
+    this.add.text(470,394,"반응형 교구",{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"10px",color:"#f1ead7"}).setOrigin(0.5).setDepth(17);
+    this.add.rectangle(900,280,28,94,0x182629,0.98).setStrokeStyle(2,0xbba77f,0.86).setDepth(11);
+    this.add.text(900,230,"?",{fontFamily:"serif",fontSize:"20px",color:"#d9c28e"}).setOrigin(0.5).setDepth(12);
     this.add.text(480,30,"일반 교실 · 연결 복도",{fontFamily:"'Noto Serif KR', serif",fontSize:"20px",color:"#f1ead7",stroke:"#14252a",strokeThickness:4}).setOrigin(0.5).setDepth(32);
     this.add.text(480,522,"이동: 방향키 / WASD · 조사: E / Z / ENTER",{fontFamily:"monospace",fontSize:"10px",color:"#b8c1b2"}).setOrigin(0.5).setDepth(40);
   }
 
   private refreshStatus():void{
     const s=GameSession.get();const encounters=s.welfareEncounterResults;
-    this.status.setText(`SANZ 장치 ${s.classroomTechPuzzleStep}/3 · 순찰 ${Number(Boolean(encounters.watchfulPrism))+Number(Boolean(encounters.echoPair))}/2 · 종이 공 최고 ${s.classroomPaperBallBestScore}/3`);
+    this.status.setText(`SANZ 장치 ${s.classroomTechPuzzleStep}/3 · 순찰 ${Number(Boolean(encounters.watchfulPrism))+Number(Boolean(encounters.echoPair))+Number(Boolean(encounters.largePatrol))}/3 · 타일 ${s.classroomTilePuzzleStep}/5 · 종이 공 ${s.classroomPaperBallBestScore}/3`);
   }
   private updateNearest():void{
     let best=Infinity;let nearest:Target|undefined;
@@ -89,6 +103,23 @@ export class ClassroomWingScene extends Phaser.Scene {
   private interact():void{
     const t=this.nearest;if(!t)return;
     if(t.id==="return"){this.open("가정실 방향",["가정실로 돌아갈 수 있다. 복도에서 해결한 일은 이번 실행 동안 유지된다."],["돌아간다","조금 더 둘러본다"],c=>{if(c===0)this.scene.start("HomeEconomicsScene");});return;}
+    if(t.id==="reactiveProp"){this.interactReactiveProp();return;}
+    if(t.id==="largePatrol"){
+      const previous=GameSession.get().welfareEncounterResults.largePatrol;
+      if(previous){this.open("큰 순찰자",previous==="peaceful"?["큰 순찰자는 길을 비켜 둔 채 고개를 끄덕인다."]:["큰 순찰자는 아직 혼자 생각할 시간이 필요한 듯하다."]);return;}
+      this.scene.start("RegularEncounterScene",{enemyId:"largePatrol",returnScene:"ClassroomWingScene",backgroundKey:"classroom-wing-room"});return;
+    }
+    if(t.id==="tilePath"){this.startTilePuzzle();return;}
+    if(t.id==="secretDoor"){
+      const outcome=GameSession.get().welfareEncounterResults.secretMote;
+      if(outcome){this.open("숨겨진 문",outcome==="peaceful"?["메아리는 오래된 학교의 짧은 안내 방송을 들려주었다."]:["메아리는 더 안쪽에서 조용히 빛나고 있다."]);return;}
+      this.open("숨겨진 문",["벽 가장자리의 얇은 선이 문처럼 벌어진다.","안쪽에서 작은 목소리가 들린다. [PROTOTYPE]"],["조용히 안으로 들어간다","문을 닫는다"],choice=>{
+        if(choice===0){
+          GameSession.markClassroomSecretRoomVisited();
+          this.scene.start("RegularEncounterScene",{enemyId:"secretMote",returnScene:"ClassroomWingScene",backgroundKey:"classroom-wing-room"});
+        }
+      });return;
+    }
     if(t.id==="solo"||t.id==="pair"){
       const enemyId=t.id==="solo"?"watchfulPrism":"echoPair";const previous=GameSession.get().welfareEncounterResults[enemyId];
       if(previous){this.open("복도 순찰",previous==="peaceful"?["이전 대화 이후 순찰 학생은 한결 느긋해졌다.","당신이 지나갈 수 있도록 옆으로 비켜선다."]:["순찰 학생은 아직 거리를 둔다.","지금은 더 가까이 다가가려 하지 않는다."]);return;}
@@ -99,6 +130,73 @@ export class ClassroomWingScene extends Phaser.Scene {
     if(t.id==="paper"){this.open("종이 공 굴리기",["작은 종이 공을 굴려 표시된 구역 안에 멈추게 하는 놀이인 듯하다.","움직이는 표식이 금색 구역에 들어왔을 때 확정하면 점수를 얻는다.","세 번 시도하고, 두 번 이상 성공하면 작은 보상이 있다. [PROTOTYPE]"],["참여한다","규칙을 다시 듣는다","그만둔다"],c=>{if(c===0)this.startMini();else if(c===1)this.open("종이 공 굴리기",["표식이 움직이는 동안 확정한다.","세 번의 시도가 끝나면 결과가 기록된다."],["시작한다","그만둔다"],v=>{if(v===0)this.startMini();});});return;}
     if(t.id==="snack"){const s=GameSession.get();this.open("간이 간식 판매대",[`임시 교환권: ${s.prototypeCredits}개 · 작은 간식: ${s.inventory.classroomSnack??0}개`,"작은 간식 한 개는 임시 교환권 2개다. [PROTOTYPE]"],["작은 간식 구매","돌아가기"],c=>{if(c!==0)return;const result=GameSession.purchasePrototypeItem("classroomSnack",2);this.open("간이 간식 판매대",[result==="purchased"?"작은 간식 한 개를 받았다.":result==="insufficient-funds"?"임시 교환권이 부족하다. 소지품과 잔액은 그대로다.":"지금은 구매할 수 없다."]);});}
   }
+
+  private interactReactiveProp():void{
+    const state=GameSession.get();
+    if(state.reactivePropCalmed){this.open("반응형 교구",["교구는 이제 조용히 제자리에 앉아 있다."]);return;}
+    this.open("반응형 교구",[
+      state.reactivePropTouchCount===0?"작은 교구는 손길을 기다리는 듯 몸을 살짝 기울인다.":state.reactivePropTouchCount>=3?"교구는 너무 신이 나서 제자리에서 통통 튄다. 잠깐 쉬게 해 주자.":"교구는 조금 더 크게 흔들리며 반응한다.",
+      "어떻게 할까?"
+    ],["살짝 쓰다듬는다","멈추고 기다린다","거리를 둔다"],choice=>{
+      const action=choice===0?"touch":choice===1?"pause":"distance";
+      const result=GameSession.recordReactivePropAction(action);
+      if(this.propBody)this.tweens.add({targets:this.propBody,scaleX:result==="overexcited"?1.7:1.2,scaleY:result==="overexcited"?0.7:0.9,yoyo:true,repeat:result==="overexcited"?3:1,duration:130,ease:"Sine.InOut"});
+      this.refreshStatus();
+      this.open("반응형 교구",result==="overexcited"
+        ?["교구가 신나게 흔들리다가 잠깐 멈춘다.","이제 그만 쓰다듬고 진정할 시간을 주자."]
+        :result==="settled"
+          ?["당신이 거리를 두자 교구는 천천히 움직임을 멈춘다.","작은 표시등이 한 번 반짝이고 조용해졌다."]
+          :["교구는 손길에 기분 좋게 반응한다.","너무 오래 계속하면 더 크게 반응할지도 모른다."]);
+    });
+  }
+
+  private startTilePuzzle():void{
+    if(GameSession.get().classroomTilePuzzleSolved){this.open("타일 경로",["타일은 이미 안전한 순서로 정렬되어 있다."]);return;}
+    const route=[[0,2],[1,2],[1,1],[2,1],[2,0]] as const;
+    const step=GameSession.get().classroomTilePuzzleStep;
+    const pos=route[step]??route[0];
+    this.tileCursorX=pos[0];this.tileCursorY=pos[1];this.tileMode=true;this.player.setVisible(false);
+    this.drawTilePuzzle();
+  }
+
+  private drawTilePuzzle():void{
+    this.clearTileObjects();
+    const panel=this.add.rectangle(480,292,520,370,0x0a171b,0.98).setStrokeStyle(2,0xc5b184,0.98).setDepth(70);
+    const title=this.add.text(480,128,"타일 경로 퍼즐 · [PROTOTYPE]",{fontFamily:"'Noto Serif KR', serif",fontSize:"16px",color:"#f1ead7"}).setOrigin(0.5).setDepth(71);
+    const detail=GameSession.get().classroomTilePuzzleMistakes>=2
+      ?"힌트: 왼쪽 아래에서 시작해 오른쪽으로, 위로, 오른쪽으로, 다시 위로 이동한다."
+      :"방향키로 타일을 옮기고 Z / ENTER로 발판을 확인하자.";
+    const help=this.add.text(480,162,detail,{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"12px",color:"#c9d1c3",wordWrap:{width:440},align:"center"}).setOrigin(0.5).setDepth(71);
+    this.tileObjects.push(panel,title,help);
+    for(let y=0;y<3;y++)for(let x=0;x<3;x++){
+      const tile=this.add.rectangle(370+x*110,220+y*90,78,62,(x+y)%2===0?0x455c55:0x344b48,1).setStrokeStyle(2,0x95a493,0.8).setDepth(72);
+      this.tileObjects.push(tile);
+      this.tileObjects.push(this.add.text(tile.x,tile.y,["◇","○","△"][(x+y)%3],{fontFamily:"serif",fontSize:"20px",color:"#d9c89e"}).setOrigin(0.5).setDepth(73));
+    }
+    this.tileCursor=this.add.rectangle(370+this.tileCursorX*110,220+this.tileCursorY*90,86,70,0x000000,0).setStrokeStyle(3,0xf0d28f,1).setDepth(74);
+    this.tileObjects.push(this.tileCursor);
+    this.tileObjects.push(this.add.text(480,368,`확인한 발판: ${GameSession.get().classroomTilePuzzleStep}/5 · 실패: ${GameSession.get().classroomTilePuzzleMistakes}`,{fontFamily:"monospace",fontSize:"11px",color:"#e4d4b1"}).setOrigin(0.5).setDepth(73));
+    this.tileObjects.push(this.add.text(480,410,"X / SHIFT 취소",{fontFamily:"monospace",fontSize:"10px",color:"#aeb9aa"}).setOrigin(0.5).setDepth(73));
+  }
+
+  private updateTilePuzzle():void{
+    let moved=false;
+    if(this.controls.justPressed("LEFT")){this.tileCursorX=Math.max(0,this.tileCursorX-1);moved=true;}
+    else if(this.controls.justPressed("RIGHT")){this.tileCursorX=Math.min(2,this.tileCursorX+1);moved=true;}
+    else if(this.controls.justPressed("UP")){this.tileCursorY=Math.max(0,this.tileCursorY-1);moved=true;}
+    else if(this.controls.justPressed("DOWN")){this.tileCursorY=Math.min(2,this.tileCursorY+1);moved=true;}
+    if(moved){this.tileCursor?.setPosition(370+this.tileCursorX*110,220+this.tileCursorY*90);return;}
+    if(this.controls.justPressed("CANCEL")){this.tileMode=false;this.clearTileObjects();this.player.setVisible(true);return;}
+    if(!this.controls.justPressed("CONFIRM"))return;
+    const result=GameSession.advanceClassroomTile(this.tileCursorX,this.tileCursorY);this.refreshStatus();
+    if(result==="advanced"){
+      const route=[[0,2],[1,2],[1,1],[2,1],[2,0]] as const;const pos=route[GameSession.get().classroomTilePuzzleStep];
+      if(pos){this.tileCursorX=pos[0];this.tileCursorY=pos[1];}
+      this.drawTilePuzzle();
+    }else if(result==="incorrect"){this.tileCursorX=0;this.tileCursorY=2;this.drawTilePuzzle();}
+    else if(result==="solved"){this.tileMode=false;this.clearTileObjects();this.player.setVisible(true);this.open("타일 경로",["발판의 빛이 길을 따라 이어진다.","통로 가장자리의 잠금 장치가 해제되었다. [PROTOTYPE]"]);}
+  }
+  private clearTileObjects():void{for(const o of this.tileObjects)o.destroy();this.tileObjects=[];this.tileCursor=undefined;}
 
   private useTech(id:"power"|"reflect"|"resonance"):void{
     const station=TECH.find(t=>t.station===id);if(!station)return;
