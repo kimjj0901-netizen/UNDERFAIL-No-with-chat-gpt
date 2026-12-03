@@ -9,6 +9,7 @@ import { RoomScene } from "./scenes/RoomScene";
 import { SecondRankEncounterScene } from "./scenes/SecondRankEncounterScene";
 import { WelfareCorridorScene } from "./scenes/WelfareCorridorScene";
 import { SnackCornerScene } from "./scenes/SnackCornerScene";
+import { DomitoriellLivingSpaceScene } from "./scenes/DomitoriellLivingSpaceScene";
 import { RegularEncounterScene } from "./scenes/RegularEncounterScene";
 import { NerdstablookEncounterScene } from "./scenes/NerdstablookEncounterScene";
 import { BattleScene } from "./scenes/BattleScene";
@@ -33,6 +34,7 @@ const config: Phaser.Types.Core.GameConfig = {
     SecondRankEncounterScene,
     WelfareCorridorScene,
     SnackCornerScene,
+    DomitoriellLivingSpaceScene,
     RegularEncounterScene,
     NerdstablookEncounterScene,
     BattleScene,

@@ -49,6 +49,9 @@ export class RoomScene extends Phaser.Scene {
         ? [{ id: "proggithub", label: "프로깃허브", x: 728, y: 270, radius: 78 }]
         : []),
       { id: "phone", label: "도미토리엘의 전화", x: 842, y: 255, radius: 58 },
+      ...(session.prototypeSnackStandVisited && !session.domitoriellPeaceResolved
+        ? [{ id: "livingSpace", label: "도미토리엘의 생활 공간", x: 855, y: 382, radius: 82 }]
+        : []),
       ...(session.proggithubTutorialDone && !session.secondRankFled
         ? [{ id: "second", label: "전교 2등", x: 205, y: 246, radius: 76 }]
         : []),
@@ -79,6 +82,11 @@ export class RoomScene extends Phaser.Scene {
       session.bullyRescued = false;
     } else if (GameSession.consumeDomitoriellFollowUp()) {
       this.openDialogue("도미토리엘", [...WELFARE_EVENTS.secondRankEncounter.domitoriellAfter]);
+    } else if (session.domitoriellPeaceResolved) {
+      this.openDialogue("도미토리엘", [
+        "다시 왔구나. 바깥에서 네가 어떤 선택을 하든, 이곳에서 쉬어 가도 괜찮단다.",
+        "네가 스스로 선택한 길을 잊지 말렴.",
+      ]);
     }
   }
 
@@ -152,6 +160,20 @@ export class RoomScene extends Phaser.Scene {
     this.add.image(842, 255, "welfare-phone")
       .setDisplaySize(34, 46)
       .setDepth(13);
+
+    if (GameSession.get().prototypeSnackStandVisited && !GameSession.get().domitoriellPeaceResolved) {
+      const door = this.add.graphics().setDepth(12);
+      door.fillStyle(0x1c342e, 0.98).fillRoundedRect(814, 326, 82, 112, 5);
+      door.lineStyle(2, 0xc5ad7d, 0.95).strokeRoundedRect(814, 326, 82, 112, 5);
+      door.fillStyle(0xd4bd87, 1).fillCircle(880, 381, 4);
+      this.add.text(855, 452, "생활 공간", {
+        fontFamily: "'Noto Sans KR', sans-serif",
+        fontSize: "10px",
+        color: "#e4d4ae",
+        backgroundColor: "#142722",
+        padding: { x: 5, y: 3 },
+      }).setOrigin(0.5).setDepth(13);
+    }
     if (!GameSession.get().secondRankFled) {
       this.secondRankSprite = this.add.image(205, 251, "character-second-rank")
         .setDisplaySize(58, 82)
@@ -235,10 +257,20 @@ export class RoomScene extends Phaser.Scene {
 
     switch (target.id) {
       case "domitoriell":
-        this.openDialogue("도미토리엘", [
-          "괜찮니? 조금 전에는 정말 놀랐겠구나.",
-          "천천히 둘러보렴. 여기 있는 것들은 네가 직접 살펴보고 결정해도 괜찮단다.",
-        ], ["첫 퍼즐을 알려 주세요.", "불리에 대해 물어본다.", "혼자 둘러볼게요."]);
+        if (GameSession.get().domitoriellPeaceResolved) {
+          this.openDialogue("도미토리엘", [
+            "돌아왔구나. 네가 걸어온 길은 네가 가장 잘 알고 있겠지.",
+            "여기는 언제든 잠시 숨을 고를 수 있는 곳이란다.",
+          ]);
+        } else {
+          this.openDialogue("도미토리엘", [
+            "괜찮니? 조금 전에는 정말 놀랐겠구나.",
+            "천천히 둘러보렴. 여기 있는 것들은 네가 직접 살펴보고 결정해도 괜찮단다.",
+          ], ["첫 퍼즐을 알려 주세요.", "불리에 대해 물어본다.", "혼자 둘러볼게요."]);
+        }
+        break;
+      case "livingSpace":
+        this.scene.start("DomitoriellLivingSpaceScene");
         break;
       case "puzzle":
         this.runPuzzle();

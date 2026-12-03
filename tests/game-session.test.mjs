@@ -71,3 +71,26 @@ test("invalid purchase input does not mutate session state", () => {
   assert.equal(GameSession.get().prototypeCredits, creditsBefore);
   assert.deepEqual(GameSession.get().inventory, {});
 });
+
+
+test("Domitoriell living space tracks first visit and restores missing HP once", () => {
+  assert.equal(GameSession.enterDomitoriellLivingSpace(), true);
+  assert.equal(GameSession.enterDomitoriellLivingSpace(), false);
+
+  GameSession.get().hp = 5;
+  assert.equal(GameSession.restAtDomitoriellLivingSpace(), 7);
+  assert.equal(GameSession.get().hp, GameSession.get().maxHp);
+  assert.equal(GameSession.get().domitoriellLivingSpaceRested, true);
+  assert.equal(GameSession.restAtDomitoriellLivingSpace(), 0);
+});
+
+test("new game resets living-space and confrontation prototype flags", () => {
+  GameSession.enterDomitoriellLivingSpace();
+  GameSession.restAtDomitoriellLivingSpace();
+  GameSession.markDomitoriellFightCommandUsed();
+
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().domitoriellLivingSpaceVisited, false);
+  assert.equal(GameSession.get().domitoriellLivingSpaceRested, false);
+  assert.equal(GameSession.get().domitoriellFightCommandUsed, false);
+});

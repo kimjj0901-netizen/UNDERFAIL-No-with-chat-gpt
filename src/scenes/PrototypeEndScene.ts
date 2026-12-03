@@ -7,51 +7,82 @@ export class PrototypeEndScene extends Phaser.Scene {
   }
 
   create(): void {
+    const session = GameSession.get();
     this.cameras.main.setBackgroundColor("#10171b");
-    const g = this.add.graphics();
-    g.fillStyle(0x1e2c30, 1).fillRect(54, 48, 852, 444);
-    g.lineStyle(2, 0xb6a77a, 0.95).strokeRect(54, 48, 852, 444);
-    g.lineStyle(1, 0x60746c, 0.8).strokeRect(66, 60, 828, 420);
-    g.fillStyle(0xd2bd8c, 0.16).fillCircle(480, 175, 90);
+    const frame = this.add.graphics();
+    frame.fillStyle(0x1e2c30, 1).fillRoundedRect(54, 42, 852, 456, 10);
+    frame.lineStyle(2, 0xb6a77a, 0.95).strokeRoundedRect(54, 42, 852, 456, 10);
+    frame.lineStyle(1, 0x60746c, 0.8).strokeRoundedRect(66, 54, 828, 432, 7);
+    frame.fillStyle(0xd2bd8c, 0.13).fillCircle(480, 157, 92);
 
-    this.add.text(480, 126, "첫 번째 문을 지나왔다", {
-      fontFamily: "serif",
-      fontSize: "34px",
+    this.add.text(480, 86, "교육복지실 밖에서", {
+      fontFamily: "'Noto Serif KR', serif",
+      fontSize: "30px",
       color: "#f1ead7",
     }).setOrigin(0.5);
-
-    this.add.text(480, 184, GameSession.get().playerName + "의 첫 선택이 기록되었다.", {
-      fontFamily: "serif",
-      fontSize: "22px",
+    this.add.text(480, 124, session.playerName + "은(는) 스스로 선택한 길로 한 걸음 나아갔다.", {
+      fontFamily: "'Noto Sans KR', sans-serif",
+      fontSize: "14px",
       color: "#d4c69f",
     }).setOrigin(0.5);
+    this.add.image(480, 220, "character-bully").setDisplaySize(92, 124).setDepth(10);
 
-    this.add.text(480, 274, "도미토리엘은 걱정스러운 눈으로 당신을 바라보다가,\n천천히 문 옆으로 비켜섰다.", {
-      fontFamily: "sans-serif",
-      fontSize: "18px",
-      color: "#bdc8bd",
+    const reaction = session.domitoriellFightCommandUsed
+      ? [
+          "불리: 선생님한테까지 맞서다니. 생각보다 쉽게 물러서지는 않네.",
+          "불리: 뭐, 네가 어떤 길을 택했는지는 이제 네 몫이겠지.",
+        ]
+      : [
+          "불리: 정말 말로 끝까지 설득한 거야?",
+          "불리: 생각보다 고집이 세구나. 그 선생님도 결국 네 선택을 인정했네.",
+        ];
+    this.add.text(480, 312, "불리", {
+      fontFamily: "'Noto Sans KR', sans-serif",
+      fontSize: "13px",
+      color: "#e5cb8b",
+      backgroundColor: "#273b3b",
+      padding: { x: 8, y: 4 },
+    }).setOrigin(0.5);
+    this.add.text(480, 360, reaction.join("\n"), {
+      fontFamily: "'Noto Sans KR', sans-serif",
+      fontSize: "15px",
+      color: "#e9e4d4",
       align: "center",
-      lineSpacing: 10,
+      wordWrap: { width: 690 },
+      lineSpacing: 8,
     }).setOrigin(0.5);
 
-    this.add.text(480, 364, "이후의 이야기는 다음 제작 단계에서 이어집니다.", {
-      fontFamily: "sans-serif",
-      fontSize: "16px",
-      color: "#91a39a",
-    }).setOrigin(0.5);
+    this.add.text(480, 420,
+      "휴식: " + (session.domitoriellLivingSpaceRested ? "생활 공간에서 쉬었다" : "쉬지 않았다") +
+      "     ·     FIGHT 선택: " + (session.domitoriellFightCommandUsed ? "있음" : "없음"),
+      {
+        fontFamily: "monospace",
+        fontSize: "10px",
+        color: "#9eafa3",
+        align: "center",
+      },
+    ).setOrigin(0.5);
 
-    const restart = this.add.text(480, 430, "[ R 키로 타이틀로 돌아가기 ]", {
+    const returnText = this.add.text(300, 462, "[ Z / ENTER · 교육복지실로 돌아가기 ]", {
       fontFamily: "monospace",
-      fontSize: "16px",
+      fontSize: "12px",
       color: "#e3c77f",
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-    restart.on("pointerdown", () => this.scene.start("TitleScene"));
-    this.input.keyboard?.once("keydown-R", () => this.scene.start("TitleScene"));
-
-    this.add.text(480, 476, "PROTOTYPE END · 임시 종료 지점 / 정식 엔딩 아님", {
+    returnText.on("pointerdown", () => this.scene.start("RoomScene"));
+    const titleText = this.add.text(700, 462, "[ R · 타이틀 ]", {
       fontFamily: "monospace",
-      fontSize: "11px",
-      color: "#7f9288",
+      fontSize: "12px",
+      color: "#a8b8aa",
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    titleText.on("pointerdown", () => this.scene.start("TitleScene"));
+
+    this.add.text(480, 490, "1.9–1.14 PLAYABLE PROTOTYPE · 다음 지역/정식 엔딩은 아직 미구현", {
+      fontFamily: "monospace",
+      fontSize: "9px",
+      color: "#75877e",
     }).setOrigin(0.5);
+    this.input.keyboard?.once("keydown-Z", () => this.scene.start("RoomScene"));
+    this.input.keyboard?.once("keydown-ENTER", () => this.scene.start("RoomScene"));
+    this.input.keyboard?.once("keydown-R", () => this.scene.start("TitleScene"));
   }
 }

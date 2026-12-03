@@ -32,6 +32,9 @@ export interface GameSessionState {
   prototypeCredits: number;
   inventory: Record<string, number>;
   prototypeSnackStandVisited: boolean;
+  domitoriellLivingSpaceVisited: boolean;
+  domitoriellLivingSpaceRested: boolean;
+  domitoriellFightCommandUsed: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -65,6 +68,9 @@ const initialState = (): GameSessionState => ({
   prototypeCredits: PROTOTYPE_SNACK_STAND.startingCredits,
   inventory: {},
   prototypeSnackStandVisited: false,
+  domitoriellLivingSpaceVisited: false,
+  domitoriellLivingSpaceRested: false,
+  domitoriellFightCommandUsed: false,
 });
 
 let state = initialState();
@@ -120,6 +126,26 @@ export const GameSession = {
 
   markPrototypeSnackStandVisited(): void {
     state.prototypeSnackStandVisited = true;
+  },
+
+  /** Returns true only on the first visit to this prototype living space. */
+  enterDomitoriellLivingSpace(): boolean {
+    const firstVisit = !state.domitoriellLivingSpaceVisited;
+    state.domitoriellLivingSpaceVisited = true;
+    return firstVisit;
+  },
+
+  /** [PROTOTYPE] One optional rest restores HP; this does not define canon. */
+  restAtDomitoriellLivingSpace(): number {
+    if (state.domitoriellLivingSpaceRested) return 0;
+    const restored = Math.max(0, state.maxHp - state.hp);
+    state.hp = state.maxHp;
+    state.domitoriellLivingSpaceRested = true;
+    return restored;
+  },
+
+  markDomitoriellFightCommandUsed(): void {
+    state.domitoriellFightCommandUsed = true;
   },
 
   inspect(id: string): boolean {

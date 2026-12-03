@@ -150,6 +150,7 @@ export class BattleScene extends Phaser.Scene {
     if (this.mode === "main") {
       switch (MAIN_OPTIONS[this.mainIndex]) {
         case "FIGHT":
+          GameSession.markDomitoriellFightCommandUsed();
           this.battleInfo.setText("당신은 물러서지 않겠다는 뜻을 보였다.\n도미토리엘은 당신의 마음을 확인하려는 듯 조용히 손을 든다.");
           this.statusText.setText("대립의 의사를 전달했다.");
           this.beginDodge();
@@ -289,7 +290,7 @@ export class BattleScene extends Phaser.Scene {
     this.clearMenuTexts();
     this.battleInfo.setText("도미토리엘은 한참 당신을 바라보다가, 천천히 길을 비켜선다.");
     this.statusText.setText("평화적으로 대립을 해결했다.");
-    this.time.delayedCall(1500, () => this.scene.start("RoomScene", { peaceResolved: true }));
+    this.time.delayedCall(1500, () => this.scene.start("PrototypeEndScene"));
   }
 
   private beginDodge(): void {
