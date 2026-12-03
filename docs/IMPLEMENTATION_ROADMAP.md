@@ -24,13 +24,13 @@
 - 세부 창작 결정은 워크북과 정사 기준 문서를 우선한다.
 
 ### M2A — 박자 먼지 기준 조우
-- PR #2 `rebuild/input-and-visual-baseline`에 공통 입력/UI 기준선과 박자 먼지 기준 조우가 구현되어 있다.
-- PR HEAD `db2533fbb447c2769dcedf1f4e760a5d584c85f8`의 GitHub Actions에서 dependency install, TypeScript/Vite production build, 전투 로직 테스트가 통과했다.
-- **브라우저 직접 플레이/키보드/포인터/화면/오디오 검증은 미실행**이다. 따라서 M2A는 코드·자동 검증 관점에서 부분 검증 상태이며 전체 COMPLETE로 취급하지 않는다.
+- 공통 입력/UI 기준선과 박자 먼지 기준 조우가 PR #2를 통해 2026-12-03 `main`에 병합되었다.
+- 병합 전 HEAD `db2533fbb447c2769dcedf1f4e760a5d584c85f8`에서 TypeScript/Vite production build 및 전투 로직 테스트가 통과했다.
+- **브라우저 직접 플레이/키보드/포인터/화면/오디오 검증은 미실행**이다. 코드·자동 검증만 완료된 부분 검증 상태이며 브라우저 검증 완료로 취급하지 않는다.
 
 ## M2B — 스토리 1.8 간식 코너 최소 수직 단면
 
-기능 브랜치 `feature/m2b-1-8-snack-corner`에서 PROTOTYPE 구현을 진행한다. M2A의 미실행 브라우저 QA를 완료했다고 간주하지 않는다.
+M2B 1.8 간식 코너는 2026-12-03 PR #4를 통해 `main`에 병합되었다. M2A의 미실행 브라우저 QA를 완료했다고 간주하지 않는다.
 
 ### 범위
 1. WelfareCorridorScene에서 간식 코너에 진입한다.
@@ -60,17 +60,26 @@
 - [x] GitHub Actions run `46654220075`: production build PASS, Node tests 13/13 PASS.
 - [ ] 브라우저 직접 QA: 실제 조작/화면/재방문을 확인하기 전까지 UNVERIFIED.
 
-### 자동 검증 결과 — 2026-12-01
+### 자동 검증 결과 — 2026-12-01 / main 병합 — 2026-12-03
 - Commit: `a72772d1ed91f323eb9e07a1c4fd0d4668a3f941`
 - GitHub Actions run `46654220075`: completed / success.
 - `npm run build`: PASS (TypeScript + Vite production build).
 - `npm test`: 13 tests / 13 pass / 0 fail (기존 전투 8개 + GameSession/인벤토리 5개).
 - Vite의 minified JS chunk가 500 kB 권고선을 넘는 경고는 남아 있다. 빌드 실패는 아니며 브라우저 로딩 성능은 별도 확인 대상이다.
 - 브라우저 직접 플레이/레이아웃/키 입력: UNVERIFIED.
+- PR #4 merge commit: `4e8d0a9eef36a92fb3e917e2d3fd44db1fac50b5`.
+- M2B는 현재 main에서 실행 가능하나, 수동 브라우저 QA는 별도 수행이 필요하다.
 
 ## 다음 단계 — 미확정
 
 M2B 프로토타입을 실제 화면/입력으로 확인한 뒤 다음 콘텐츠 범위를 결정한다. 1.9 이후의 공간·NPC·루트·엔딩은 이 문서에서 임의로 설계하거나 확정하지 않는다.
+
+## Git 작업 기준
+
+- 기본 브랜치: `main`.
+- 일반 작업은 main에서 직접 진행하며 feature 브랜치/PR을 기본 생성하지 않는다.
+- 시작 전 `git status`로 사용자 변경을 보존하고 `git pull --ff-only origin main`으로 최신 main을 반영한다.
+- 작업 완료 후 테스트·빌드를 통과시키고 main에 커밋한다.
 
 ## 실행
 
