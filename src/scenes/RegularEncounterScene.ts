@@ -103,14 +103,17 @@ export class RegularEncounterScene extends Phaser.Scene {
     this.add.image(480, 270, this.backgroundKey).setDisplaySize(960, 540).setAlpha(0.58);
     this.add.rectangle(480, 270, 960, 540, 0x07151c, 0.6);
 
-    this.add.text(48, 28, "교육복지반 · 일반 조우", {
+    this.add.text(48, 28, this.enemyId === "paprika" ? "가정실 · 실습 평가" : "일반 교실 · 일반 조우", {
       fontFamily: "'Noto Serif KR', serif",
       fontSize: "17px",
       color: "#e4d4b1",
     }).setDepth(20);
 
     this.enemy = this.add.image(this.withCompanion ? 430 : 480, 166, enemy.textureKey)
-      .setDisplaySize(this.withCompanion ? 118 : 124, this.withCompanion ? 96 : 124)
+      .setDisplaySize(
+        this.enemyId === "paprika" ? 126 : this.withCompanion ? 118 : 124,
+        this.enemyId === "paprika" ? 168 : this.withCompanion ? 96 : 124,
+      )
       .setDepth(18);
 
     if (this.withCompanion) {
@@ -700,6 +703,11 @@ export class RegularEncounterScene extends Phaser.Scene {
     } else if (pattern === "fall") {
       const x = 350 + (index % 5) * 65;
       this.spawnGlyph(x, 226, (index % 2 === 0 ? 1 : -1) * 22, 118 + this.intensity * 14, 0xc3c987, 7);
+    } else if (pattern === "cook") {
+      const x = 350 + (index % 4) * 86;
+      const fromTop = index % 2 === 0;
+      this.spawnGlyph(x, fromTop ? 228 : 382, (index % 2 === 0 ? 1 : -1) * 34, fromTop ? 118 : -118, 0xd4bd87, 7);
+      if (index % 3 === 0) this.spawnGlyph(480, 236, index % 2 === 0 ? -96 : 96, 0, 0x9aafa3, 6);
     } else {
       const fromLeft = index % 2 === 0;
       const x = fromLeft ? 302 : 658;

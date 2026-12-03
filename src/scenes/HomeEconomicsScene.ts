@@ -7,7 +7,7 @@ import {
 } from "../data/homeEconomicsContent.ts";
 import { GameSession, type PaprikaApproach } from "../state/GameSession";
 
-type TargetId = HomeEconomicsStationId | "paprika" | "hint" | "return" | "classroomWing";
+type TargetId = HomeEconomicsStationId | "paprika" | "hint" | "return" | "classroomWing" | "practiceMeasure" | "practiceArrange" | "practicePresent";
 type Target = {
   id: TargetId;
   label: string;
@@ -118,11 +118,23 @@ export class HomeEconomicsScene extends Phaser.Scene {
       { id: "hint", label: "실습 안내 카드", x: 118, y: 330, radius: 82 },
       { id: "return", label: "일반 교실 복도로 돌아가기", x: 72, y: 454, radius: 80 },
       { id: "classroomWing", label: "연결 복도로 나가기", x: 480, y: 178, radius: 74 },
+      ...(GameSession.get().inspectedObjects.includes("classroom-wing-arrival") ? [
+        { id: "practiceMeasure" as const, label: "실습 눈금 표식", x: 258, y: 455, radius: 78 },
+        { id: "practiceArrange" as const, label: "배치 표식", x: 480, y: 455, radius: 78 },
+        { id: "practicePresent" as const, label: "마지막 제출 표식", x: 702, y: 455, radius: 78 },
+      ] : []),
     ];
 
     this.controls = new GameInput(this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.clearDialogue());
     this.updateNearest();
+
+    const paprikaOutcome = GameSession.get().welfareEncounterResults.paprika;
+    if (paprikaOutcome && GameSession.inspect(`paprika-boss-return:${paprikaOutcome}`)) {
+      this.openDialogue("내레이션", paprikaOutcome === "peaceful"
+        ? ["파프리카는 실습대 옆에서 조용히 자료를 정리하고 있다.", "이번에는 네가 스스로 선택할 수 있도록 통로를 열어 두었다."]
+        : ["파프리카는 실습대 뒤편에서 잠시 숨을 고른다.", "서로의 이야기를 충분히 나누지 못한 채 대치가 끝났다."]);
+    }
 
     if (!GameSession.inspect("home-economics-arrival")) {
       this.openDialogue("내레이션", [
@@ -237,6 +249,11 @@ export class HomeEconomicsScene extends Phaser.Scene {
     const target = this.nearest;
     if (!target) return;
 
+    if (target.id === "practiceMeasure" || target.id === "practiceArrange" || target.id === "practicePresent") {
+      this.usePaprikaPractice(target.id === "practiceMeasure" ? "measure" : target.id === "practiceArrange" ? "arrange" : "present");
+      return;
+    }
+
     if (target.id === "classroomWing") {
       if (!GameSession.get().homeEconomicsPuzzleSolved) {
         this.openDialogue("잠긴 연결문", [
@@ -291,6 +308,42 @@ export class HomeEconomicsScene extends Phaser.Scene {
   }
 
   private interactPaprika(): void {
+    const previousOutcome = GameSession.get().welfareEncounterResults.paprika;
+    if (previousOutcome) {
+      if (previousOutcome === "peaceful" && !GameSession.get().paprikaFriendshipEventSeen) {
+        this.openDialogue("파프리카 · 수업 자료실 [PROTOTYPE]", [
+          "파프리카는 수업 자료를 정리하다가 네게 자리를 권한다.",
+          "“네가 무엇을 선택하든, 배운 것을 네 방식으로 써먹으면 되는 거야.”",
+          "이 시간은 교사와 학생이 서로의 생각을 존중하는 짧은 친교 시간이다.",
+        ], ["수업 자료를 함께 살핀다", "내 진로 이야기를 나눈다", "다음에 다시 온다"], (choice) => {
+          if (choice < 2) {
+            GameSession.markPaprikaFriendshipEventSeen();
+            this.openDialogue("파프리카", choice === 0
+              ? ["그녀는 수업 자료의 구성과 학생마다 다른 배움의 속도를 이야기한다.", "파프리카는 다음 수업부터 설명을 조금 더 분명히 하겠다고 말한다."]
+              : ["너는 네가 어떤 길을 선택하고 싶은지 이야기한다.", "파프리카는 정답을 대신 정해 줄 수는 없지만, 스스로 생각하는 과정을 응원한다고 답한다."]);
+          }
+        });
+        return;
+      }
+      this.openDialogue("파프리카", previousOutcome === "peaceful"
+        ? ["“네가 선택한 길을 응원할게. 수업 자료가 필요하면 언제든 살펴봐.”"]
+        : ["“그날은 서로의 이야기를 충분히 나누지 못했지. 그래도 네가 직접 생각해 보길 바란다.”"]);
+      return;
+    }
+
+    if (GameSession.get().paprikaPracticeSolved) {
+      this.openDialogue("파프리카 · 실습 평가 [PROTOTYPE]", [
+        "파프리카는 정리된 실습 표식을 보고 고개를 끄덕인다.",
+        "“좋아. 이번엔 네가 무엇을 배웠는지 이야기해 보자.”",
+      ], ["실습 평가를 시작한다", "조금 더 둘러본다"], (choice) => {
+        if (choice === 0) this.scene.start("RegularEncounterScene", {
+          enemyId: "paprika",
+          returnScene: "HomeEconomicsScene",
+          backgroundKey: "home-economics-room",
+        });
+      });
+      return;
+    }
     const firstMeeting = GameSession.meetPaprika();
     const previousApproach = GameSession.get().paprikaApproach;
     const firstLines = [
@@ -340,6 +393,26 @@ export class HomeEconomicsScene extends Phaser.Scene {
         this.openDialogue("파프리카", responses[approach]);
       }
     );
+  }
+
+  private usePaprikaPractice(stationId: "measure" | "arrange" | "present"): void {
+    const result = GameSession.usePaprikaPracticeStation(stationId);
+    const state = GameSession.get();
+    if (result === "already-solved") {
+      this.openDialogue("가정실 후속 실습", ["추가 실습 표식은 이미 정리되어 있다."]);
+    } else if (result === "incorrect") {
+      this.openDialogue("가정실 후속 실습", state.paprikaPracticeMistakes >= 2
+        ? ["표식이 흔들리다 다시 제자리에 놓였다.", "[힌트] 먼저 눈금을 확인하고, 모양을 맞춘 다음, 결과를 제출하자."]
+        : ["표식들이 서로 다른 순서로 빛난다.", "파프리카가 남긴 메모를 다시 살펴보자."]);
+    } else if (result === "advanced") {
+      this.openDialogue("가정실 후속 실습", ["마법 눈금이 일정하게 맞춰졌다.", "다음 표식을 살펴보자."]);
+    } else if (result === "solved") {
+      this.openDialogue("가정실 후속 실습", [
+        "세 장의 표식 카드가 안정적으로 정렬되었다.",
+        "실습대 위의 마법 장치가 조용해졌다. [PROTOTYPE]",
+        "파프리카는 이번에는 네가 스스로 규칙을 찾아낸 점을 인정한다.",
+      ]);
+    }
   }
 
   private interactStation(stationId: HomeEconomicsStationId): void {

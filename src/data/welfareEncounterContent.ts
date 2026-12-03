@@ -8,9 +8,10 @@ export type WelfareRegularEnemyId =
   | "rhythmMote"
   | "watchfulPrism"
   | "lunchSprout"
-  | "echoPair";
+  | "echoPair"
+  | "paprika";
 
-export type WelfareEnemyPattern = "drift" | "rhythm" | "sweep" | "fall" | "echo";
+export type WelfareEnemyPattern = "drift" | "rhythm" | "sweep" | "fall" | "echo" | "cook";
 export type WelfareEncounterOutcome = "peaceful" | "withdrew";
 
 export interface WelfareActOption {
@@ -146,6 +147,39 @@ export const WELFARE_REGULAR_ENCOUNTERS: Record<WelfareRegularEnemyId, WelfareEn
     attackHint: "위에서 떨어지는 작은 빛방울을 피하자.",
     patternDurationMs: 2700,
     patternIntervalMs: 500,
+  },
+  paprika: {
+    id: "paprika",
+    name: "파프리카 · 실습 평가",
+    textureKey: "character-paprika-prototype",
+    intro: [
+      "파프리카는 준비대 앞에 서서 세 장의 표식 카드를 들어 보인다.",
+      "“실습은 여기까지야. 이제 네가 무엇을 배웠는지 함께 확인해 보자!”",
+    ],
+    fightResponses: [
+      "파프리카는 표식 카드를 다시 정렬하며 네 반응을 살핀다.",
+      "그녀는 수업의 규칙을 더 복잡하게 바꾸려다 잠시 멈춘다.",
+      "파프리카는 카드를 내려놓고 한 걸음 물러선다.",
+    ],
+    actOptions: [
+      { id: "recognize", label: "준비한 노력을 인정한다", response: "파프리카는 잠깐 놀란 표정을 짓는다. “흠, 알아봐 주는구나!”", repeatResponse: "그녀는 고개를 끄덕인다. 이제 다른 이야기도 들을 준비가 된 듯하다.", advances: true },
+      { id: "question", label: "실습 규칙을 만든 이유를 묻는다", response: "파프리카는 규칙을 설명하다가 지나치게 복잡하게 만들었다는 점을 깨닫는다.", repeatResponse: "그녀는 설명을 조금 더 쉽게 바꾸어 말한다.", advances: true },
+      { id: "explain", label: "내가 원하는 길을 설명한다", response: "파프리카는 네 이야기를 끊지 않고 끝까지 듣는다.", repeatResponse: "그녀는 네가 스스로 선택하려는 마음을 이해하려 한다.", advances: true },
+    ],
+    pattern: "cook",
+    resolveAt: 3,
+    mercyReady: "파프리카는 실습이 학생의 선택을 대신할 수 없다는 점을 이해하기 시작했다.",
+    peacefulExit: [
+      "파프리카는 표식 카드를 가지런히 내려놓는다.",
+      "“완벽하게 해내는 것만이 배움은 아니겠지. 네가 가려는 길을 직접 선택해 보렴.”",
+    ],
+    withdrewExit: [
+      "파프리카는 더 이야기하지 않고 실습대 옆으로 물러선다.",
+      "지금은 서로의 말을 충분히 나누지 못한 것 같다.",
+    ],
+    attackHint: "색이 다른 원형 표식이 차례로 움직인다. 겹치지 않는 틈을 찾아 이동하자.",
+    patternDurationMs: 3000,
+    patternIntervalMs: 480,
   },
   echoPair: {
     id: "echoPair",

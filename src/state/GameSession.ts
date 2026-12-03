@@ -2,6 +2,7 @@ import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
 
 export type PaprikaApproach = "help" | "listen" | "ask" | "leave";
 export type ClassroomTechStation = "power" | "reflect" | "resonance";
+export type PaprikaPracticeStation = "measure" | "arrange" | "present";
 
 export interface GameSessionState {
   playerName: string;
@@ -55,6 +56,11 @@ export interface GameSessionState {
   classroomPaperBallBestScore: number;
   classroomPaperBallAttempts: number;
   classroomPaperBallRewardClaimed: boolean;
+  /** [PROTOTYPE] Paprika's later practice puzzle and non-romantic class event. */
+  paprikaPracticeStep: number;
+  paprikaPracticeMistakes: number;
+  paprikaPracticeSolved: boolean;
+  paprikaFriendshipEventSeen: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -104,6 +110,10 @@ const initialState = (): GameSessionState => ({
   classroomPaperBallBestScore: 0,
   classroomPaperBallAttempts: 0,
   classroomPaperBallRewardClaimed: false,
+  paprikaPracticeStep: 0,
+  paprikaPracticeMistakes: 0,
+  paprikaPracticeSolved: false,
+  paprikaFriendshipEventSeen: false,
 });
 
 let state = initialState();
@@ -352,6 +362,30 @@ export const GameSession = {
     if (!Number.isSafeInteger(nextCredits)) return false;
     state.prototypeCredits = nextCredits;
     state.classroomPaperBallRewardClaimed = true;
+    return true;
+  },
+
+  usePaprikaPracticeStation(stationId: string):
+    "advanced" | "solved" | "incorrect" | "already-solved" | "invalid-station" {
+    const order: readonly PaprikaPracticeStation[] = ["measure", "arrange", "present"];
+    if (!order.includes(stationId as PaprikaPracticeStation)) return "invalid-station";
+    if (state.paprikaPracticeSolved) return "already-solved";
+    if (stationId !== order[state.paprikaPracticeStep]) {
+      state.paprikaPracticeMistakes += 1;
+      return "incorrect";
+    }
+    state.paprikaPracticeStep += 1;
+    if (state.paprikaPracticeStep >= order.length) {
+      state.paprikaPracticeStep = order.length;
+      state.paprikaPracticeSolved = true;
+      return "solved";
+    }
+    return "advanced";
+  },
+
+  markPaprikaFriendshipEventSeen(): boolean {
+    if (state.paprikaFriendshipEventSeen) return false;
+    state.paprikaFriendshipEventSeen = true;
     return true;
   },
 };

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import { GameSession } from "../src/state/GameSession.ts";
 import { PROTOTYPE_SNACK_STAND } from "../src/data/prototypeSnackContent.ts";
+import { WELFARE_REGULAR_ENCOUNTERS } from "../src/data/welfareEncounterContent.ts";
 
 beforeEach(() => {
   GameSession.startNew("  테스트 플레이어  ");
@@ -176,4 +177,37 @@ test("new game resets classroom technology and paper-ball state", () => {
   assert.equal(GameSession.get().classroomPaperBallBestScore, 0);
   assert.equal(GameSession.get().classroomPaperBallAttempts, 0);
   assert.equal(GameSession.get().classroomPaperBallRewardClaimed, false);
+});
+
+
+test("Paprika follow-up practice puzzle is ordered, retryable, and persists solved state", () => {
+  assert.equal(GameSession.usePaprikaPracticeStation("arrange"), "incorrect");
+  assert.equal(GameSession.get().paprikaPracticeStep, 0);
+  assert.equal(GameSession.usePaprikaPracticeStation("measure"), "advanced");
+  assert.equal(GameSession.usePaprikaPracticeStation("arrange"), "advanced");
+  assert.equal(GameSession.usePaprikaPracticeStation("present"), "solved");
+  assert.equal(GameSession.usePaprikaPracticeStation("measure"), "already-solved");
+});
+
+test("Paprika friendship event can be recorded only once", () => {
+  assert.equal(GameSession.markPaprikaFriendshipEventSeen(), true);
+  assert.equal(GameSession.markPaprikaFriendshipEventSeen(), false);
+});
+
+test("new game resets Paprika follow-up puzzle and friendship event", () => {
+  GameSession.usePaprikaPracticeStation("measure");
+  GameSession.markPaprikaFriendshipEventSeen();
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().paprikaPracticeStep, 0);
+  assert.equal(GameSession.get().paprikaPracticeSolved, false);
+  assert.equal(GameSession.get().paprikaFriendshipEventSeen, false);
+});
+
+
+test("Paprika encounter is a distinct three-step ACT resolution with a custom pattern", () => {
+  const paprika = WELFARE_REGULAR_ENCOUNTERS.paprika;
+  assert.equal(paprika.resolveAt, 3);
+  assert.equal(paprika.pattern, "cook");
+  assert.deepEqual(paprika.actOptions.map((act) => act.id), ["recognize", "question", "explain"]);
+  assert.equal(paprika.actOptions.every((act) => act.advances), true);
 });
