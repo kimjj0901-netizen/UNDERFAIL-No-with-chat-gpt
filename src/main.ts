@@ -14,6 +14,7 @@ import { RegularEncounterScene } from "./scenes/RegularEncounterScene";
 import { NerdstablookEncounterScene } from "./scenes/NerdstablookEncounterScene";
 import { BattleScene } from "./scenes/BattleScene";
 import { PrototypeEndScene } from "./scenes/PrototypeEndScene";
+import { GeneralClassroomScene } from "./scenes/GeneralClassroomScene";
 import "./style.css";
 
 const config: Phaser.Types.Core.GameConfig = {
@@ -39,6 +40,7 @@ const config: Phaser.Types.Core.GameConfig = {
     NerdstablookEncounterScene,
     BattleScene,
     PrototypeEndScene,
+    GeneralClassroomScene,
   ],
   scale: {
     mode: Phaser.Scale.FIT,

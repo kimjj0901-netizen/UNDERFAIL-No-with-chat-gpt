@@ -35,6 +35,8 @@ export interface GameSessionState {
   domitoriellLivingSpaceVisited: boolean;
   domitoriellLivingSpaceRested: boolean;
   domitoriellFightCommandUsed: boolean;
+  welfareRoomReturnedAfterDeparture: boolean;
+  welfareRoomReturnVisitPending: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -71,6 +73,8 @@ const initialState = (): GameSessionState => ({
   domitoriellLivingSpaceVisited: false,
   domitoriellLivingSpaceRested: false,
   domitoriellFightCommandUsed: false,
+  welfareRoomReturnedAfterDeparture: false,
+  welfareRoomReturnVisitPending: false,
 });
 
 let state = initialState();
@@ -146,6 +150,17 @@ export const GameSession = {
 
   markDomitoriellFightCommandUsed(): void {
     state.domitoriellFightCommandUsed = true;
+  },
+
+  markWelfareRoomReturnedAfterDeparture(): void {
+    state.welfareRoomReturnedAfterDeparture = true;
+    state.welfareRoomReturnVisitPending = true;
+  },
+
+  consumeWelfareRoomReturnVisit(): boolean {
+    if (!state.welfareRoomReturnVisitPending) return false;
+    state.welfareRoomReturnVisitPending = false;
+    return true;
   },
 
   inspect(id: string): boolean {

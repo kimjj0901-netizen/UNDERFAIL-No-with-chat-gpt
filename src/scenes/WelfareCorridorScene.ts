@@ -182,6 +182,18 @@ export class WelfareCorridorScene extends Phaser.Scene {
         backgroundColor: "#233c3c",
         padding: { x: 5, y: 3 },
       }).setOrigin(0.5).setDepth(17);
+      if (session.domitoriellPeaceResolved) {
+        this.add.image(810, 280, "character-nerdstablook")
+          .setDisplaySize(48, 64)
+          .setDepth(17);
+        this.add.text(810, 323, "다시 만난 친구", {
+          fontFamily: "'Noto Sans KR', sans-serif",
+          fontSize: "9px",
+          color: "#d5c8a7",
+          backgroundColor: "#233c3c",
+          padding: { x: 4, y: 2 },
+        }).setOrigin(0.5).setDepth(18);
+      }
     }
 
     if (session.welfareHallPuzzleSolved && !session.proggithubTutorialDone) {
@@ -235,7 +247,12 @@ export class WelfareCorridorScene extends Phaser.Scene {
         .map((enemy) => ({ id: "enemy:" + enemy.id, label: enemy.label, x: enemy.x, y: enemy.y, radius: 58 })),
       ...(!session.nerdstablookResolved
         ? [{ id: "nerdstablook", label: "길을 막고 있는 친구", x: 885, y: 280, radius: 70 }]
-        : [{ id: "exit", label: "열린 통로", x: 916, y: 280, radius: 66 }]),
+        : [
+            ...(session.domitoriellPeaceResolved
+              ? [{ id: "nerdstablookRevisit", label: "다시 만난 너드스타블룩", x: 810, y: 280, radius: 58 }]
+              : []),
+            { id: "exit", label: "열린 통로", x: 916, y: 280, radius: 66 },
+          ]),
     ];
   }
 
@@ -322,6 +339,13 @@ export class WelfareCorridorScene extends Phaser.Scene {
         break;
       case "nerdstablook":
         this.scene.start("NerdstablookEncounterScene");
+        break;
+      case "nerdstablookRevisit":
+        this.openDialogue("너드스타블룩", [
+          "“아... 다시 왔구나.”",
+          "“그때는 내가 길을 막고 있었지. 이제는 네가 어디로 갈지 직접 고를 수 있겠네.”",
+          "그는 예전처럼 책을 끌어안지만, 이번에는 통로를 막지 않는다.",
+        ]);
         break;
       case "exit":
         this.openDialogue("열린 통로", [

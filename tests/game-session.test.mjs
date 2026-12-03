@@ -94,3 +94,16 @@ test("new game resets living-space and confrontation prototype flags", () => {
   assert.equal(GameSession.get().domitoriellLivingSpaceRested, false);
   assert.equal(GameSession.get().domitoriellFightCommandUsed, false);
 });
+
+
+test("post-departure welfare-room return is shown once and resets on new game", () => {
+  assert.equal(GameSession.get().welfareRoomReturnedAfterDeparture, false);
+  GameSession.markWelfareRoomReturnedAfterDeparture();
+  assert.equal(GameSession.get().welfareRoomReturnedAfterDeparture, true);
+  assert.equal(GameSession.consumeWelfareRoomReturnVisit(), true);
+  assert.equal(GameSession.consumeWelfareRoomReturnVisit(), false);
+
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().welfareRoomReturnedAfterDeparture, false);
+  assert.equal(GameSession.get().welfareRoomReturnVisitPending, false);
+});

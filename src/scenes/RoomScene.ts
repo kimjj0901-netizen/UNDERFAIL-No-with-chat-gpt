@@ -52,7 +52,7 @@ export class RoomScene extends Phaser.Scene {
       ...(session.prototypeSnackStandVisited && !session.domitoriellPeaceResolved
         ? [{ id: "livingSpace", label: "도미토리엘의 생활 공간", x: 855, y: 382, radius: 82 }]
         : []),
-      ...(session.proggithubTutorialDone && !session.secondRankFled
+      ...(session.proggithubTutorialDone && (!session.secondRankFled || session.welfareRoomReturnedAfterDeparture)
         ? [{ id: "second", label: "전교 2등", x: 205, y: 246, radius: 76 }]
         : []),
       { id: "puzzle", label: "첫 퍼즐", x: 485, y: 286, radius: 82 },
@@ -82,6 +82,11 @@ export class RoomScene extends Phaser.Scene {
       session.bullyRescued = false;
     } else if (GameSession.consumeDomitoriellFollowUp()) {
       this.openDialogue("도미토리엘", [...WELFARE_EVENTS.secondRankEncounter.domitoriellAfter]);
+    } else if (GameSession.consumeWelfareRoomReturnVisit()) {
+      this.openDialogue("도미토리엘", [
+        "어서 왔구나. 바깥의 교실은 어땠니?",
+        "네가 직접 살펴보고 느낀 것을 기억해 두렴. 이곳은 언제든 다시 쉬어 갈 수 있는 곳이란다.",
+      ]);
     } else if (session.domitoriellPeaceResolved) {
       this.openDialogue("도미토리엘", [
         "다시 왔구나. 바깥에서 네가 어떤 선택을 하든, 이곳에서 쉬어 가도 괜찮단다.",
@@ -174,7 +179,7 @@ export class RoomScene extends Phaser.Scene {
         padding: { x: 5, y: 3 },
       }).setOrigin(0.5).setDepth(13);
     }
-    if (!GameSession.get().secondRankFled) {
+    if (!GameSession.get().secondRankFled || GameSession.get().welfareRoomReturnedAfterDeparture) {
       this.secondRankSprite = this.add.image(205, 251, "character-second-rank")
         .setDisplaySize(58, 82)
         .setAlpha(GameSession.get().proggithubTutorialDone ? 1 : 0)
@@ -279,7 +284,15 @@ export class RoomScene extends Phaser.Scene {
         this.proggithubEncounter();
         break;
       case "second":
-        this.scene.start("SecondRankEncounterScene");
+        if (GameSession.get().secondRankFled) {
+          this.openDialogue("전교 2등", [
+            "그 학생은 책을 든 채 잠깐 고개를 든다.",
+            "“다시 왔네. 나도 아직 이곳에서 정리할 일이 남아 있어.”",
+            "그는 더 묻지 않고 책갈피를 끼운다.",
+          ]);
+        } else {
+          this.scene.start("SecondRankEncounterScene");
+        }
         break;
       case "shelf":
         this.openDialogue("학생들의 책장", [

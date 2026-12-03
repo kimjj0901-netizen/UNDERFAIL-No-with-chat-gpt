@@ -63,26 +63,33 @@ export class PrototypeEndScene extends Phaser.Scene {
       },
     ).setOrigin(0.5);
 
-    const returnText = this.add.text(300, 462, "[ Z / ENTER · 교육복지실로 돌아가기 ]", {
+    const continueText = this.add.text(300, 462, "[ Z / ENTER · 일반 교실 구역으로 ]", {
       fontFamily: "monospace",
       fontSize: "12px",
       color: "#e3c77f",
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
-    returnText.on("pointerdown", () => this.scene.start("RoomScene"));
-    const titleText = this.add.text(700, 462, "[ R · 타이틀 ]", {
+    continueText.on("pointerdown", () => this.scene.start("GeneralClassroomScene"));
+    const returnText = this.add.text(590, 462, "[ W · 교육복지실로 돌아가기 ]", {
       fontFamily: "monospace",
-      fontSize: "12px",
+      fontSize: "11px",
+      color: "#b6c5b6",
+    }).setOrigin(0.5).setInteractive({ useHandCursor: true });
+    returnText.on("pointerdown", () => this.scene.start("RoomScene"));
+    const titleText = this.add.text(820, 462, "[ R · 타이틀 ]", {
+      fontFamily: "monospace",
+      fontSize: "11px",
       color: "#a8b8aa",
     }).setOrigin(0.5).setInteractive({ useHandCursor: true });
     titleText.on("pointerdown", () => this.scene.start("TitleScene"));
 
-    this.add.text(480, 490, "1.9–1.14 PLAYABLE PROTOTYPE · 다음 지역/정식 엔딩은 아직 미구현", {
+    this.add.text(480, 490, "1.13 불리 반응 · 2.1 일반 교실 구역 진입은 플레이 가능한 프로토타입", {
       fontFamily: "monospace",
       fontSize: "9px",
       color: "#75877e",
     }).setOrigin(0.5);
-    this.input.keyboard?.once("keydown-Z", () => this.scene.start("RoomScene"));
-    this.input.keyboard?.once("keydown-ENTER", () => this.scene.start("RoomScene"));
+    this.input.keyboard?.once("keydown-Z", () => this.scene.start("GeneralClassroomScene"));
+    this.input.keyboard?.once("keydown-ENTER", () => this.scene.start("GeneralClassroomScene"));
+    this.input.keyboard?.once("keydown-W", () => this.scene.start("RoomScene"));
     this.input.keyboard?.once("keydown-R", () => this.scene.start("TitleScene"));
   }
 }
