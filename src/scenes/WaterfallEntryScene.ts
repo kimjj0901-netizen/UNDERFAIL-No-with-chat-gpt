@@ -124,6 +124,7 @@ export class WaterfallEntryScene extends Phaser.Scene {
         `뗏목은 ${GameSession.get().oldWingRaftDestination ?? "다음 선착장"}을 향해 천천히 움직이기 시작했다.`,
         "물길이 넓어지며 구관의 천장과 벽이 멀어진다.",
       ]);
+    }
 
     this.cameras.main.fadeIn(300, 0, 0, 0);
   }
