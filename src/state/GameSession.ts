@@ -1,3 +1,5 @@
+import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
+
 export interface GameSessionState {
   playerName: string;
   hp: number;
@@ -26,6 +28,10 @@ export interface GameSessionState {
   proggithubGuideHidden: boolean;
   nerdstablookResolved: boolean;
   nerdstablookFriendly: boolean;
+  /** Temporary M2B test economy; not a canonical world rule. */
+  prototypeCredits: number;
+  inventory: Record<string, number>;
+  prototypeSnackStandVisited: boolean;
 }
 
 const initialState = (): GameSessionState => ({
@@ -56,6 +62,9 @@ const initialState = (): GameSessionState => ({
   proggithubGuideHidden: false,
   nerdstablookResolved: false,
   nerdstablookFriendly: false,
+  prototypeCredits: PROTOTYPE_SNACK_STAND.startingCredits,
+  inventory: {},
+  prototypeSnackStandVisited: false,
 });
 
 let state = initialState();
@@ -67,6 +76,50 @@ export const GameSession = {
 
   startNew(playerName: string): void {
     state = { ...initialState(), playerName: playerName.trim() };
+  },
+
+  hasItem(itemId: string, quantity = 1): boolean {
+    if (!itemId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) return false;
+    return (state.inventory[itemId] ?? 0) >= quantity;
+  },
+
+  addItem(itemId: string, quantity = 1): boolean {
+    if (!itemId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) return false;
+    const nextQuantity = (state.inventory[itemId] ?? 0) + quantity;
+    if (!Number.isSafeInteger(nextQuantity)) return false;
+    state.inventory[itemId] = nextQuantity;
+    return true;
+  },
+
+  removeItem(itemId: string, quantity = 1): boolean {
+    if (!itemId.trim() || !Number.isSafeInteger(quantity) || quantity <= 0) return false;
+    const currentQuantity = state.inventory[itemId] ?? 0;
+    if (currentQuantity < quantity) return false;
+    const nextQuantity = currentQuantity - quantity;
+    if (nextQuantity === 0) delete state.inventory[itemId];
+    else state.inventory[itemId] = nextQuantity;
+    return true;
+  },
+
+  purchasePrototypeItem(
+    itemId: string,
+    price: number,
+  ): "purchased" | "insufficient-funds" | "invalid-price" | "invalid-item" {
+    if (!Number.isSafeInteger(price) || price < 0) return "invalid-price";
+    if (!itemId.trim()) return "invalid-item";
+
+    const nextQuantity = (state.inventory[itemId] ?? 0) + 1;
+    if (!Number.isSafeInteger(nextQuantity)) return "invalid-item";
+    if (state.prototypeCredits < price) return "insufficient-funds";
+
+    // Validate all conditions before mutating either balance or inventory.
+    state.prototypeCredits -= price;
+    state.inventory[itemId] = nextQuantity;
+    return "purchased";
+  },
+
+  markPrototypeSnackStandVisited(): void {
+    state.prototypeSnackStandVisited = true;
   },
 
   inspect(id: string): boolean {
