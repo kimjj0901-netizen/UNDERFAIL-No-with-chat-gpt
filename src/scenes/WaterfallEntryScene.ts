@@ -62,7 +62,7 @@ export class WaterfallEntryScene extends Phaser.Scene {
     this.y = this.stage === "chase" ? 430 : 442;
 
     if (this.stage === "bridge") this.drawBridge();
-    else if (this.stage === "waterfall" || this.stage === "chase" || this.stage === "riverbank" || this.stage === "upperLanding") {
+    else if (this.stage === "waterfall" || this.stage === "chase" || this.stage === "riverbank") {
       this.drawWaterfallSpace();
     } else {
       this.drawRaftRide();
@@ -124,12 +124,6 @@ export class WaterfallEntryScene extends Phaser.Scene {
         `뗏목은 ${GameSession.get().oldWingRaftDestination ?? "다음 선착장"}을 향해 천천히 움직이기 시작했다.`,
         "물길이 넓어지며 구관의 천장과 벽이 멀어진다.",
       ]);
-    } else if (this.stage === "upperLanding") {
-      this.open("내레이션", [
-        "뗏목이 오래된 상류 선착장에 닿았다.",
-        "물 위에는 납작한 씨앗 모양의 발판이 드문드문 떠 있다. 다음 방으로 가려면 물길의 흐름을 살펴봐야 할 것 같다.",
-      ]);
-    }
 
     this.cameras.main.fadeIn(300, 0, 0, 0);
   }

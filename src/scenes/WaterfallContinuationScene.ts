@@ -938,6 +938,11 @@ export class WaterfallContinuationScene extends Phaser.Scene {
     this.status.setText("구관  3." + this.stage + "  ·  " + (TITLES[this.stage] ?? "탐험"));
   }
 
+  private clearDialogueObjects(): void {
+    for (const object of this.dialogueObjects) object.destroy();
+    this.dialogueObjects = [];
+  }
+
   private clearDialogue(): void {
     this.dialogue = undefined;
     for (const object of this.dialogueObjects) object.destroy();
