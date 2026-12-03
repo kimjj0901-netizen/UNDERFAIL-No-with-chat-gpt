@@ -52,6 +52,10 @@ export class WaterfallEntryScene extends Phaser.Scene {
 
   create(): void {
     this.stage = GameSession.get().oldWingStage;
+    if (this.stage === "upperLanding") {
+      this.scene.start("WaterfallContinuationScene");
+      return;
+    }
     this.x = this.stage === "bridge" ? 72 : this.stage === "chase"
       ? [72, 320, 540, 760][GameSession.get().firstChaseGateStep] ?? 72
       : 72;
@@ -487,7 +491,7 @@ export class WaterfallEntryScene extends Phaser.Scene {
     if (target.id === "raftArrive") {
       if (this.stage === "raft") {
         GameSession.setOldWingStage("upperLanding");
-        this.scene.restart();
+        this.scene.start("WaterfallContinuationScene");
       } else {
         this.open("상류 선착장", [
           "뗏목에서 내려 물 위에 떠오른 씨앗 모양 발판을 살펴본다.",

@@ -319,3 +319,62 @@ test("old-wing chase cannot skip a coordinate gate or advance twice", () => {
   assert.equal(GameSession.advanceFirstChaseGate(2), false);
   assert.equal(GameSession.get().firstChaseGateStep, 1);
 });
+
+
+test("Waterfall event progression is ordered and stops at the Chamber boss opening", () => {
+  assert.equal(GameSession.get().waterfallProgress, 6);
+  assert.equal(GameSession.advanceWaterfallEvent(7), false);
+  for (let eventId = 6; eventId < 40; eventId += 1) {
+    assert.equal(GameSession.advanceWaterfallEvent(eventId), true);
+  }
+  assert.equal(GameSession.get().waterfallProgress, 40);
+  assert.equal(GameSession.advanceWaterfallEvent(40), false);
+});
+
+test("Waterfall puzzle sequences reject wrong markers and can be retried", () => {
+  assert.equal(GameSession.useWaterfallSequence("seed", 0), "incorrect");
+  assert.equal(GameSession.useWaterfallSequence("seed", 1), "advanced");
+  assert.equal(GameSession.useWaterfallSequence("seed", 2), "advanced");
+  assert.equal(GameSession.useWaterfallSequence("seed", 0), "solved");
+  assert.equal(GameSession.useWaterfallSequence("seed", 1), "already-solved");
+  assert.equal(GameSession.useWaterfallSequence("unknown", 1), "invalid-sequence");
+});
+
+test("Waterfall chase gates cannot be skipped and final chase is independent", () => {
+  assert.equal(GameSession.advanceWaterfallChase("second", 1), false);
+  assert.equal(GameSession.advanceWaterfallChase("second", 0), true);
+  assert.equal(GameSession.advanceWaterfallChase("second", 0), false);
+  assert.equal(GameSession.advanceWaterfallChase("second", 1), true);
+  assert.equal(GameSession.advanceWaterfallChase("second", 2), true);
+  assert.equal(GameSession.get().waterfallSecondChaseStep, 3);
+  assert.equal(GameSession.advanceWaterfallChase("final", 0), true);
+  assert.equal(GameSession.get().waterfallFinalChaseStep, 1);
+});
+
+test("Waterfall flags, counters, and reflection limits reject invalid values", () => {
+  assert.equal(GameSession.markWaterfallFlag("telescope-viewed"), true);
+  assert.equal(GameSession.markWaterfallFlag("telescope-viewed"), false);
+  assert.equal(GameSession.hasWaterfallFlag("telescope-viewed"), true);
+  assert.equal(GameSession.setWaterfallFlagCount("crystal", 3), true);
+  assert.equal(GameSession.getWaterfallFlagCount("crystal"), 3);
+  assert.equal(GameSession.setWaterfallFlagCount("crystal", -1), false);
+  assert.equal(GameSession.recordWaterfallReflection(), 1);
+  assert.equal(GameSession.recordWaterfallReflection(), 2);
+  assert.equal(GameSession.recordWaterfallReflection(), 2);
+});
+
+test("new game resets Waterfall exploration, chase, and boss state", () => {
+  GameSession.advanceWaterfallEvent(6);
+  GameSession.markWaterfallFlag("piano-room-open");
+  GameSession.advanceWaterfallChase("second", 0);
+  GameSession.recordWaterfallReflection();
+  GameSession.markWaterfallChamberBossStarted();
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().waterfallProgress, 6);
+  assert.deepEqual(GameSession.get().waterfallFlags, []);
+  assert.deepEqual(GameSession.get().waterfallSequenceProgress, {});
+  assert.equal(GameSession.get().waterfallSecondChaseStep, 0);
+  assert.equal(GameSession.get().waterfallFinalChaseStep, 0);
+  assert.equal(GameSession.get().waterfallTopRankReflections, 0);
+  assert.equal(GameSession.hasWaterfallFlag("chamber-boss-started"), false);
+});

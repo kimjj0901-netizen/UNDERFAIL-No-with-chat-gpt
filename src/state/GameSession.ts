@@ -81,6 +81,15 @@ export interface GameSessionState {
   firstChaseComplete: boolean;
   echoFlowerHeard: boolean;
   oldWingRaftDestination: string | null;
+  /** [PROTOTYPE] Waterfall events 3.6–3.40 progress and local choices. */
+  waterfallProgress: number;
+  waterfallSequenceProgress: Record<string, number>;
+  waterfallSequenceMistakes: Record<string, number>;
+  waterfallSecondChaseStep: number;
+  waterfallFinalChaseStep: number;
+  waterfallTopRankReflections: number;
+  waterfallFlags: string[];
+  waterfallFlagCounts: Record<string, number>;
 }
 
 const initialState = (): GameSessionState => ({
@@ -152,6 +161,14 @@ const initialState = (): GameSessionState => ({
   firstChaseComplete: false,
   echoFlowerHeard: false,
   oldWingRaftDestination: null,
+  waterfallProgress: 6,
+  waterfallSequenceProgress: {},
+  waterfallSequenceMistakes: {},
+  waterfallSecondChaseStep: 0,
+  waterfallFinalChaseStep: 0,
+  waterfallTopRankReflections: 0,
+  waterfallFlags: [],
+  waterfallFlagCounts: {},
 });
 
 let state = initialState();
@@ -520,6 +537,78 @@ export const GameSession = {
     if (state.echoFlowerHeard) return false;
     state.echoFlowerHeard = true;
     return true;
+  },
+
+  /** [PROTOTYPE] Advance documented waterfall events in order; event 3.40 is the end. */
+  advanceWaterfallEvent(eventId: number): boolean {
+    if (!Number.isInteger(eventId) || eventId < 6 || eventId >= 40) return false;
+    if (state.waterfallProgress !== eventId) return false;
+    state.waterfallProgress = eventId + 1;
+    return true;
+  },
+
+  markWaterfallFlag(flag: string): boolean {
+    const key = flag.trim();
+    if (!key || key.length > 100 || state.waterfallFlags.includes(key)) return false;
+    state.waterfallFlags.push(key);
+    return true;
+  },
+
+  hasWaterfallFlag(flag: string): boolean {
+    return state.waterfallFlags.includes(flag);
+  },
+
+  getWaterfallFlagCount(flag: string): number {
+    return state.waterfallFlagCounts[flag] ?? 0;
+  },
+
+  setWaterfallFlagCount(flag: string, count: number): boolean {
+    if (!flag.trim() || !Number.isSafeInteger(count) || count < 0) return false;
+    state.waterfallFlagCounts[flag] = count;
+    return true;
+  },
+
+  useWaterfallSequence(
+    sequenceId: string,
+    marker: number,
+  ): "advanced" | "solved" | "incorrect" | "already-solved" | "invalid-sequence" {
+    const sequences: Record<string, number[]> = {
+      seed: [1, 2, 0],
+      piano: [0, 2, 1, 3],
+      singer: [0, 1],
+      final: [1, 0, 2],
+      maze: [1, 2, 0, 3],
+    };
+    const order = sequences[sequenceId];
+    if (!order || !Number.isInteger(marker) || marker < 0 || marker > 3) return "invalid-sequence";
+    const current = state.waterfallSequenceProgress[sequenceId] ?? 0;
+    if (current >= order.length) return "already-solved";
+    if (order[current] !== marker) {
+      state.waterfallSequenceProgress[sequenceId] = 0;
+      state.waterfallSequenceMistakes[sequenceId] = (state.waterfallSequenceMistakes[sequenceId] ?? 0) + 1;
+      return "incorrect";
+    }
+    const next = current + 1;
+    state.waterfallSequenceProgress[sequenceId] = next;
+    return next >= order.length ? "solved" : "advanced";
+  },
+
+  advanceWaterfallChase(kind: "second" | "final", gateIndex: number): boolean {
+    if (!Number.isInteger(gateIndex) || gateIndex < 0 || gateIndex > 2) return false;
+    const current = kind === "second" ? state.waterfallSecondChaseStep : state.waterfallFinalChaseStep;
+    if (current !== gateIndex || current >= 3) return false;
+    if (kind === "second") state.waterfallSecondChaseStep += 1;
+    else state.waterfallFinalChaseStep += 1;
+    return true;
+  },
+
+  recordWaterfallReflection(): number {
+    state.waterfallTopRankReflections = Math.min(2, state.waterfallTopRankReflections + 1);
+    return state.waterfallTopRankReflections;
+  },
+
+  markWaterfallChamberBossStarted(): boolean {
+    return this.markWaterfallFlag("chamber-boss-started");
   },
 
   boardOldWingRaft(destination: string): boolean {

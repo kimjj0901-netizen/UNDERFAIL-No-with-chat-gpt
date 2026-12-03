@@ -18,6 +18,7 @@ import { GeneralClassroomScene } from "./scenes/GeneralClassroomScene";
 import { HomeEconomicsScene } from "./scenes/HomeEconomicsScene";
 import { ClassroomWingScene } from "./scenes/ClassroomWingScene";
 import { WaterfallEntryScene } from "./scenes/WaterfallEntryScene";
+import { WaterfallContinuationScene } from "./scenes/WaterfallContinuationScene";
 import "./style.css";
 
 const config: Phaser.Types.Core.GameConfig = {
@@ -47,6 +48,7 @@ const config: Phaser.Types.Core.GameConfig = {
     HomeEconomicsScene,
     ClassroomWingScene,
     WaterfallEntryScene,
+    WaterfallContinuationScene,
   ],
   scale: {
     mode: Phaser.Scale.FIT,
