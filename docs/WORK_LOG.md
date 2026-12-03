@@ -486,3 +486,36 @@
 - 사용자 요청에 따라 기본 개발 브랜치를 main으로 고정한다.
 - 일반 구현은 feature 브랜치/PR을 생성하지 않고 main에서 직접 진행한다.
 - 기존 사용자 변경을 보호하고 테스트 및 빌드 통과 후 의미 있는 커밋을 남긴다.
+
+
+## 2026-12-03 — M2C 1.9~1.14 실제 플레이 흐름 구현
+
+### 구현
+- 스토리 색인 v5의 1.8 간식 코너 다음 흐름을 코드로 이어 붙였다.
+- 새 DomitoriellLivingSpaceScene에 플레이어 이동, 장애물 충돌, 근접 조사, 대화/선택지 처리를 추가했다.
+- 침대, 부엌, 책장, 뒤집힌 액자, 교직원용 열쇠, 학생 쪽지, 도미토리엘, 학교 출구를 배치했다.
+- 침대 휴식은 세션 중 한 번 HP를 회복한다.
+- 출구 선택은 기존 BattleScene으로 연결되며, 기존 ACT/MERCY 비폭력 해결 로직을 사용한다.
+- FIGHT 선택 여부를 세션에 기록하여 PrototypeEndScene의 불리 반응을 분기한다.
+- 교육복지실 재방문 때 도미토리엘이 다른 반응을 보이도록 연결했다.
+
+### 변경 파일
+- src/scenes/DomitoriellLivingSpaceScene.ts (new)
+- src/state/GameSession.ts
+- src/scenes/RoomScene.ts
+- src/scenes/BattleScene.ts
+- src/main.ts
+- src/scenes/PrototypeEndScene.ts
+- tests/game-session.test.mjs
+
+### 자동 검증
+- Commit `183f2a689fd3aad884dbe9b2a40b9e2123cefd26`
+- GitHub Actions run `47054880263`: completed / success
+- TypeScript / Vite production build: PASS
+- Node tests: 15 passed / 0 failed
+- Vite JS bundle: approximately 1.52 MB; size warning remains.
+- Browser QA: UNVERIFIED. Actual gameplay and responsive layout have not been manually checked.
+
+### 보호한 미정 요소
+- 가족사진의 정체, 불리의 최종 목적, HP 0 및 SAVE/RESET의 세계관 의미는 확정하지 않았다.
+- 새로 작성한 방 배치와 대사는 [제안/PROTOTYPE]으로 유지한다.
