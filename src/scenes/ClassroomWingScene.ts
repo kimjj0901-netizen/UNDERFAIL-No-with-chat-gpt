@@ -2,7 +2,7 @@ import Phaser from "phaser";
 import { GameInput } from "../input/GameInput";
 import { GameSession } from "../state/GameSession";
 
-type TargetId = "solo" | "pair" | "power" | "reflect" | "resonance" | "note" | "paper" | "snack" | "return" | "reactiveProp" | "largePatrol" | "tilePath" | "secretDoor";
+type TargetId = "solo" | "pair" | "power" | "reflect" | "resonance" | "note" | "paper" | "snack" | "return" | "reactiveProp" | "largePatrol" | "tilePath" | "secretDoor" | "oldWingExit";
 type Target = {id:TargetId;label:string;x:number;y:number;radius:number};
 type Dialogue = {speaker:string;lines:readonly string[];page:number;choices?:readonly string[];choiceIndex:number;onChoice?:(index:number)=>void};
 const TECH = [
@@ -45,6 +45,7 @@ export class ClassroomWingScene extends Phaser.Scene {
       {id:"largePatrol",label:"큰 순찰자",x:760,y:370,radius:86},
       {id:"tilePath",label:"색이 바뀌는 타일 경로",x:480,y:275,radius:76},
       {id:"secretDoor",label:"벽 가장자리의 작은 문",x:900,y:282,radius:70},
+      {id:"oldWingExit",label:"물이 흐르는 구관으로",x:900,y:454,radius:84},
     ];
     this.controls=new GameInput(this);
     this.events.once(Phaser.Scenes.Events.SHUTDOWN,()=>{this.clearDialogue();this.clearMini();});
@@ -103,6 +104,14 @@ export class ClassroomWingScene extends Phaser.Scene {
   private interact():void{
     const t=this.nearest;if(!t)return;
     if(t.id==="return"){this.open("가정실 방향",["가정실로 돌아갈 수 있다. 복도에서 해결한 일은 이번 실행 동안 유지된다."],["돌아간다","조금 더 둘러본다"],c=>{if(c===0)this.scene.start("HomeEconomicsScene");});return;}
+    if(t.id==="oldWingExit"){
+      if(!GameSession.get().welfareEncounterResults.paprika){
+        this.open("오래된 연결문",["가정실의 마지막 실습 평가가 아직 끝나지 않았다.","파프리카와의 대화를 마친 뒤 이 길을 살펴보자."]);
+      }else{
+        this.scene.start("WaterfallEntryScene");
+      }
+      return;
+    }
     if(t.id==="reactiveProp"){this.interactReactiveProp();return;}
     if(t.id==="largePatrol"){
       const previous=GameSession.get().welfareEncounterResults.largePatrol;

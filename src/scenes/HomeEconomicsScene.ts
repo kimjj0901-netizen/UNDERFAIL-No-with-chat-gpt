@@ -315,12 +315,19 @@ export class HomeEconomicsScene extends Phaser.Scene {
           "파프리카는 수업 자료를 정리하다가 네게 자리를 권한다.",
           "“네가 무엇을 선택하든, 배운 것을 네 방식으로 써먹으면 되는 거야.”",
           "이 시간은 교사와 학생이 서로의 생각을 존중하는 짧은 친교 시간이다.",
-        ], ["수업 자료를 함께 살핀다", "내 진로 이야기를 나눈다", "다음에 다시 온다"], (choice) => {
-          if (choice < 2) {
+        ], ["수업 자료를 함께 살핀다", "내 진로 이야기를 나눈다", "필요할 때 연락하기로 한다", "다음에 다시 온다"], (choice) => {
+          if (choice === 0 || choice === 1) {
             GameSession.markPaprikaFriendshipEventSeen();
             this.openDialogue("파프리카", choice === 0
               ? ["그녀는 수업 자료의 구성과 학생마다 다른 배움의 속도를 이야기한다.", "파프리카는 다음 수업부터 설명을 조금 더 분명히 하겠다고 말한다."]
               : ["너는 네가 어떤 길을 선택하고 싶은지 이야기한다.", "파프리카는 정답을 대신 정해 줄 수는 없지만, 스스로 생각하는 과정을 응원한다고 답한다."]);
+          } else if (choice === 2) {
+            GameSession.markPaprikaFriendshipEventSeen();
+            GameSession.markPaprikaContactExchanged();
+            this.openDialogue("파프리카", [
+              "파프리카는 학교 안에서 쓰는 개인 연락용 메모를 건넨다. [PROTOTYPE]",
+              "“급한 일이 아니어도 괜찮아. 다만 수업 시간에는 수업에 집중하고, 필요할 때만 연락하렴.”",
+            ]);
           }
         });
         return;

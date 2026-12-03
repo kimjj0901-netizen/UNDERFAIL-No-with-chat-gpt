@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs><linearGradient id="stone" x2="0" y2="1"><stop stop-color="#243b44"/><stop offset=".55" stop-color="#344f54"/><stop offset="1" stop-color="#172c34"/></linearGradient><linearGradient id="stream" x2="1" y2=".2"><stop stop-color="#294c57"/><stop offset=".45" stop-color="#6f9e97"/><stop offset="1" stop-color="#243f4a"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#stone)"/>
+<path d="M0 0H960V220Q810 190 650 214T320 208T0 220Z" fill="#1b3039"/>
+<path d="M0 30Q120 80 160 18T340 42T520 20T760 56T960 24" stroke="#6e8178" stroke-width="20" opacity=".4" fill="none"/>
+<path d="M48 0V350M210 0V342M390 0V342M570 0V344M752 0V342M916 0V348" stroke="#6f7c72" stroke-width="24" opacity=".72"/>
+<path d="M0 322H960V540H0Z" fill="#293d41"/>
+<path d="M0 374Q140 352 276 380T560 370T960 382V540H0Z" fill="#485d5a"/>
+<path d="M0 420Q160 390 330 425T640 412T960 422V540H0Z" fill="url(#stream)" opacity=".96"/>
+<path d="M0 450Q170 424 330 455T650 444T960 460M0 500Q180 480 360 506T710 494T960 512" stroke="#a4c6b5" stroke-width="5" opacity=".42" fill="none"/>
+<path d="M0 310H960" stroke="#a89c7b" stroke-width="8" opacity=".6"/>
+<g fill="#42594f" stroke="#91a99a" stroke-width="3" opacity=".9">
+<path d="M60 324Q28 260 78 248Q111 288 60 324Z"/><path d="M82 330Q104 254 142 276Q134 323 82 330Z"/>
+<path d="M832 333Q800 256 850 240Q885 281 832 333Z"/><path d="M856 333Q889 260 927 282Q917 326 856 333Z"/>
+</g>
+<g fill="#b8d4ba" opacity=".8"><circle cx="112" cy="271" r="5"/><circle cx="134" cy="289" r="4"/><circle cx="873" cy="274" r="5"/><circle cx="899" cy="300" r="4"/><circle cx="690" cy="344" r="4"/></g>
+<g stroke="#a7b8aa" stroke-width="4" opacity=".34"><path d="M112 40V200M125 62V192M340 0V184M352 26V176M690 0V182M705 20V186"/></g>
+<path d="M260 212Q390 178 520 212T780 205" stroke="#c8b98e" stroke-width="5" opacity=".35" fill="none"/>
+<g fill="#7aa69b" opacity=".18"><ellipse cx="480" cy="286" rx="260" ry="46"/><ellipse cx="700" cy="248" rx="132" ry="24"/></g>
+<rect x="18" y="18" width="924" height="500" rx="12" fill="none" stroke="#b49e77" stroke-width="7" opacity=".35"/>
+</svg>

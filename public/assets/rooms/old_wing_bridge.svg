@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+<defs><linearGradient id="mist" x2="0" y2="1"><stop stop-color="#1b3038"/><stop offset="1" stop-color="#627a79"/></linearGradient><linearGradient id="water"><stop stop-color="#294b55"/><stop offset=".5" stop-color="#628e8a"/><stop offset="1" stop-color="#25454f"/></linearGradient></defs>
+<rect width="960" height="540" fill="url(#mist)"/>
+<path d="M0 190Q160 150 310 194T620 182T960 205V540H0Z" fill="#263c42"/>
+<path d="M0 296Q170 255 338 300T678 292T960 278V540H0Z" fill="url(#water)"/>
+<path d="M0 340Q180 306 360 344T700 330T960 346M0 410Q170 382 340 415T680 405T960 420M0 478Q210 451 410 480T770 472T960 484" stroke="#a8c2b6" stroke-width="5" opacity=".28" fill="none"/>
+<path d="M0 0H960V144Q730 166 480 138T0 155Z" fill="#17282e"/>
+<path d="M40 0V220M220 0V178M420 0V156M620 0V165M820 0V185M930 0V220" stroke="#7d8175" stroke-width="22" opacity=".7"/>
+<path d="M0 154Q170 125 360 154T720 150T960 163" stroke="#b4a27b" stroke-width="8" opacity=".65" fill="none"/>
+<path d="M0 0H960" stroke="#9c8d6c" stroke-width="12"/>
+<path d="M0 470L960 470" stroke="#b8a77f" stroke-width="12"/>
+<g transform="translate(0 0)">
+<path d="M0 310H960V488H0Z" fill="#655944" stroke="#352f2a" stroke-width="12"/>
+<g stroke="#2f332f" stroke-width="5" opacity=".8"><path d="M0 352H960M0 404H960M0 456H960"/></g>
+<g fill="#ac9870" stroke="#443d32" stroke-width="5">
+<path d="M24 314H154V485H24Z"/><path d="M184 314H314V485H184Z"/><path d="M344 314H474V485H344Z"/><path d="M504 314H634V485H504Z"/><path d="M664 314H794V485H664Z"/><path d="M824 314H954V485H824Z"/>
+</g>
+<g stroke="#d9cba8" stroke-width="2" opacity=".42"><path d="M88 320V480M248 320V480M408 320V480M568 320V480M728 320V480M888 320V480"/></g>
+</g>
+<path d="M0 270L90 250L170 264L260 246L350 260L440 248L530 260L620 245L710 258L800 246L890 262L960 250" stroke="#c3b18b" stroke-width="9" fill="none"/>
+<g stroke="#c1b18e" stroke-width="7" fill="none" opacity=".8"><path d="M60 265V210M240 252V194M420 250V188M600 250V195M780 252V202M910 258V210"/></g>
+<g fill="#9bb1a1" opacity=".5"><circle cx="90" cy="92" r="44"/><circle cx="230" cy="66" r="25"/><circle cx="772" cy="86" r="38"/><circle cx="880" cy="118" r="24"/></g>
+<g stroke="#d8c69e" stroke-width="3" opacity=".55"><path d="M360 40v22m-11-11h22M710 72v22m-11-11h22"/></g>
+</svg>

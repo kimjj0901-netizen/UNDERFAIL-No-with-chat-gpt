@@ -250,3 +250,72 @@ test("large patrol and secret encounter definitions have distinct patterns", () 
   assert.equal(WELFARE_REGULAR_ENCOUNTERS.largePatrol.resolveAt,2);
   assert.equal(WELFARE_REGULAR_ENCOUNTERS.secretMote.pattern,"secret");
 });
+
+
+test("old-wing progress and optional Paprika contact are stored independently", () => {
+  assert.equal(GameSession.get().oldWingStage, "bridge");
+  assert.equal(GameSession.get().paprikaContactExchanged, false);
+  assert.equal(GameSession.markPaprikaContactExchanged(), true);
+  assert.equal(GameSession.markPaprikaContactExchanged(), false);
+  assert.equal(GameSession.recordPaprikaContact(), 1);
+  assert.equal(GameSession.markOldWingStudentItemObtained(), true);
+  assert.equal(GameSession.markOldWingStudentItemObtained(), false);
+  assert.equal(GameSession.markChamberFirstSeen(), true);
+  assert.equal(GameSession.markChamberFirstSeen(), false);
+  GameSession.setOldWingStage("waterfall");
+  assert.equal(GameSession.get().oldWingStage, "waterfall");
+});
+
+test("Potatied approach and first chase require three ordered gates", () => {
+  assert.equal(GameSession.meetPotatied("concern"), true);
+  assert.equal(GameSession.meetPotatied("admire"), false);
+  assert.equal(GameSession.get().potatiedApproach, "admire");
+  assert.equal(GameSession.advanceFirstChaseGate(1), false);
+  assert.equal(GameSession.advanceFirstChaseGate(0), true);
+  assert.equal(GameSession.advanceFirstChaseGate(1), true);
+  assert.equal(GameSession.advanceFirstChaseGate(2), true);
+  assert.equal(GameSession.get().firstChaseComplete, true);
+  assert.equal(GameSession.markEchoFlowerHeard(), true);
+  assert.equal(GameSession.markEchoFlowerHeard(), false);
+});
+
+test("new game resets old-wing stages, relationship contact, and chase progress", () => {
+  GameSession.markPaprikaContactExchanged();
+  GameSession.meetPotatied("ask");
+  GameSession.advanceFirstChaseGate(0);
+  GameSession.markEchoFlowerHeard();
+  GameSession.setOldWingStage("chase");
+  GameSession.startNew("새 플레이어");
+  assert.equal(GameSession.get().paprikaContactExchanged, false);
+  assert.equal(GameSession.get().oldWingStage, "bridge");
+  assert.equal(GameSession.get().potatiedMet, false);
+  assert.equal(GameSession.get().firstChaseGateStep, 0);
+  assert.equal(GameSession.get().echoFlowerHeard, false);
+});
+
+
+test("Paprika private contact is opt-in and increments only after exchanging contact", () => {
+  assert.equal(GameSession.recordPaprikaContact(), 0);
+  GameSession.markPaprikaContactExchanged();
+  assert.equal(GameSession.recordPaprikaContact(), 1);
+  assert.equal(GameSession.recordPaprikaContact(), 2);
+});
+
+test("old-wing student item, SANZ revisit, raft destination, and stage transitions persist", () => {
+  assert.equal(GameSession.markOldWingStudentItemObtained(), true);
+  assert.equal(GameSession.markOldWingStudentItemObtained(), false);
+  assert.equal(GameSession.markOldWingSanzVisited(), true);
+  assert.equal(GameSession.markOldWingSanzVisited(), false);
+  assert.equal(GameSession.boardOldWingRaft("상류 선착장"), true);
+  assert.equal(GameSession.get().oldWingRaftDestination, "상류 선착장");
+  assert.equal(GameSession.get().oldWingStage, "raft");
+  GameSession.setOldWingStage("upperLanding");
+  assert.equal(GameSession.get().oldWingStage, "upperLanding");
+});
+
+test("old-wing chase cannot skip a coordinate gate or advance twice", () => {
+  assert.equal(GameSession.advanceFirstChaseGate(0), true);
+  assert.equal(GameSession.advanceFirstChaseGate(0), false);
+  assert.equal(GameSession.advanceFirstChaseGate(2), false);
+  assert.equal(GameSession.get().firstChaseGateStep, 1);
+});

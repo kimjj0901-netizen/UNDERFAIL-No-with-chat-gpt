@@ -3,6 +3,8 @@ import { PROTOTYPE_SNACK_STAND } from "../data/prototypeSnackContent.ts";
 export type PaprikaApproach = "help" | "listen" | "ask" | "leave";
 export type ClassroomTechStation = "power" | "reflect" | "resonance";
 export type PaprikaPracticeStation = "measure" | "arrange" | "present";
+export type PotatiedApproach = "admire" | "concern" | "tease" | "ask";
+export type OldWingStage = "bridge" | "waterfall" | "chase" | "riverbank" | "raft" | "upperLanding";
 
 export interface GameSessionState {
   playerName: string;
@@ -67,6 +69,18 @@ export interface GameSessionState {
   classroomTilePuzzleMistakes: number;
   classroomTilePuzzleSolved: boolean;
   classroomSecretRoomVisited: boolean;
+  paprikaContactExchanged: boolean;
+  paprikaContactCount: number;
+  oldWingStage: OldWingStage;
+  oldWingStudentItemObtained: boolean;
+  oldWingSanzVisited: boolean;
+  chamberFirstSeen: boolean;
+  potatiedMet: boolean;
+  potatiedApproach: PotatiedApproach | null;
+  firstChaseGateStep: number;
+  firstChaseComplete: boolean;
+  echoFlowerHeard: boolean;
+  oldWingRaftDestination: string | null;
 }
 
 const initialState = (): GameSessionState => ({
@@ -126,6 +140,18 @@ const initialState = (): GameSessionState => ({
   classroomTilePuzzleMistakes: 0,
   classroomTilePuzzleSolved: false,
   classroomSecretRoomVisited: false,
+  paprikaContactExchanged: false,
+  paprikaContactCount: 0,
+  oldWingStage: "bridge",
+  oldWingStudentItemObtained: false,
+  oldWingSanzVisited: false,
+  chamberFirstSeen: false,
+  potatiedMet: false,
+  potatiedApproach: null,
+  firstChaseGateStep: 0,
+  firstChaseComplete: false,
+  echoFlowerHeard: false,
+  oldWingRaftDestination: null,
 });
 
 let state = initialState();
@@ -438,6 +464,68 @@ export const GameSession = {
   markClassroomSecretRoomVisited(): boolean {
     if (state.classroomSecretRoomVisited) return false;
     state.classroomSecretRoomVisited = true;
+    return true;
+  },
+
+  markPaprikaContactExchanged(): boolean {
+    if (state.paprikaContactExchanged) return false;
+    state.paprikaContactExchanged = true;
+    return true;
+  },
+
+  recordPaprikaContact(): number {
+    if (!state.paprikaContactExchanged) return 0;
+    state.paprikaContactCount += 1;
+    return state.paprikaContactCount;
+  },
+
+  setOldWingStage(stage: OldWingStage): void {
+    state.oldWingStage = stage;
+  },
+
+  markOldWingStudentItemObtained(): boolean {
+    if (state.oldWingStudentItemObtained) return false;
+    state.oldWingStudentItemObtained = true;
+    return true;
+  },
+
+  markOldWingSanzVisited(): boolean {
+    const firstVisit = !state.oldWingSanzVisited;
+    state.oldWingSanzVisited = true;
+    return firstVisit;
+  },
+
+  markChamberFirstSeen(): boolean {
+    if (state.chamberFirstSeen) return false;
+    state.chamberFirstSeen = true;
+    return true;
+  },
+
+  meetPotatied(approach: PotatiedApproach): boolean {
+    const firstMeeting = !state.potatiedMet;
+    state.potatiedMet = true;
+    state.potatiedApproach = approach;
+    return firstMeeting;
+  },
+
+  advanceFirstChaseGate(gateIndex: number): boolean {
+    if (!Number.isInteger(gateIndex) || gateIndex < 0 || gateIndex > 2) return false;
+    if (state.firstChaseComplete || gateIndex !== state.firstChaseGateStep) return false;
+    state.firstChaseGateStep += 1;
+    if (state.firstChaseGateStep >= 3) state.firstChaseComplete = true;
+    return true;
+  },
+
+  markEchoFlowerHeard(): boolean {
+    if (state.echoFlowerHeard) return false;
+    state.echoFlowerHeard = true;
+    return true;
+  },
+
+  boardOldWingRaft(destination: string): boolean {
+    if (!destination.trim()) return false;
+    state.oldWingRaftDestination = destination.trim();
+    state.oldWingStage = "raft";
     return true;
   },
 };
