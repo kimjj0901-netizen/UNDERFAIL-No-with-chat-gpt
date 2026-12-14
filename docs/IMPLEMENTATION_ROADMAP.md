@@ -213,3 +213,14 @@ npm run build
 - 방향별 걷기, 대기, 감정별 표정, 대화 포즈.
 - 모든 Scene의 조사 프롬프트/상태 UI 통일.
 - 실제 브라우저 시각 QA.
+
+
+## M2M — 픽셀 아트 일반 교실/기술실 앞 전환 (2026-12-14)
+
+- GeneralClassroomScene의 Graphics 기반 배경을 480×270 CanvasTexture로 교체했다.
+- 사물함, 기술실 입구, SAN 수지 표본장, 작업대, 가정실 연결문 배치를 유지했다.
+- SANZ의 임시 Graphics 실루엣을 20×40 픽셀 CanvasTexture로 교체했다. [PROTOTYPE] 상태 유지.
+- 조사 텍스트, 상호작용 ID, 이벤트 흐름은 유지했다.
+- GitHub Actions run 49238927437, HEAD c560efcb463f56ad54a543219f93037f76f80f61: completed / success.
+- TypeScript/Vite production build PASS, Node tests 41/41 PASS.
+- 브라우저 직접 플레이/캡처는 UNVERIFIED.

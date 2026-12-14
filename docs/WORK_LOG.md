@@ -664,3 +664,23 @@
 - Node tests: 41/41 PASS.
 - 브라우저 직접 플레이 및 실제 화면 캡처: NOT RUN / UNVERIFIED.
 - 다른 주요 캐릭터와 구관 배경 등 전체 프로젝트의 픽셀 아트 전환은 미완료다.
+
+
+## 2026-12-14 — 일반 교실·기술실 앞 픽셀 전환
+
+### 구현
+- PixelArt.ts에 GeneralClassroomScene용 480×270 배경 CanvasTexture를 추가했다.
+- 기존 사물함, 기술실 입구, SAN 수지 표본장, 작업대, 가정실 연결문 위치를 유지했다.
+- SANZ의 벡터 실루엣을 20×40 임시 픽셀 스프라이트로 교체했다. 최종 디자인이 아니라 [PROTOTYPE]으로 표시한다.
+- GeneralClassroomScene의 이동·상호작용·표본 조사 로직은 유지하고 배경 표현만 교체했다.
+
+### 검증
+- HEAD: c560efcb463f56ad54a543219f93037f76f80f61.
+- GitHub Actions run 49238927437: completed / success.
+- TypeScript/Vite production build PASS.
+- Node test suite: 41 tests, 41 pass, 0 fail.
+- 브라우저 직접 플레이 및 실제 화면 캡처: NOT RUN / UNVERIFIED.
+
+### 정사 보호
+- CREATIVE_DECISION_WORKBOOK.md 및 스토리 색인 v5는 변경하지 않았다.
+- GitHub compare 결과 보호 원본 파일은 변경 목록에 포함되지 않았다.

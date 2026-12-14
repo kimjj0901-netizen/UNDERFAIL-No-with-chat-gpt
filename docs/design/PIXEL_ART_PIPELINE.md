@@ -75,3 +75,12 @@ createPixelGeneralClassroomTextures()는 아직 구현되지 않았다. GeneralC
 - character-player: 20×32 [PROTOTYPE].
 - character-player-lying: 32×20 [PROTOTYPE].
 - Domitoriell, Bully, Paprika, SANZ, Chamber 등 나머지 캐릭터의 정식 픽셀 시트는 미완료다.
+
+
+## 9. 일반 교실/기술실 앞
+
+createPixelGeneralClassroomTextures():
+- general-classroom-room: 480×270 학교 교실/기술실 앞 배경.
+- character-sanz-prototype: 20×40 임시 캐릭터 실루엣.
+
+GeneralClassroomScene은 기존 Graphics 배경을 새 텍스처로 교체했다. 기존 이동·상호작용·조사 대상과 이벤트 로직은 유지한다.

@@ -102,3 +102,13 @@
 - 기존 SVG는 원본 보존용으로 남긴다. 새 CanvasTexture 키가 해당 Scene에서 실제 사용되는지 확인한 뒤에만 삭제 여부를 검토한다.
 - 최신 시각 기준 커밋 ac87d96229ea6541ccac229b4d1402f8ef7d1e3a의 GitHub Actions run 49238364764: TypeScript/Vite production build PASS, Node tests 41/41 PASS.
 - 실제 브라우저 캡처 QA는 수행하지 않았으므로 UNVERIFIED다.
+
+
+## 픽셀 아트 전환 진행 상태 — 2026-12-14 (3차 갱신)
+
+- 픽셀 배경 적용: 타이틀, 교육복지실, 교육복지실 연결 복도, 가정실, 일반 교실 연결 복도, 기술실 앞 일반 교실 구역.
+- 픽셀 캐릭터 적용: 주인공 정면/누운 포즈, SANZ 임시 실루엣 [PROTOTYPE].
+- 도미토리엘, 불리, 파프리카, 프로깃허브, 너드스타블룩 등 주요 캐릭터의 정식 시트는 아직 전환되지 않았다.
+- 꽃밭과 오프닝 컷신, 물이 흐르는 구관 배경은 전환 대기다.
+- 최신 코드 HEAD c560efcb463f56ad54a543219f93037f76f80f61의 GitHub Actions run 49238927437: TypeScript/Vite production build PASS, Node tests 41/41 PASS.
+- 실제 브라우저 캡처 QA는 수행하지 않았으므로 UNVERIFIED다.
