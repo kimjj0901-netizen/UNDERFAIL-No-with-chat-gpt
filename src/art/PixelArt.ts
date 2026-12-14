@@ -365,3 +365,118 @@ export function createPixelWelfareTextures(scene: Phaser.Scene): void {
   createCanvasTexture(scene, "welfare-classroom", 480, 270, drawWelfareClassroom);
   createCanvasTexture(scene, "welfare-corridor", 480, 270, drawWelfareCorridor);
 }
+
+
+function drawHomeEconomicsRoom(context: PixelContext): void {
+  const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  };
+
+  rect(0, 0, 480, 270, "#8b9080");
+  rect(0, 0, 480, 169, "#c9bea7");
+  rect(0, 0, 480, 11, "#485047");
+  rect(0, 14, 480, 3, "#88775f");
+  rect(0, 164, 480, 5, "#74624d");
+  rect(0, 169, 480, 101, "#7c8375");
+  for (let y = 180; y < 270; y += 22) rect(0, y, 480, 1, "#a4a692");
+  for (let x = 40; x < 480; x += 40) rect(x, 169, 1, 101, "#a4a692");
+
+  rect(18, 33, 101, 100, "#594f42");
+  rect(22, 37, 93, 92, "#728a83");
+  rect(26, 41, 85, 84, "#a9b7a9");
+  rect(66, 41, 4, 84, "#5e706a");
+  rect(26, 81, 85, 4, "#5e706a");
+  rect(18, 133, 101, 4, "#665743");
+
+  rect(137, 25, 119, 54, "#66513d");
+  rect(141, 29, 111, 46, "#9a845f");
+  rect(147, 35, 99, 34, "#43594d");
+  rect(154, 41, 23, 22, "#e1d8c6");
+  rect(184, 41, 23, 22, "#c8a879");
+  rect(214, 41, 26, 22, "#899a87");
+  rect(157, 46, 17, 2, "#6b7168");
+  rect(187, 46, 17, 2, "#6b7168");
+  rect(218, 46, 17, 2, "#6b7168");
+
+  rect(273, 28, 82, 76, "#594d3d");
+  rect(277, 32, 74, 68, "#9a8a70");
+  rect(282, 38, 64, 27, "#d9d1bf");
+  rect(286, 42, 16, 18, "#5d635d");
+  rect(307, 42, 16, 18, "#5d635d");
+  rect(328, 42, 14, 18, "#5d635d");
+  rect(282, 71, 64, 24, "#72644e");
+  rect(289, 77, 50, 3, "#c7b28d");
+  rect(289, 85, 50, 3, "#c7b28d");
+  rect(281, 100, 66, 4, "#473f34");
+
+  rect(367, 25, 87, 85, "#625441");
+  rect(371, 29, 79, 77, "#9a8768");
+  rect(375, 52, 71, 3, "#5c503f");
+  rect(375, 79, 71, 3, "#5c503f");
+  for (const x of [379, 402, 425]) {
+    rect(x, 35, 16, 14, "#e0d6c1");
+    rect(x, 58, 16, 18, "#c2a87b");
+    rect(x, 86, 16, 15, "#a5b0a0");
+  }
+
+  rect(80, 120, 320, 41, "#554638");
+  rect(84, 124, 312, 32, "#98734e");
+  rect(88, 129, 304, 22, "#c09b6d");
+  rect(88, 137, 304, 2, "#876344");
+  rect(94, 160, 7, 13, "#504639");
+  rect(379, 160, 7, 13, "#504639");
+
+  rect(11, 184, 39, 72, "#536052");
+  rect(14, 187, 33, 66, "#788575");
+  rect(17, 197, 27, 3, "#c8b890");
+  rect(17, 210, 27, 3, "#c8b890");
+  rect(17, 223, 27, 3, "#c8b890");
+  rect(44, 206, 2, 3, "#e2d7be");
+
+  rect(427, 176, 43, 85, "#536052");
+  rect(431, 180, 35, 77, "#788575");
+  rect(435, 193, 27, 3, "#c8b890");
+  rect(435, 209, 27, 3, "#c8b890");
+  rect(435, 225, 27, 3, "#c8b890");
+  rect(455, 215, 3, 4, "#e2d7be");
+}
+
+function drawClassroomWingRoom(context: PixelContext): void {
+  const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  };
+
+  rect(0, 0, 480, 270, "#626b67");
+  rect(0, 0, 480, 153, "#b7b4a9");
+  rect(0, 0, 480, 13, "#777970");
+  rect(0, 13, 480, 3, "#ded8c9");
+  rect(0, 148, 480, 5, "#716d62");
+  rect(0, 153, 480, 117, "#7b8278");
+  rect(0, 158, 480, 3, "#a6a998");
+
+  for (let y = 174; y < 270; y += 22) rect(0, y, 480, 1, "#9ca394");
+  for (let x = 32; x < 480; x += 48) rect(x, 161, 1, 109, "#8e9689");
+
+  rect(27, 34, 88, 5, "#8c8676");
+  rect(135, 34, 88, 5, "#8c8676");
+  rect(243, 34, 88, 5, "#8c8676");
+  rect(351, 34, 88, 5, "#8c8676");
+  rect(27, 43, 412, 2, "#9b9586");
+
+  rect(421, 44, 45, 105, "#56564f");
+  rect(425, 48, 37, 97, "#847b69");
+  rect(430, 54, 27, 85, "#465854");
+  rect(437, 54, 3, 85, "#c3b79b");
+  rect(450, 92, 4, 4, "#d4c397");
+
+  rect(0, 146, 480, 4, "#5e625c");
+  rect(0, 152, 480, 2, "#c8c0ad");
+  for (let x = 12; x < 480; x += 96) rect(x, 48, 1, 96, "#a49f92");
+}
+
+export function createPixelSchoolRoomTextures(scene: Phaser.Scene): void {
+  createCanvasTexture(scene, "home-economics-room", 480, 270, drawHomeEconomicsRoom);
+  createCanvasTexture(scene, "classroom-wing-room", 480, 270, drawClassroomWingRoom);
+}

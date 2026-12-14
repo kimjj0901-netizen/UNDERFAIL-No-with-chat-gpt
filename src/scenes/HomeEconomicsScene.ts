@@ -69,9 +69,9 @@ export class HomeEconomicsScene extends Phaser.Scene {
     }).setOrigin(0.5).setDepth(19);
 
     const exitArt = this.add.graphics().setDepth(14);
-    exitArt.fillStyle(0x1a2824, 1).fillRoundedRect(430, 92, 100, 126, 8);
-    exitArt.lineStyle(3, 0xbba77f, 0.95).strokeRoundedRect(430, 92, 100, 126, 8);
-    exitArt.fillStyle(0x52655e, 1).fillRoundedRect(441, 103, 78, 104, 4);
+    exitArt.fillStyle(0x1a2824, 1).fillRect(430, 92, 100, 126);
+    exitArt.lineStyle(3, 0xbba77f, 0.95).strokeRect(430, 92, 100, 126);
+    exitArt.fillStyle(0x52655e, 1).fillRect(441, 103, 78, 104);
     exitArt.fillStyle(0xd9c28e, 1).fillCircle(508, 160, 4);
     this.add.text(480, 72, "연결 복도", {
       fontFamily: "'Noto Serif KR', serif", fontSize: "12px", color: "#f1ead7",
@@ -202,10 +202,10 @@ export class HomeEconomicsScene extends Phaser.Scene {
     for (let index = 0; index < HOME_ECONOMICS_STATIONS.length; index += 1) {
       const station = HOME_ECONOMICS_STATIONS[index];
       const graphic = this.add.graphics().setDepth(16);
-      graphic.fillStyle(0x263b35, 0.96).fillRoundedRect(station.x - 62, 326, 124, 48, 7);
-      graphic.lineStyle(2, 0xc5b184, 0.94).strokeRoundedRect(station.x - 62, 326, 124, 48, 7);
-      graphic.fillStyle(0xe4d4b1, 0.18).fillCircle(station.x, 350, 15);
-      graphic.lineStyle(2, 0xd9c28e, 0.88).strokeCircle(station.x, 350, 15);
+      graphic.fillStyle(0x252a28, 1).fillRect(station.x - 62, 326, 124, 48);
+      graphic.lineStyle(2, 0xd8d4c9, 1).strokeRect(station.x - 62, 326, 124, 48);
+      graphic.fillStyle(0xaaa99a, 1).fillRect(station.x - 11, 339, 22, 22);
+      graphic.lineStyle(2, 0xe3dfd5, 1).strokeRect(station.x - 11, 339, 22, 22);
       this.add.text(station.x, 389, station.label, {
         fontFamily: "'Noto Sans KR', sans-serif",
         fontSize: "12px",
@@ -522,9 +522,9 @@ export class HomeEconomicsScene extends Phaser.Scene {
     if (!dialogue) return;
 
     const panel = this.add.graphics().setDepth(50);
-    panel.fillStyle(0x13231f, 0.98).fillRoundedRect(40, 308, 880, 206, 12);
-    panel.lineStyle(2, 0xbba77f, 0.98).strokeRoundedRect(40, 308, 880, 206, 12);
-    panel.lineStyle(1, 0x758476, 0.68).strokeRoundedRect(50, 318, 860, 186, 8);
+    panel.fillStyle(0x13231f, 0.98).fillRect(40, 308, 880, 206);
+    panel.lineStyle(2, 0xbba77f, 0.98).strokeRect(40, 308, 880, 206);
+    panel.lineStyle(1, 0x758476, 0.68).strokeRect(50, 318, 860, 186);
     this.dialogueObjects.push(panel);
 
     this.dialogueObjects.push(this.add.text(70, 326, dialogue.speaker, {

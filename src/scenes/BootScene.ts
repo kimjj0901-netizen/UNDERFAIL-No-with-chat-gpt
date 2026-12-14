@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { createPixelPlayerLyingTexture, createPixelPlayerTexture, createPixelTitleTexture, createPixelWelfareTextures } from "../art/PixelArt";
+import { createPixelPlayerLyingTexture, createPixelPlayerTexture, createPixelTitleTexture, createPixelWelfareTextures, createPixelSchoolRoomTextures } from "../art/PixelArt";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -24,9 +24,7 @@ export class BootScene extends Phaser.Scene {
     this.load.svg("warm-thermos", "/assets/items/warm_thermos.svg", { width: 90, height: 110 });
     this.load.svg("welfare-phone", "/assets/items/welfare_phone.svg", { width: 90, height: 120 });
     this.load.svg("character-nerdstablook", "/assets/characters/nerdstablook.svg", { width: 180, height: 230 });
-    this.load.svg("home-economics-room", "/assets/rooms/home_economics_room.svg", { width: 960, height: 540 });
     this.load.svg("character-paprika-prototype", "/assets/characters/paprika_teacher_prototype.svg", { width: 150, height: 210 });
-    this.load.svg("classroom-wing-room", "/assets/rooms/classroom_wing_room.svg", { width: 960, height: 540 });
     this.load.svg("old-wing-bridge", "/assets/rooms/old_wing_bridge.svg", { width: 960, height: 540 });
     this.load.svg("waterfall-entrance", "/assets/rooms/waterfall_entrance.svg", { width: 960, height: 540 });
     this.load.svg("waterfall-platforms", "/assets/rooms/waterfall_platforms.svg", { width: 960, height: 540 });
@@ -52,6 +50,7 @@ export class BootScene extends Phaser.Scene {
     createPixelPlayerTexture(this);
     createPixelPlayerLyingTexture(this);
     createPixelWelfareTextures(this);
+    createPixelSchoolRoomTextures(this);
     this.scene.start("TitleScene");
   }
 }

@@ -72,10 +72,10 @@ export class ClassroomWingScene extends Phaser.Scene {
 
   private drawForeground():void{
     const g=this.add.graphics().setDepth(8);
-    for(let i=0;i<5;i++){const x=42+i*176;g.fillStyle(0x1d2d32,0.95).fillRoundedRect(x,72,146,174,6);g.lineStyle(2,0xa89570,0.7).strokeRoundedRect(x,72,146,174,6);g.fillStyle(0x536c65,0.55).fillRoundedRect(x+12,84,122,150,3);}
-    g.fillStyle(0x18282c,0.96).fillRoundedRect(42,104,148,148,7);g.lineStyle(2,0xbba77f,0.85).strokeRoundedRect(42,104,148,148,7);
+    for(let i=0;i<5;i++){const x=42+i*176;g.fillStyle(0x545a56,1).fillRect(x,72,146,174);g.lineStyle(2,0x363c39,1).strokeRect(x,72,146,174);g.fillStyle(0x7b8177,1).fillRect(x+12,84,122,150);}
+    g.fillStyle(0x343b38,1).fillRect(42,104,148,148);g.lineStyle(2,0xd8d4c9,1).strokeRect(42,104,148,148);
     this.add.text(116,126,"SANZ LINK",{fontFamily:"monospace",fontSize:"10px",color:"#ead5a7"}).setOrigin(0.5).setDepth(9);
-    g.fillStyle(0x172629,0.96).fillRoundedRect(750,98,170,116,7);g.lineStyle(2,0xbba77f,0.8).strokeRoundedRect(750,98,170,116,7);
+    g.fillStyle(0x3a423d,1).fillRect(750,98,170,116);g.lineStyle(2,0xd8d4c9,1).strokeRect(750,98,170,116);
     this.add.text(835,116,"간이 판매대",{fontFamily:"'Noto Serif KR', serif",fontSize:"13px",color:"#f1ead7"}).setOrigin(0.5).setDepth(9);
     this.add.image(812,170,"welfare-sprout").setDisplaySize(38,38).setDepth(10);
     this.add.text(860,170,"간식",{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"12px",color:"#e5d6b5"}).setOrigin(0.5).setDepth(10);
@@ -251,7 +251,7 @@ export class ClassroomWingScene extends Phaser.Scene {
   }
   private renderDialogue():void{
     this.clearDialogueObjects();const d=this.dialogue;if(!d)return;
-    const panel=this.add.graphics().setDepth(50);panel.fillStyle(0x091316,0.98).fillRoundedRect(40,326,880,174,12);panel.lineStyle(2,0xbca477,0.96).strokeRoundedRect(40,326,880,174,12);panel.lineStyle(1,0x6d8176,0.66).strokeRoundedRect(50,336,860,154,8);this.dialogueObjects.push(panel);
+    const panel=this.add.graphics().setDepth(50);panel.fillStyle(0x091316,0.98).fillRect(40,326,880,174);panel.lineStyle(2,0xbca477,0.96).strokeRect(40,326,880,174);panel.lineStyle(1,0x6d8176,0.66).strokeRect(50,336,860,154);this.dialogueObjects.push(panel);
     this.dialogueObjects.push(this.add.text(70,346,d.speaker,{fontFamily:"'Noto Serif KR', serif",fontSize:"15px",color:"#e4c98d",fontStyle:"bold"}).setDepth(51));
     this.dialogueObjects.push(this.add.text(70,377,d.lines[d.page]??"",{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"13px",color:"#f0eadb",wordWrap:{width:810},lineSpacing:5}).setDepth(51));
     if(d.choices?.length){d.choices.forEach((choice,i)=>this.dialogueObjects.push(this.add.text(82,430+i*22,(i===d.choiceIndex?"▶ ":"  ")+choice,{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"12px",color:i===d.choiceIndex?"#eed394":"#bac4b8"}).setDepth(51)));this.dialogueObjects.push(this.add.text(886,479,"↑↓ 선택 · Z / ENTER 확정 · X 취소",{fontFamily:"monospace",fontSize:"9px",color:"#b1bdaf"}).setOrigin(1,0.5).setDepth(51));}
