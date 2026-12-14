@@ -116,6 +116,6 @@ Branch: main
 - 원작 UNDERTALE의 고유 자산을 복제하거나 외부 음악을 사용하지 않았다.
 
 ### 검증
-- 자동 빌드/테스트: GitHub Actions 실행 결과 확인 중.
+- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.\n- TypeScript + Vite production build: PASS (Vite built in 4.30s).\n- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
 - 브라우저 직접 플레이·화면 캡처·사운드 청취: UNVERIFIED.
 - 이 단계는 도입부 자산의 1차 전환이며 전체 게임 픽셀 아트 완료를 의미하지 않는다.

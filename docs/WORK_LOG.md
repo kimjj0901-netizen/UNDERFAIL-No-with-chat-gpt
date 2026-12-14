@@ -706,5 +706,5 @@
 - 공통 전투 에셋과 다른 Scene의 기존 SVG 참조는 유지했다.
 
 ### 검증
-- GitHub Actions: 이 커밋 push 후 TypeScript/Vite build 및 Node test 결과를 별도 확인한다.
+- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.\n- TypeScript + Vite production build: PASS (Vite built in 4.30s).\n- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
 - 브라우저 직접 플레이/화면 캡처/오디오 검수: UNVERIFIED.
