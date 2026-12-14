@@ -41,7 +41,7 @@ const OPENING_LAYOUTS: OpeningLayout[] = [
   {
     texture: "opening-past-school-pixel",
     panelX: 44, panelY: 40, panelWidth: 430, panelHeight: 162,
-    panelColor: 0x17283d, panelAlpha: 0.91, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
+    panelColor: 0x17283d, panelAlpha: 0.72, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
     textX: 68, kickerY: 62, bodyY: 111, pageX: 68, pageY: 185,
     continueX: 452, continueY: 190, wrapWidth: 376,
     kickerSize: 27, bodySize: 18, kickerColor: "#ffd36f", bodyColor: "#fff5e9", pageColor: "#b9dce0",
@@ -51,7 +51,7 @@ const OPENING_LAYOUTS: OpeningLayout[] = [
   {
     texture: "opening-past-school-detail-pixel",
     panelX: 530, panelY: 36, panelWidth: 410, panelHeight: 212,
-    panelColor: 0x25223e, panelAlpha: 0.93, strokeColor: 0xe98a68, strokeAlpha: 0.95,
+    panelColor: 0x25223e, panelAlpha: 0.82, strokeColor: 0xe98a68, strokeAlpha: 0.95,
     textX: 554, kickerY: 60, bodyY: 108, pageX: 554, pageY: 220,
     continueX: 916, continueY: 232, wrapWidth: 354,
     kickerSize: 22, bodySize: 17, kickerColor: "#ffd28a", bodyColor: "#fff2e7", pageColor: "#e6c5b5",
@@ -71,7 +71,7 @@ const OPENING_LAYOUTS: OpeningLayout[] = [
   {
     texture: "opening-present-pixel",
     panelX: 600, panelY: 42, panelWidth: 320, panelHeight: 204,
-    panelColor: 0x172b43, panelAlpha: 0.94, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
+    panelColor: 0x172b43, panelAlpha: 0.84, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
     textX: 622, kickerY: 62, bodyY: 108, pageX: 622, pageY: 220,
     continueX: 894, continueY: 229, wrapWidth: 274,
     kickerSize: 20, bodySize: 15, kickerColor: "#aee1df", bodyColor: "#fff5e9", pageColor: "#c0d9dc",
@@ -81,7 +81,7 @@ const OPENING_LAYOUTS: OpeningLayout[] = [
   {
     texture: "opening-present-detail-pixel",
     panelX: 42, panelY: 366, panelWidth: 565, panelHeight: 158,
-    panelColor: 0x20223c, panelAlpha: 0.95, strokeColor: 0xe96c59, strokeAlpha: 0.95,
+    panelColor: 0x20223c, panelAlpha: 0.85, strokeColor: 0xe96c59, strokeAlpha: 0.95,
     textX: 68, kickerY: 380, bodyY: 428, pageX: 68, pageY: 500,
     continueX: 585, continueY: 506, wrapWidth: 508,
     kickerSize: 22, bodySize: 17, kickerColor: "#ffb56f", bodyColor: "#fff3e8", pageColor: "#d8c6c0",

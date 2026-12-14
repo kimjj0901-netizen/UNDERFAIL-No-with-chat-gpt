@@ -706,5 +706,42 @@
 - 공통 전투 에셋과 다른 Scene의 기존 SVG 참조는 유지했다.
 
 ### 검증
-- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.\n- TypeScript + Vite production build: PASS (Vite built in 4.30s).\n- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
+- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.
+- TypeScript + Vite production build: PASS (Vite built in 4.30s).
+- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
 - 브라우저 직접 플레이/화면 캡처/오디오 검수: UNVERIFIED.
+
+
+## 2026-12-14 — M2O: 오프닝 비주얼 4단계 검토 및 2차 수정
+
+### 1차 검토 — 화면 구성과 장면 정체성
+- 타이틀의 학교 복도/벽면 표지, 이름 입력의 사물함 복도, 과거 학교, 폐교 장면, 현재 학교, 꽃밭이 서로 다른 장면으로 분리되는지 코드의 좌표와 배경 구조를 검토했다.
+- 과거 학교의 첫 페이지 패널이 학교 건물의 중심부를 거의 가리는 문제를 발견했다. 1페이지 패널 투명도를 0.91에서 0.72로 낮춰 배경의 주요 실루엣이 비쳐 보이도록 수정했다.
+- 2페이지·4페이지·5페이지의 패널도 각각 0.82/0.84/0.85로 조정하여 장면별 배경 노출량을 구분했다. 폐교 확인서 장면은 이야기의 핵심 시각 소재이므로 높은 패널 대비를 유지했다.
+
+### 2차 검토 — 색채·실루엣·픽셀 배율
+- 과거 학교/현재 학교/꽃밭/전투의 팔레트가 서로 다른 온도와 대비를 갖는지 색상 상수와 배경 드로잉을 비교했다.
+- 불리 스프라이트의 표시 크기는 84×126으로 native 28×42의 3배 정수 배율임을 확인했다.
+- 1차 구현에서 불리의 이름표가 축소된 스프라이트 머리 위에서 과도하게 떨어져 있음을 발견했다. 이름표 y 좌표를 250에서 270으로 내려 캐릭터 표시 상단과의 간격을 줄였다.
+- 실제 픽셀 외형의 미술적 승인과 표정 애니메이션은 브라우저 화면 또는 최종 캐릭터 시트가 없으므로 미완료로 남긴다.
+
+### 3차 검토 — 입력·UI·진행 기능
+- 이름 입력의 HTML input, 12자 제한, 한글 입력 경로, Enter 처리, 마우스 제출, 빈 값 검증 및 Scene 종료 시 이벤트 제거를 확인했다.
+- 에러 메시지의 기준 y=474가 이름 입력 패널의 아래 테두리(y=475)와 너무 가까운 문제를 발견했다. 패널 높이를 360에서 370으로 늘리고 에러 메시지 위치를 y=462로 옮겼다.
+- 불리 전투의 새 명령 바는 포인터 hit-area를 세그먼트별로 생성하고 기존 메뉴 인덱스/콜백을 호출한다. 키보드 좌우 이동 및 기존 명령 실행 코드는 유지된다.
+- 공용 drawEncounterCommandRow 함수는 그대로 유지해 다른 전투 Scene에 대한 변경 영향을 차단했다.
+
+### 4차 검토 — 스토리·정사·회귀 및 CI
+- src/data/openingContent.ts의 5개 OPENING_PAGES 원문 및 순서가 변경되지 않았음을 원격 blob SHA로 확인했다.
+- 보호 파일 CREATIVE_DECISION_WORKBOOK.md와 docs/story/UNDERFAIL_START_TO_CHAMBER_BATTLE_DIALOGUE_INDEX_v5.md는 커밋 변경 목록에 없다.
+- 기존 SVG 파일/로드 경로는 삭제하지 않았다.
+- GitHub Actions run 49245921715 / commit 7eaca560c5770a85de6645f9fc5e93a03a1668a4: completed / success.
+- TypeScript + Vite production build: PASS (Vite 3.50s; 40 modules transformed).
+- Node test suite: 41 passed / 0 failed / 0 skipped.
+- Vite bundle size warning: main JavaScript chunk is 1,675.93 kB, above the 500 kB advisory threshold. This warning is not a build failure and was not caused/solved in this task.
+- npm run lint: package.json에 스크립트가 없어 실행하지 않았다.
+- 실제 브라우저 플레이, 화면 크기별 스크린샷, 입력 동작 수동 확인, 오디오 청취: UNVERIFIED.
+
+### 남은 제한
+- 이 네 차례 검토는 원격 소스, 좌표, 변경 diff 및 CI 로그에 근거한 검토다. 브라우저 스크린샷을 직접 관찰한 미술 QA로 간주하지 않는다.
+- 타이틀/이름 입력/프롤로그/꽃밭/불리 전투의 최종 시각 승인 상태는 미완료이며 [PROTOTYPE]으로 유지한다.

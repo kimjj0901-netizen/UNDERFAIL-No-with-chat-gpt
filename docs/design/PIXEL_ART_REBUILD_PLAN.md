@@ -21,7 +21,7 @@ Branch: main
 | 범위 | 변경 내용 | 상태 |
 |---|---|---|
 | 렌더러 | Phaser 4.2.1 pixelArt + CSS pixelated | 적용 |
-| 타이틀 | 배정 통지서 중심의 책상 구도·텍스트 선택 UI | 도입부 2차 적용 |
+| 타이틀 | 학교 복도 벽면 표지와 통합된 제목 로고·새 게임 선택 | [PROTOTYPE] M2O 적용 |
 | 주인공 | 20×32 정면 픽셀 스프라이트 | [PROTOTYPE] 적용 |
 | 기상 연출 | 32×20 누운 포즈 → 정면 포즈 교차 전환 | [PROTOTYPE] 적용 |
 | 전투 UI | 단색 직각 패널·명령·선택 프레임 | 공통 helper 적용 |
@@ -30,7 +30,11 @@ Branch: main
 | 가정실 | 480×270 픽셀 배경 | 1차 전환 |
 | 일반 교실 연결 복도 | 480×270 픽셀 배경 | 1차 전환 |
 | 기술실 앞 일반 교실 | 480×270 픽셀 배경 | 1차 전환 |
-| SANZ | 20×40 픽셀 임시 실루엣 | [PROTOTYPE] |\n| 이름 입력 | 종이 질감 배경·밑줄 입력 UI | 2차 적용 |\n| 오프닝 | 5페이지 픽셀 배경과 페이지별 레이아웃 | 2차 적용 |\n| 꽃밭 | 480×270 픽셀 배경 | 2차 적용 |\n| 불리·도미토리엘 | 기존 SVG 실루엣을 바탕으로 한 픽셀 임시 시트 | [PROTOTYPE] |
+| SANZ | 20×40 픽셀 임시 실루엣 | [PROTOTYPE] |
+| 이름 입력 | 사물함 복도 배경·어두운 프레임·HTML input 유지 | [PROTOTYPE] M2O 적용 |
+| 오프닝 | 5페이지별 다른 위치·팔레트·배경 노출량 | [PROTOTYPE] M2O 적용 |
+| 꽃밭 | 겹친 언덕·중경·꽃 군집·전경 식물 | [PROTOTYPE] M2O 적용 |
+| 불리·도미토리엘 | 기존 SVG 실루엣을 바탕으로 한 픽셀 임시 시트 | [PROTOTYPE] 도입부 적용 |
 
 ## 반복 구현 순서
 
@@ -116,6 +120,20 @@ Branch: main
 - 원작 UNDERTALE의 고유 자산을 복제하거나 외부 음악을 사용하지 않았다.
 
 ### 검증
-- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.\n- TypeScript + Vite production build: PASS (Vite built in 4.30s).\n- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
+- GitHub Actions run 49241902294 / commit `4e06a8e9addd71641a0bc7e9e3327bcebf9dba45`: completed / success.
+- TypeScript + Vite production build: PASS (Vite built in 4.30s).
+- Node test suite: 41 tests / 41 pass / 0 fail / 0 skipped.
 - 브라우저 직접 플레이·화면 캡처·사운드 청취: UNVERIFIED.
 - 이 단계는 도입부 자산의 1차 전환이며 전체 게임 픽셀 아트 완료를 의미하지 않는다.
+
+
+## 2026-12-14 — M2O 오프닝 비주얼 검토 결과
+
+- 타이틀: 종이/배정통지서 중심 책상 구도를 학교 복도와 벽면 표지 구도로 교체. 승인되지 않은 부제 문구 제거.
+- 이름 입력: 사물함 복도 배경과 어두운 프레임. HTML input 유지.
+- 프롤로그: 5페이지의 원문과 순서를 그대로 유지하고 각 페이지의 패널 위치·색·투명도를 다르게 적용.
+- 꽃밭: 언덕 실루엣과 높이가 다른 꽃, 전경 식물, 중앙 왼쪽의 캐릭터 공간을 배치.
+- 불리 전투: 불리 전투만 사용하는 연속 명령 바를 추가하고 기존 공용 명령 helper는 보존.
+- CI: run 49245921715 성공, TypeScript/Vite build PASS, Node tests 41/41 PASS.
+- 화면 캡처 기반 브라우저 QA는 수행되지 않았으므로 UNVERIFIED.
+- 현재 구현은 [PROTOTYPE]이며 최종 아트 승인으로 간주하지 않는다.

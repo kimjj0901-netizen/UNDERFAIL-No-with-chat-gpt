@@ -16,7 +16,7 @@ export class NameEntryScene extends Phaser.Scene {
     this.add.image(480, 270, "underfail-name-entry-pixel")
       .setDisplaySize(960, 540)
       .setDepth(0);
-    this.add.rectangle(480, 295, 620, 360, 0x101d30, 0.92)
+    this.add.rectangle(480, 295, 620, 370, 0x101d30, 0.92)
       .setStrokeStyle(3, 0x8ecbd2, 0.96).setDepth(1);
     this.add.rectangle(480, 119, 620, 5, 0xe96c59, 1).setDepth(2);
 
@@ -63,7 +63,7 @@ export class NameEntryScene extends Phaser.Scene {
       color: "#b9d3dc",
     }).setOrigin(0.5).setDepth(3);
 
-    this.errorText = this.add.text(480, 474, "", {
+    this.errorText = this.add.text(480, 462, "", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "13px",
       color: "#9b4d43",

@@ -77,7 +77,7 @@ export class FlowerFieldScene extends Phaser.Scene {
       strokeThickness: 4,
     }).setOrigin(0.5).setDepth(20);
 
-    this.add.text(712, 250, "불리", {
+    this.add.text(712, 270, "불리", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "13px",
       color: "#fff0df",
