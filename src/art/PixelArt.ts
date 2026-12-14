@@ -480,3 +480,102 @@ export function createPixelSchoolRoomTextures(scene: Phaser.Scene): void {
   createCanvasTexture(scene, "home-economics-room", 480, 270, drawHomeEconomicsRoom);
   createCanvasTexture(scene, "classroom-wing-room", 480, 270, drawClassroomWingRoom);
 }
+
+
+function drawGeneralClassroom(context: PixelContext): void {
+  const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  };
+
+  // Classroom wall and durable school flooring.
+  rect(0, 0, 480, 270, "#777f76");
+  rect(0, 0, 480, 180, "#b8b4a8");
+  rect(0, 0, 480, 12, "#74766d");
+  rect(0, 13, 480, 3, "#ded7c7");
+  rect(0, 174, 480, 6, "#656a62");
+  rect(0, 180, 480, 90, "#777f76");
+  for (let y = 192; y < 270; y += 18) rect(0, y, 480, 1, "#a1a493");
+  for (let x = 32; x < 480; x += 40) rect(x, 181, 1, 89, "#92998c");
+
+  // Metal lockers along the student corridor.
+  for (let i = 0; i < 7; i += 1) {
+    const x = 17 + i * 36;
+    rect(x, 58, 29, 82, "#444b49");
+    rect(x + 2, 60, 25, 78, "#7b827a");
+    rect(x + 5, 65, 2, 64, "#a5a99b");
+    rect(x + 10, 71, 14, 2, "#56605a");
+    rect(x + 10, 79, 14, 2, "#56605a");
+    rect(x + 21, 97, 2, 2, "#ded5bd");
+    rect(x + 2, 136, 25, 2, "#343c3a");
+  }
+
+  // Tech laboratory entrance and resin sample display.
+  rect(134, 43, 78, 111, "#4a4e48");
+  rect(138, 47, 70, 103, "#746f5f");
+  rect(144, 53, 58, 91, "#3f5049");
+  rect(149, 58, 48, 80, "#64736a");
+  rect(148, 72, 50, 3, "#c8b995");
+  rect(148, 83, 50, 2, "#c8b995");
+  rect(148, 94, 50, 2, "#c8b995");
+  rect(204, 95, 4, 8, "#ded0ac");
+
+  rect(143, 104, 57, 48, "#333b38");
+  rect(147, 108, 49, 40, "#6a7770");
+  rect(151, 112, 41, 31, "#9da99c");
+  rect(155, 116, 8, 23, "#d5c29a");
+  rect(169, 119, 19, 18, "#82958a");
+  rect(158, 112, 2, 4, "#4b5750");
+  rect(177, 112, 2, 4, "#4b5750");
+
+  // Workbench and storage drawers.
+  rect(255, 171, 111, 13, "#46443a");
+  rect(260, 174, 101, 7, "#997650");
+  rect(261, 184, 6, 24, "#5b5142");
+  rect(352, 184, 6, 24, "#5b5142");
+  rect(270, 166, 21, 5, "#aeb5a8");
+  rect(300, 166, 17, 5, "#c2a577");
+
+  // Low cabinet near the return path.
+  rect(14, 180, 57, 81, "#3d4641");
+  rect(18, 184, 49, 73, "#748174");
+  rect(23, 194, 39, 4, "#c6b991");
+  rect(23, 206, 39, 4, "#c6b991");
+  rect(23, 218, 39, 4, "#c6b991");
+  rect(58, 209, 3, 3, "#e0d4b8");
+
+  // Adjacent home-economics room doorway.
+  rect(408, 177, 62, 87, "#414a44");
+  rect(412, 181, 54, 79, "#7b8577");
+  rect(418, 187, 42, 67, "#4b6158");
+  rect(438, 187, 3, 67, "#c4b795");
+  rect(453, 217, 4, 4, "#e0d1ad");
+}
+
+export function createPixelGeneralClassroomTextures(scene: Phaser.Scene): void {
+  createCanvasTexture(scene, "general-classroom-room", 480, 270, drawGeneralClassroom);
+  createCanvasTexture(scene, "character-sanz-prototype", 20, 40, (context) => {
+    const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+      context.fillStyle = color;
+      context.fillRect(x, y, width, height);
+    };
+    // Temporary silhouette only; it does not establish SANZ's final character design.
+    rect(5, 1, 10, 12, "#252a2a");
+    rect(4, 4, 12, 11, "#b68f70");
+    rect(3, 3, 4, 10, "#252a2a");
+    rect(13, 3, 4, 9, "#252a2a");
+    rect(7, 8, 1, 1, "#eee8d9");
+    rect(12, 8, 1, 1, "#eee8d9");
+    rect(8, 12, 5, 1, "#705343");
+    rect(3, 14, 14, 17, "#182326");
+    rect(5, 15, 10, 13, "#394541");
+    rect(1, 16, 4, 12, "#182326");
+    rect(15, 16, 4, 12, "#182326");
+    rect(1, 27, 4, 2, "#b68f70");
+    rect(15, 27, 4, 2, "#b68f70");
+    rect(4, 30, 5, 8, "#282e2d");
+    rect(11, 30, 5, 8, "#282e2d");
+    rect(3, 37, 6, 2, "#151b1c");
+    rect(11, 37, 6, 2, "#151b1c");
+  });
+}

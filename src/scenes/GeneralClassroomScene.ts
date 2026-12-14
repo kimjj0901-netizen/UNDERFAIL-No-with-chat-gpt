@@ -80,80 +80,63 @@ export class GeneralClassroomScene extends Phaser.Scene {
   }
 
   private drawEnvironment(): void {
-    const g = this.add.graphics().setDepth(0);
-    g.fillStyle(0x1d3036, 1).fillRect(0, 0, 960, 540);
-    g.fillStyle(0x293d40, 1).fillRect(0, 0, 960, 360);
-    g.fillStyle(0x343d3a, 1).fillRect(0, 360, 960, 180);
-    for (let y = 48; y < 354; y += 58) g.lineStyle(1, 0x708079, 0.24).lineBetween(0, y, 960, y);
-    for (let x = 0; x < 960; x += 80) g.lineStyle(1, 0x708079, 0.24).lineBetween(x, 0, x, 360);
-    for (let y = 392; y < 540; y += 36) g.lineStyle(1, 0x708079, 0.24).lineBetween(0, y, 960, y);
+    this.add.image(480, 270, "general-classroom-room")
+      .setDisplaySize(960, 540)
+      .setDepth(0);
 
-    for (let i = 0; i < 7; i += 1) {
-      const lockerX = 34 + i * 72;
-      g.fillStyle(0x1b282d, 1).fillRoundedRect(lockerX, 116, 58, 164, 5);
-      g.lineStyle(2, 0x72817a, 0.62).strokeRoundedRect(lockerX, 116, 58, 164, 5);
-      g.fillStyle(0xc2a675, 0.8).fillCircle(lockerX + 47, 198, 2);
-    }
-    g.fillStyle(0x142226, 1).fillRoundedRect(270, 88, 154, 218, 7);
-    g.lineStyle(3, 0xb39a6d, 0.9).strokeRoundedRect(270, 88, 154, 218, 7);
-    g.fillStyle(0x36524d, 1).fillRoundedRect(286, 104, 122, 185, 4);
     this.add.text(348, 143, "TECH LAB", {
-      fontFamily: "monospace", fontSize: "12px", color: "#e5d3a7",
+      fontFamily: "monospace",
+      fontSize: "12px",
+      color: "#f0ede5",
+      backgroundColor: "#343b38",
+      padding: { x: 4, y: 2 },
     }).setOrigin(0.5).setDepth(3);
 
-    // SAN resin sample: a story clue, not a crafting or chemistry system.
-    g.fillStyle(0x17282b, 0.95).fillRoundedRect(288, 210, 108, 94, 5);
-    g.lineStyle(2, 0xb4a075, 0.9).strokeRoundedRect(288, 210, 108, 94, 5);
-    g.fillStyle(0x8aa39a, 0.18).fillRoundedRect(298, 220, 88, 72, 3);
-    g.fillStyle(0xd4c29a, 0.8).fillRoundedRect(309, 232, 20, 45, 4);
-    g.fillStyle(0x97a89d, 0.78).fillRoundedRect(339, 238, 36, 35, 4);
     this.add.text(342, 315, "RESIN SAMPLE", {
-      fontFamily: "monospace", fontSize: "9px", color: "#d6c49b",
+      fontFamily: "monospace",
+      fontSize: "9px",
+      color: "#eee9dc",
+      backgroundColor: "#343b38",
+      padding: { x: 3, y: 2 },
     }).setOrigin(0.5).setDepth(4);
 
-    // Workbench and temporary SANZ silhouette.
-    g.fillStyle(0x3e3930, 1).fillRoundedRect(510, 342, 220, 24, 5);
-    g.fillStyle(0x786347, 1).fillRect(522, 366, 12, 52);
-    g.fillStyle(0x786347, 1).fillRect(705, 366, 12, 52);
-    g.fillStyle(0x9ca89b, 0.75).fillRoundedRect(548, 328, 42, 14, 3);
-    g.fillStyle(0xc7ab77, 0.8).fillRoundedRect(606, 328, 34, 14, 3);
-    const person = this.add.graphics().setDepth(16);
-    person.fillStyle(0x182326, 1).fillRoundedRect(642, 220, 62, 94, 14);
-    person.fillStyle(0xb68f70, 1).fillCircle(673, 203, 22);
-    person.fillStyle(0x242a2c, 1).fillEllipse(673, 190, 46, 21);
-    person.fillStyle(0xe1d7bd, 1).fillCircle(666, 203, 3);
-    person.fillStyle(0xe1d7bd, 1).fillCircle(680, 203, 3);
+    this.add.image(673, 250, "character-sanz-prototype")
+      .setDisplaySize(60, 120)
+      .setDepth(16);
     this.add.text(673, 326, "SANZ [PROTOTYPE]", {
-      fontFamily: "monospace", fontSize: "10px", color: "#e4d2a6",
-      backgroundColor: "#1d302e", padding: { x: 5, y: 3 },
+      fontFamily: "monospace",
+      fontSize: "10px",
+      color: "#eee9dc",
+      backgroundColor: "#343b38",
+      padding: { x: 5, y: 3 },
     }).setOrigin(0.5).setDepth(17);
 
-    g.fillStyle(0x152326, 1).fillRoundedRect(28, 360, 112, 162, 7);
-    g.lineStyle(3, 0xb49b6d, 0.9).strokeRoundedRect(28, 360, 112, 162, 7);
-    g.fillStyle(0x314944, 1).fillRoundedRect(39, 370, 90, 142, 4);
-    g.fillStyle(0xd3b57a, 1).fillCircle(116, 440, 4);
-
-    // Adjacent home-economics doorway for the next story slice.
-    g.fillStyle(0x1a2828, 1).fillRoundedRect(818, 356, 118, 166, 7);
-    g.lineStyle(3, 0xbba77f, 0.94).strokeRoundedRect(818, 356, 118, 166, 7);
-    g.fillStyle(0x52655e, 1).fillRoundedRect(830, 368, 94, 142, 4);
-    g.fillStyle(0xd9c28e, 1).fillCircle(908, 438, 4);
     this.add.text(877, 386, "가정실", {
-      fontFamily: "'Noto Serif KR', serif", fontSize: "14px", color: "#f1ead7",
+      fontFamily: "'Noto Sans KR', 'Malgun Gothic', monospace",
+      fontSize: "14px",
+      color: "#f1eee5",
+      backgroundColor: "#343b38",
+      padding: { x: 4, y: 2 },
     }).setOrigin(0.5).setDepth(4);
     this.add.text(877, 406, "HOME", {
-      fontFamily: "monospace", fontSize: "9px", color: "#d9c28e",
+      fontFamily: "monospace",
+      fontSize: "9px",
+      color: "#eee9dc",
     }).setOrigin(0.5).setDepth(4);
 
     this.add.text(480, 30, "일반 교실 구역 · 기술실 앞", {
-      fontFamily: "'Noto Serif KR', serif", fontSize: "19px", color: "#f0e3c7",
-      stroke: "#15272b", strokeThickness: 3,
+      fontFamily: "'Noto Sans KR', 'Malgun Gothic', monospace",
+      fontSize: "19px",
+      color: "#292d2b",
     }).setOrigin(0.5).setDepth(5);
     this.add.text(480, 514, "이동: 방향키 / WASD  ·  조사: E / Z / ENTER", {
-      fontFamily: "monospace", fontSize: "10px", color: "#aab7ab",
+      fontFamily: "monospace",
+      fontSize: "10px",
+      color: "#f0ede5",
+      backgroundColor: "#343b38",
+      padding: { x: 4, y: 2 },
     }).setOrigin(0.5).setDepth(40);
   }
-
   private updateNearest(): void {
     let nearest: Target | undefined;
     let best = Infinity;
