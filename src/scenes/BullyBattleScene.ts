@@ -64,7 +64,7 @@ export class BullyBattleScene extends Phaser.Scene {
   }
 
   private drawArena(): void {
-    this.add.image(480, 270, "opening-flower-field")
+    this.add.image(480, 270, "opening-flower-field-pixel")
       .setDisplaySize(960, 540)
       .setAlpha(0.72);
     this.add.rectangle(480, 270, 960, 540, 0x07121b, 0.48);
@@ -95,7 +95,7 @@ export class BullyBattleScene extends Phaser.Scene {
     const aura = this.add.graphics();
     aura.lineStyle(2, 0xc58d8d, 0.3).strokeCircle(0, 8, 82);
     aura.lineStyle(1, 0xe5d1a9, 0.23).strokeCircle(0, 8, 98);
-    const portrait = this.add.image(0, 0, "character-bully").setDisplaySize(94, 126);
+    const portrait = this.add.image(0, 0, "character-bully-pixel").setDisplaySize(84, 126);
     c.add([aura, portrait]);
     return c;
   }
@@ -252,7 +252,7 @@ export class BullyBattleScene extends Phaser.Scene {
     arena.lineStyle(1, 0x5b6962, 0.8).strokeRect(286, 228, 388, 176);
     this.uiObjects.push(arena);
 
-    this.player = this.add.image(480, 315, "battle-marker")
+    this.player = this.add.image(480, 315, "battle-marker-pixel")
       .setDisplaySize(24, 24)
       .setDepth(35);
 
@@ -328,7 +328,7 @@ export class BullyBattleScene extends Phaser.Scene {
     const x = side === 0 ? 290 : 670;
     const vx = side === 0 ? 135 : -135;
     const vy = this.patternIndex % 3 === 0 ? 16 : -12;
-    const glyph = this.add.image(x, y, "promise-petal")
+    const glyph = this.add.image(x, y, "promise-petal-pixel")
       .setDisplaySize(20, 20)
       .setAlpha(0.92)
       .setDepth(34);
@@ -359,13 +359,13 @@ export class BullyBattleScene extends Phaser.Scene {
     this.message = undefined;
     this.enemy?.setAlpha(0.35);
 
-    const arc = this.add.image(480, 236, "rescue-arc")
+    const arc = this.add.image(480, 236, "rescue-arc-pixel")
       .setDisplaySize(820, 290)
       .setDepth(39)
       .setAlpha(0);
     this.tweens.add({ targets: arc, alpha: 0.95, duration: 650, ease: "Sine.Out" });
-    const teacher = this.add.image(152, 195, "character-domitoriell")
-      .setDisplaySize(96, 132)
+    const teacher = this.add.image(152, 195, "character-domitoriell-pixel")
+      .setDisplaySize(84, 144)
       .setDepth(40)
       .setAlpha(0);
     this.tweens.add({ targets: teacher, alpha: 1, x: 190, duration: 720, ease: "Cubic.Out" });

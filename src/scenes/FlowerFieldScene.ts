@@ -20,16 +20,19 @@ export class FlowerFieldScene extends Phaser.Scene {
     Atmosphere.cue("warning");
     GameSession.markBullyEncountered();
 
-    this.add.image(480, 270, "opening-flower-field").setDisplaySize(960, 540);
-    this.add.rectangle(480, 270, 960, 540, 0x091621, 0.12);
+    this.add.image(480, 270, "opening-flower-field-pixel")
+      .setDisplaySize(960, 540)
+      .setDepth(0);
 
     const lyingPose = this.add.image(302, 397, "character-player-lying")
       .setDisplaySize(96, 60)
       .setDepth(12);
+
     this.player = this.add.image(302, 397, "character-player")
       .setDisplaySize(60, 96)
       .setAlpha(0)
       .setDepth(12);
+
     this.tweens.add({
       targets: lyingPose,
       alpha: 0,
@@ -46,9 +49,10 @@ export class FlowerFieldScene extends Phaser.Scene {
       ease: "Sine.Out",
     });
 
-    this.bully = this.add.image(1004, 355, "character-bully")
-      .setDisplaySize(105, 140)
+    this.bully = this.add.image(1004, 355, "character-bully-pixel")
+      .setDisplaySize(112, 168)
       .setDepth(13);
+
     this.tweens.add({
       targets: this.bully,
       x: 712,
@@ -58,39 +62,41 @@ export class FlowerFieldScene extends Phaser.Scene {
     });
 
     this.add.text(52, 38, "낯선 꽃밭", {
-      fontFamily: "'Noto Serif KR', serif",
-      fontSize: "18px",
-      color: "#e3d4b5",
+      fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
+      fontSize: "16px",
+      color: "#f0ead8",
+      stroke: "#35473b",
+      strokeThickness: 4,
     }).setDepth(20);
 
     this.add.text(480, 108, "꽃잎 사이에서 정신을 차렸다.", {
-      fontFamily: "'Noto Sans KR', sans-serif",
-      fontSize: "23px",
-      color: "#ece4d1",
-      stroke: "#12222a",
-      strokeThickness: 3,
+      fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
+      fontSize: "22px",
+      color: "#f1eadb",
+      stroke: "#35473b",
+      strokeThickness: 4,
     }).setOrigin(0.5).setDepth(20);
 
     this.add.text(712, 250, "불리", {
-      fontFamily: "'Noto Sans KR', sans-serif",
+      fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "13px",
-      color: "#f0dfc7",
-      backgroundColor: "#1c2d33",
-      padding: { x: 7, y: 4 },
+      color: "#f2e6cb",
+      backgroundColor: "#35483b",
+      padding: { x: 6, y: 3 },
     }).setOrigin(0.5).setDepth(20);
 
     this.prompt = this.add.text(480, 492, "Z / ENTER / E  —  앞의 사람에게 다가가기", {
       fontFamily: "monospace",
       fontSize: "12px",
-      color: "#e4d19e",
-      backgroundColor: "#0b171d",
-      padding: { x: 12, y: 8 },
+      color: "#f0e4c9",
+      stroke: "#35473b",
+      strokeThickness: 3,
     }).setOrigin(0.5).setDepth(25);
 
     this.tweens.add({
       targets: this.bully,
-      y: "-=3",
-      duration: 1100,
+      y: "-=1",
+      duration: 1500,
       yoyo: true,
       repeat: -1,
       ease: "Sine.InOut",
@@ -114,12 +120,13 @@ export class FlowerFieldScene extends Phaser.Scene {
     Atmosphere.cue("warning");
     this.tweens.add({
       targets: this.bully,
-      scaleX: 1.06,
-      scaleY: 1.06,
+      scaleX: 1.04,
+      scaleY: 1.04,
       duration: 220,
       yoyo: true,
       repeat: 1,
     });
-    this.time.delayedCall(520, () => this.scene.start("BullyBattleScene"));
+    this.cameras.main.fadeOut(340, 35, 43, 37);
+    this.time.delayedCall(360, () => this.scene.start("BullyBattleScene"));
   }
 }

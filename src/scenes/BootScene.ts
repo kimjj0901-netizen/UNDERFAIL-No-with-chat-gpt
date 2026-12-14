@@ -1,5 +1,12 @@
 import Phaser from "phaser";
-import { createPixelPlayerLyingTexture, createPixelPlayerTexture, createPixelTitleTexture, createPixelWelfareTextures, createPixelSchoolRoomTextures, createPixelGeneralClassroomTextures } from "../art/PixelArt";
+import {
+  createPixelPlayerLyingTexture,
+  createPixelPlayerTexture,
+  createPixelWelfareTextures,
+  createPixelSchoolRoomTextures,
+  createPixelGeneralClassroomTextures,
+} from "../art/PixelArt";
+import { createPixelIntroTextures } from "../art/IntroPixelArt";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -7,7 +14,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   preload(): void {
-    // Shared original SVG assets are loaded once and reused by later Scenes.
+    // Original SVG assets remain available to Scenes that have not been converted yet.
     this.load.svg("opening-past-school", "/assets/opening/past_school.svg", { width: 960, height: 540 });
     this.load.svg("opening-closure", "/assets/opening/closure_document.svg", { width: 960, height: 540 });
     this.load.svg("opening-present", "/assets/opening/present_school.svg", { width: 960, height: 540 });
@@ -46,7 +53,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    createPixelTitleTexture(this);
+    createPixelIntroTextures(this);
     createPixelPlayerTexture(this);
     createPixelPlayerLyingTexture(this);
     createPixelWelfareTextures(this);

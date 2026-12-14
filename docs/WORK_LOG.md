@@ -684,3 +684,27 @@
 ### 정사 보호
 - CREATIVE_DECISION_WORKBOOK.md 및 스토리 색인 v5는 변경하지 않았다.
 - GitHub compare 결과 보호 원본 파일은 변경 목록에 포함되지 않았다.
+
+
+## 2026-12-14 — M2N: 도입부 전체 픽셀 리빌드
+
+### 구현
+- `src/art/IntroPixelArt.ts`: 타이틀·이름 입력·오프닝 5페이지·꽃밭·불리·도미토리엘·불리 전투 효과의 원본 픽셀 CanvasTexture 제작.
+- `src/scenes/TitleScene.ts`: 배정 통지서 중심 타이틀, 텍스트형 시작 선택, 키보드/포인터 입력과 전환 연출.
+- `src/scenes/NameEntryScene.ts`: 종이 질감 배경에 맞춰 이름 입력 화면을 재구성하고 DOM input 및 기존 입력 검증 보존.
+- `src/scenes/PrologueScene.ts`: 원본 `OPENING_PAGES` 5개 콘텐츠 및 순서를 그대로 유지하며 페이지별 배치·카메라 이동·패널 레이아웃 차별화.
+- `src/scenes/FlowerFieldScene.ts`: 꽃밭 배경과 불리 스프라이트를 픽셀 키로 교체하고 기존 기상·상호작용 흐름 보존.
+- `src/scenes/BullyBattleScene.ts`: 전투 배경, 불리, 주인공 표식, 투사 문양, 구출 아크, 도미토리엘을 도입부 픽셀 키로 교체. 전투 상태 흐름과 ACT/회피/구출 조건은 유지.
+- `src/scenes/BootScene.ts`: 새 CanvasTexture를 생성하되 기존 SVG 에셋은 계속 로드·보존.
+- `src/style.css`: 이름 입력을 종이 UI에 맞는 직각 밑줄 형식으로 조정.
+
+### 정사 보호
+- `CREATIVE_DECISION_WORKBOOK.md`는 수정하지 않았다.
+- `docs/story/UNDERFAIL_START_TO_CHAMBER_BATTLE_DIALOGUE_INDEX_v5.md`는 수정하지 않았다.
+- `src/data/openingContent.ts`의 다섯 페이지 텍스트·페이지 순서는 수정하지 않았다.
+- 신규 불리·도미토리엘 픽셀 캐릭터는 기존 원화 기반 [PROTOTYPE]이다.
+- 공통 전투 에셋과 다른 Scene의 기존 SVG 참조는 유지했다.
+
+### 검증
+- GitHub Actions: 이 커밋 push 후 TypeScript/Vite build 및 Node test 결과를 별도 확인한다.
+- 브라우저 직접 플레이/화면 캡처/오디오 검수: UNVERIFIED.

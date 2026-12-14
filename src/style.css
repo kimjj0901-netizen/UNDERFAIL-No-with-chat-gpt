@@ -46,31 +46,33 @@ body {
 
 .underfail-name-input {
   box-sizing: border-box;
-  width: min(420px, 68vw);
-  padding: 12px 14px;
-  border: 2px solid #e8e5dc;
+  width: min(390px, 68vw);
+  padding: 8px 10px 10px;
+  border: 0;
+  border-bottom: 2px solid #81745f;
   border-radius: 0;
   outline: 2px solid transparent;
-  background: #111416;
-  color: #f1eee5;
-  font: 18px "Noto Sans KR", "Malgun Gothic", monospace;
+  background: rgba(238, 229, 207, 0.04);
+  color: #343c36;
+  font: 20px "Noto Sans KR", "Malgun Gothic", sans-serif;
   text-align: center;
   letter-spacing: 0;
   box-shadow: none;
-  transition: outline-color 120ms ease, background-color 120ms ease;
+  transition: border-color 120ms ease, background-color 120ms ease;
 }
 
-.underfail-name-input::placeholder { color: #a6a39a; }
+.underfail-name-input::placeholder { color: #948b78; }
 
 .underfail-name-input:focus {
-  outline-color: #f0d35d;
-  background: #1b1e20;
+  outline-color: transparent;
+  border-bottom-color: #a44e43;
+  background: rgba(255, 248, 230, 0.24);
   box-shadow: none;
 }
 
 @media (max-width: 680px) {
   .underfail-name-input {
-    width: min(390px, 74vw);
-    font-size: 16px;
+    width: min(360px, 74vw);
+    font-size: 17px;
   }
 }
