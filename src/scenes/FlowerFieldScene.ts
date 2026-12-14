@@ -23,15 +23,26 @@ export class FlowerFieldScene extends Phaser.Scene {
     this.add.image(480, 270, "opening-flower-field").setDisplaySize(960, 540);
     this.add.rectangle(480, 270, 960, 540, 0x091621, 0.12);
 
+    const lyingPose = this.add.image(302, 397, "character-player-lying")
+      .setDisplaySize(96, 60)
+      .setDepth(12);
     this.player = this.add.image(302, 397, "character-player")
       .setDisplaySize(60, 96)
-      .setAngle(70)
+      .setAlpha(0)
       .setDepth(12);
     this.tweens.add({
+      targets: lyingPose,
+      alpha: 0,
+      duration: 360,
+      delay: 840,
+      ease: "Linear",
+    });
+    this.tweens.add({
       targets: this.player,
-      angle: 0,
+      alpha: 1,
       y: 382,
-      duration: 1200,
+      duration: 360,
+      delay: 840,
       ease: "Sine.Out",
     });
 

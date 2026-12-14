@@ -167,3 +167,33 @@ export function createPixelPlayerTexture(scene: Phaser.Scene): void {
     rect(11, 30, 5, 2, "#25292c");
   });
 }
+
+
+export function createPixelPlayerLyingTexture(scene: Phaser.Scene): void {
+  createCanvasTexture(scene, "character-player-lying", 32, 20, (context) => {
+    const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+      context.fillStyle = color;
+      context.fillRect(x, y, width, height);
+    };
+
+    // Separate horizontal pose avoids rotating and blurring the pixel sprite.
+    rect(4, 18, 25, 1, "#b3a99a");
+    rect(10, 11, 7, 5, "#272b2d");
+    rect(11, 11, 5, 4, "#80664d");
+    rect(2, 4, 10, 10, "#272a2c");
+    rect(3, 6, 8, 7, "#d4aa87");
+    rect(2, 4, 10, 4, "#303538");
+    rect(2, 5, 2, 7, "#303538");
+    rect(8, 5, 3, 5, "#303538");
+    rect(5, 9, 1, 1, "#282a2b");
+    rect(8, 9, 1, 1, "#282a2b");
+    rect(6, 12, 3, 1, "#a97862");
+    rect(10, 7, 11, 9, "#292e31");
+    rect(11, 8, 9, 7, "#526675");
+    rect(14, 8, 4, 4, "#e2ddcf");
+    rect(20, 9, 4, 3, "#526675");
+    rect(22, 8, 5, 4, "#292e31");
+    rect(25, 7, 4, 5, "#343c42");
+    rect(28, 8, 3, 4, "#25292c");
+  });
+}

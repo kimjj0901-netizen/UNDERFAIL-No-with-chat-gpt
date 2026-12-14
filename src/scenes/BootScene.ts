@@ -1,5 +1,5 @@
 import Phaser from "phaser";
-import { createPixelPlayerTexture, createPixelTitleTexture } from "../art/PixelArt";
+import { createPixelPlayerLyingTexture, createPixelPlayerTexture, createPixelTitleTexture } from "../art/PixelArt";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -52,6 +52,7 @@ export class BootScene extends Phaser.Scene {
   create(): void {
     createPixelTitleTexture(this);
     createPixelPlayerTexture(this);
+    createPixelPlayerLyingTexture(this);
     this.scene.start("TitleScene");
   }
 }
