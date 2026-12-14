@@ -47,86 +47,75 @@ function pixelText(
   context.fillText(value, x, y);
 }
 
-function drawTitleDesk(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#343d39");
-  rect(context, 0, 0, 480, 14, "#252e2b");
-  rect(context, 0, 14, 480, 4, "#657067");
-  rect(context, 0, 246, 480, 24, "#252d2a");
-  rect(context, 0, 246, 480, 3, "#8c8a76");
-
-  for (let y = 27; y < 244; y += 23) {
-    rect(context, 0, y, 480, 1, y % 46 === 27 ? "#4b554e" : "#3c4640");
-  }
-  for (let x = 18; x < 480; x += 64) {
-    rect(context, x, 18, 1, 226, "#414b44");
-  }
-
-  // A quiet, framed writing surface leaves negative space for the game title.
-  rect(context, 19, 28, 222, 206, "#252f2d");
-  rect(context, 23, 32, 214, 198, "#5d6258");
-  rect(context, 27, 36, 206, 190, "#444d46");
-  rect(context, 31, 40, 198, 182, "#3b4540");
-  rect(context, 31, 40, 198, 2, "#85816f");
-  rect(context, 31, 220, 198, 2, "#252e2b");
-  rect(context, 31, 40, 2, 182, "#85816f");
-  rect(context, 227, 40, 2, 182, "#252e2b");
-
-  // The placement notice is the only foreground focal object.
-  rect(context, 259, 33, 196, 211, "#202925");
-  rect(context, 255, 29, 196, 211, "#a49a83");
-  rect(context, 259, 33, 188, 203, "#e0d6bd");
-  rect(context, 263, 37, 180, 195, "#eee5cf");
-  rect(context, 263, 37, 180, 2, "#fff6e1");
-  rect(context, 263, 230, 180, 2, "#b9ad93");
-  rect(context, 263, 37, 2, 195, "#fff6e1");
-  rect(context, 441, 37, 2, 195, "#b9ad93");
-  rect(context, 430, 218, 13, 14, "#d2c6aa");
-  rect(context, 430, 218, 13, 2, "#b1a58b");
-  pixelText(context, "고교 배정 통지서", 281, 55, "#343b37", "bold 9px sans-serif");
-  rect(context, 281, 73, 144, 2, "#817967");
-  pixelText(context, "학생 성명", 281, 88, "#625e53", "7px sans-serif");
-  rect(context, 281, 101, 140, 1, "#a69b83");
-  pixelText(context, "배정 학교", 281, 117, "#625e53", "7px sans-serif");
-  rect(context, 281, 130, 140, 1, "#a69b83");
-  pixelText(context, "확인 사항", 281, 146, "#625e53", "7px sans-serif");
-  rect(context, 281, 160, 140, 1, "#a69b83");
-  rect(context, 281, 177, 68, 19, "#d6cbb2");
-  rect(context, 357, 177, 64, 19, "#d6cbb2");
-  rect(context, 281, 204, 140, 2, "#b1a58b");
-
-  // Pencil and eraser remain secondary classroom objects.
-  rect(context, 220, 194, 8, 38, "#c4a16b");
-  rect(context, 222, 190, 4, 5, "#e7d2a1");
-  rect(context, 220, 228, 8, 4, "#3b3832");
-  rect(context, 212, 208, 6, 16, "#b7b09a");
-  rect(context, 212, 208, 6, 2, "#e3dac6");
+function drawTitleHallway(context: PixelContext): void {
+  rect(context, 0, 0, 480, 270, "#506b7a");
+  rect(context, 0, 0, 480, 24, "#26394d");
+  rect(context, 0, 24, 480, 162, "#7895a0");
+  rect(context, 0, 24, 480, 5, "#a9c3c5");
+  rect(context, 0, 177, 480, 93, "#26384b");
+  rect(context, 24, 29, 244, 136, "#17283d");
+  rect(context, 30, 35, 232, 124, "#e4e9df");
+  rect(context, 34, 39, 224, 116, "#243a53");
+  rect(context, 34, 39, 8, 116, "#e96c59");
+  rect(context, 48, 49, 204, 2, "#8cb8c2");
+  rect(context, 48, 147, 204, 2, "#8cb8c2");
+  rect(context, 48, 55, 44, 3, "#e96c59");
+  rect(context, 48, 139, 92, 3, "#e96c59");
+  rect(context, 292, 38, 102, 103, "#304b62");
+  rect(context, 298, 44, 90, 91, "#d6e8df");
+  rect(context, 303, 49, 38, 81, "#8ecbd2");
+  rect(context, 346, 49, 36, 81, "#9ed8d8");
+  rect(context, 341, 44, 5, 91, "#edf0e5");
+  rect(context, 298, 86, 90, 5, "#edf0e5");
+  rect(context, 406, 50, 58, 128, "#9d514b");
+  rect(context, 412, 56, 46, 116, "#d36f59");
+  rect(context, 418, 63, 34, 45, "#8fc5ca");
+  rect(context, 418, 113, 34, 52, "#30495c");
+  rect(context, 445, 120, 4, 8, "#f4d18a");
+  rect(context, 286, 145, 112, 7, "#34485a");
+  rect(context, 0, 184, 480, 86, "#394c5d");
+  rect(context, 0, 186, 480, 4, "#8e9c9a");
+  for (let x = 16; x < 480; x += 48) rect(context, x, 191, 2, 79, "#566977");
+  for (let y = 214; y < 270; y += 19) rect(context, 0, y, 480, 1, "#566a78");
+  rect(context, 0, 258, 480, 12, "#1b2b3e");
+  rect(context, 300, 181, 120, 8, "#9b6a4f");
+  rect(context, 308, 189, 7, 24, "#27384a");
+  rect(context, 405, 189, 7, 24, "#27384a");
+  rect(context, 426, 174, 34, 26, "#bb7057");
+  rect(context, 431, 169, 24, 11, "#3d815e");
+  rect(context, 425, 163, 11, 15, "#4d9c68");
+  rect(context, 444, 159, 13, 17, "#62aa72");
 }
 
-function drawNameEntryDesk(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#39443d");
-  rect(context, 0, 0, 480, 12, "#29332e");
-  for (let y = 18; y < 270; y += 26) rect(context, 0, y, 480, 1, "#4c574b");
-  for (let x = 24; x < 480; x += 58) rect(context, x, 12, 1, 258, "#414c43");
-
-  rect(context, 42, 27, 396, 220, "#252e2a");
-  rect(context, 38, 23, 396, 220, "#a89d85");
-  rect(context, 42, 27, 388, 212, "#eee5cf");
-  rect(context, 49, 34, 374, 198, "#e3d8c0");
-  rect(context, 49, 34, 374, 2, "#faf0da");
-  rect(context, 49, 230, 374, 2, "#b4a88f");
-  rect(context, 49, 34, 2, 198, "#faf0da");
-  rect(context, 421, 34, 2, 198, "#b4a88f");
-
-  pixelText(context, "이야기의 첫 장", 74, 54, "#77705f", "7px sans-serif");
-  rect(context, 74, 72, 326, 1, "#c1b69c");
-  rect(context, 74, 190, 326, 1, "#c1b69c");
-  rect(context, 74, 208, 326, 1, "#c1b69c");
-
-  // A small pencil rests along the page edge.
-  rect(context, 402, 82, 8, 116, "#b18a57");
-  rect(context, 404, 74, 4, 9, "#e1d1af");
-  rect(context, 402, 198, 8, 7, "#4b4032");
-  rect(context, 403, 205, 6, 3, "#252925");
+function drawNameEntryHall(context: PixelContext): void {
+  rect(context, 0, 0, 480, 270, "#26394e");
+  rect(context, 0, 0, 480, 20, "#17283b");
+  rect(context, 0, 20, 480, 174, "#536d80");
+  rect(context, 0, 194, 480, 76, "#26384c");
+  for (let i = 0; i < 5; i += 1) {
+    const x = 14 + i * 47;
+    rect(context, x, 34, 39, 137, "#9b514d");
+    rect(context, x + 4, 39, 31, 126, "#c56b59");
+    rect(context, x + 7, 48, 25, 2, "#f0b28f");
+    rect(context, x + 7, 145, 25, 2, "#874943");
+    rect(context, x + 29, 83, 3, 9, "#f3d28d");
+  }
+  for (let i = 0; i < 5; i += 1) {
+    const x = 247 + i * 45;
+    rect(context, x, 34, 37, 137, "#2b526b");
+    rect(context, x + 4, 39, 29, 126, "#467b8e");
+    rect(context, x + 7, 48, 23, 2, "#a5d7d8");
+    rect(context, x + 7, 145, 23, 2, "#213e58");
+    rect(context, x + 27, 83, 3, 9, "#f3d28d");
+  }
+  rect(context, 126, 26, 228, 154, "#344a60");
+  rect(context, 132, 32, 216, 142, "#7895a0");
+  rect(context, 140, 40, 200, 126, "#526f83");
+  rect(context, 148, 48, 184, 5, "#a9c6c5");
+  rect(context, 148, 154, 184, 5, "#a9c6c5");
+  rect(context, 0, 194, 480, 5, "#8c9b9c");
+  for (let x = 0; x < 480; x += 40) rect(context, x, 218, 2, 52, "#3e5668");
+  rect(context, 0, 258, 480, 12, "#17283b");
 }
 
 function drawStudent(
@@ -163,205 +152,174 @@ function drawStudent(
 }
 
 function drawPastSchool(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#b9b8a7");
-  rect(context, 0, 0, 480, 102, "#c6c8b8");
-  rect(context, 0, 102, 480, 38, "#a7ad9c");
-  rect(context, 0, 140, 480, 130, "#7b846e");
-  rect(context, 0, 188, 480, 82, "#68745f");
-  rect(context, 0, 188, 480, 3, "#9b9d7d");
-
-  // The former school is shown as an ordinary, welcoming place.
-  rect(context, 102, 66, 275, 113, "#5c6257");
-  rect(context, 110, 58, 259, 121, "#d0c5a7");
-  rect(context, 110, 58, 259, 9, "#6c685b");
-  rect(context, 95, 86, 289, 12, "#91856c");
-  rect(context, 121, 103, 44, 44, "#647a7c");
-  rect(context, 127, 109, 32, 32, "#b8c1b0");
-  rect(context, 181, 103, 44, 44, "#647a7c");
-  rect(context, 187, 109, 32, 32, "#b8c1b0");
-  rect(context, 254, 103, 44, 44, "#647a7c");
-  rect(context, 260, 109, 32, 32, "#b8c1b0");
-  rect(context, 314, 103, 44, 44, "#647a7c");
-  rect(context, 320, 109, 32, 32, "#b8c1b0");
-  rect(context, 121, 123, 44, 3, "#536768");
-  rect(context, 181, 123, 44, 3, "#536768");
-  rect(context, 254, 123, 44, 3, "#536768");
-  rect(context, 314, 123, 44, 3, "#536768");
-  rect(context, 226, 126, 36, 53, "#4c5550");
-  rect(context, 232, 133, 24, 46, "#33413d");
-  rect(context, 244, 146, 2, 2, "#d7c9a7");
-
-  // Courtyard trees and low benches frame the students.
-  rect(context, 18, 87, 8, 93, "#64513d");
-  rect(context, 4, 66, 42, 42, "#687a62");
-  rect(context, 11, 56, 29, 27, "#819076");
-  rect(context, 442, 88, 8, 91, "#64513d");
-  rect(context, 428, 65, 44, 43, "#687a62");
-  rect(context, 435, 56, 30, 29, "#819076");
-  rect(context, 30, 179, 72, 5, "#9d8059");
-  rect(context, 35, 184, 5, 19, "#554b3b");
-  rect(context, 93, 184, 5, 19, "#554b3b");
-  rect(context, 382, 179, 66, 5, "#9d8059");
-  rect(context, 387, 184, 5, 19, "#554b3b");
-  rect(context, 440, 184, 5, 19, "#554b3b");
-
-  drawStudent(context, 80, 197, "#687e82", "#393a3b", 1);
-  drawStudent(context, 166, 194, "#8c6956", "#493a34", 2);
-  drawStudent(context, 274, 196, "#566f62", "#383c3a", 3);
-  drawStudent(context, 366, 197, "#6c7180", "#403934", 0);
+  rect(context, 0, 0, 480, 270, "#74c6d7");
+  rect(context, 0, 0, 480, 96, "#a9e0df");
+  rect(context, 0, 96, 480, 174, "#68a96e");
+  rect(context, 0, 188, 480, 82, "#43845f");
+  rect(context, 0, 188, 480, 4, "#b7d77d");
+  rect(context, 88, 70, 310, 119, "#ad654f");
+  rect(context, 96, 58, 294, 128, "#f0d49e");
+  rect(context, 96, 58, 294, 12, "#e96d5a");
+  rect(context, 82, 83, 322, 13, "#b34f4e");
+  for (const x of [109, 174, 260, 325]) {
+    rect(context, x, 104, 50, 54, "#3d7891");
+    rect(context, x + 6, 110, 38, 42, "#9adbd8");
+    rect(context, x, 132, 50, 3, "#f1d49e");
+  }
+  rect(context, 226, 124, 41, 65, "#31556b");
+  rect(context, 233, 131, 27, 58, "#203f57");
+  rect(context, 255, 153, 3, 3, "#f6d68d");
+  rect(context, 20, 100, 8, 89, "#79533d");
+  rect(context, 4, 76, 42, 43, "#2d815a");
+  rect(context, 10, 62, 31, 30, "#54a96b");
+  rect(context, 440, 99, 8, 89, "#79533d");
+  rect(context, 424, 73, 48, 46, "#2d815a");
+  rect(context, 432, 60, 31, 30, "#54a96b");
+  rect(context, 28, 178, 76, 5, "#d69a59");
+  rect(context, 34, 183, 5, 18, "#584c40");
+  rect(context, 94, 183, 5, 18, "#584c40");
+  rect(context, 380, 178, 70, 5, "#d69a59");
+  rect(context, 386, 183, 5, 18, "#584c40");
+  rect(context, 440, 183, 5, 18, "#584c40");
+  drawStudent(context, 80, 197, "#3d7d9a", "#293547", 1);
+  drawStudent(context, 166, 194, "#c86b55", "#3c3034", 2);
+  drawStudent(context, 274, 196, "#4f8a62", "#2c3740", 3);
+  drawStudent(context, 366, 197, "#765f99", "#39333c", 0);
 }
 
 function drawPastSchoolDetail(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#aeb5a5");
-  rect(context, 0, 0, 480, 128, "#c5c8b8");
-  rect(context, 0, 128, 480, 142, "#7d866f");
-  rect(context, 0, 190, 480, 80, "#66735f");
-  rect(context, 42, 42, 396, 104, "#777463");
-  rect(context, 48, 48, 384, 92, "#b8b09a");
-  rect(context, 66, 62, 102, 62, "#71817b");
-  rect(context, 73, 68, 88, 50, "#d4c9ac");
-  rect(context, 184, 62, 102, 62, "#71817b");
-  rect(context, 191, 68, 88, 50, "#d4c9ac");
-  rect(context, 302, 62, 118, 62, "#71817b");
-  rect(context, 309, 68, 106, 50, "#d4c9ac");
-
-  // The three small groups suggest different interests without assigning the protagonist a path.
-  drawStudent(context, 112, 158, "#71858b", "#373b3c", 1);
-  drawStudent(context, 230, 155, "#98735c", "#493933", 2);
-  drawStudent(context, 350, 158, "#607b67", "#363a37", 3);
-  rect(context, 93, 196, 34, 3, "#d4c4a1");
-  rect(context, 211, 196, 37, 3, "#d4c4a1");
-  rect(context, 333, 196, 42, 3, "#d4c4a1");
-  rect(context, 25, 230, 430, 4, "#515e51");
-  rect(context, 25, 234, 430, 36, "#747f68");
+  rect(context, 0, 0, 480, 270, "#f0c98e");
+  rect(context, 0, 0, 480, 128, "#f5dcae");
+  rect(context, 0, 128, 480, 142, "#d98668");
+  rect(context, 0, 205, 480, 65, "#b96358");
+  rect(context, 28, 27, 424, 113, "#31536b");
+  rect(context, 35, 34, 410, 99, "#8fc8c9");
+  rect(context, 45, 44, 122, 78, "#e8a56f");
+  rect(context, 179, 44, 122, 78, "#6f9f86");
+  rect(context, 313, 44, 122, 78, "#9c83b5");
+  rect(context, 51, 51, 110, 64, "#f2d49b");
+  rect(context, 185, 51, 110, 64, "#c9e1c3");
+  rect(context, 319, 51, 110, 64, "#d9c8e6");
+  rect(context, 51, 108, 110, 7, "#df775e");
+  rect(context, 185, 108, 110, 7, "#3f7c96");
+  rect(context, 319, 108, 110, 7, "#805d9b");
+  drawStudent(context, 112, 158, "#3e7894", "#28394b", 1);
+  drawStudent(context, 230, 155, "#ce7058", "#3a2e35", 2);
+  drawStudent(context, 350, 158, "#528e68", "#2d3b3a", 3);
+  rect(context, 93, 196, 34, 3, "#fff0c8");
+  rect(context, 211, 196, 37, 3, "#fff0c8");
+  rect(context, 333, 196, 42, 3, "#fff0c8");
+  rect(context, 25, 230, 430, 4, "#754c4a");
+  rect(context, 25, 234, 430, 36, "#a95754");
 }
 
 function drawClosureDocument(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#303a38");
-  for (let y = 12; y < 270; y += 22) rect(context, 0, y, 480, 1, "#37423e");
-  rect(context, 29, 22, 420, 232, "#202b29");
-  rect(context, 24, 17, 420, 232, "#8e846f");
-  rect(context, 28, 21, 412, 224, "#e1d5b8");
-  rect(context, 34, 27, 400, 212, "#eee4cb");
-  rect(context, 40, 33, 388, 200, "#dbd0b5");
-  pixelText(context, "폐교 확인서", 180, 42, "#343a36", "bold 12px serif");
-  rect(context, 75, 64, 300, 2, "#837965");
-  pixelText(context, "성적 부진으로 인한 폐교 확인서", 76, 73, "#4b4c43", "bold 8px sans-serif");
-  pixelText(context, "합주곡 혼합고등학교", 76, 88, "#716955", "7px sans-serif");
-
-  // A small group photograph remains the visual center of the document.
-  rect(context, 73, 111, 142, 91, "#786d59");
-  rect(context, 78, 116, 132, 81, "#a7a58e");
-  rect(context, 84, 121, 120, 37, "#b8b9a8");
-  rect(context, 84, 158, 120, 34, "#65735f");
-  rect(context, 104, 131, 82, 28, "#747967");
-  rect(context, 111, 133, 68, 21, "#c5b99a");
-  rect(context, 121, 137, 5, 7, "#423f38");
-  rect(context, 143, 137, 5, 7, "#423f38");
-  rect(context, 165, 137, 5, 7, "#423f38");
+  rect(context, 0, 0, 480, 270, "#202a3c");
+  for (let y = 12; y < 270; y += 22) rect(context, 0, y, 480, 1, "#2d3b50");
+  rect(context, 29, 22, 420, 232, "#111d30");
+  rect(context, 24, 17, 420, 232, "#53647c");
+  rect(context, 28, 21, 412, 224, "#d7e0df");
+  rect(context, 34, 27, 400, 212, "#f3f0e7");
+  rect(context, 40, 33, 388, 200, "#e1e6df");
+  pixelText(context, "폐교 확인서", 180, 42, "#27374a", "bold 12px serif");
+  rect(context, 75, 64, 300, 2, "#526579");
+  pixelText(context, "성적 부진으로 인한 폐교 확인서", 76, 73, "#39485a", "bold 8px sans-serif");
+  pixelText(context, "합주곡 혼합고등학교", 76, 88, "#516477", "7px sans-serif");
+  rect(context, 73, 111, 142, 91, "#354b60");
+  rect(context, 78, 116, 132, 81, "#83b8b6");
+  rect(context, 84, 121, 120, 37, "#d4bb91");
+  rect(context, 84, 158, 120, 34, "#4f8f72");
+  rect(context, 104, 131, 82, 28, "#e6d09e");
+  rect(context, 111, 133, 68, 21, "#d5e0d6");
+  rect(context, 121, 137, 5, 7, "#35465b");
+  rect(context, 143, 137, 5, 7, "#35465b");
+  rect(context, 165, 137, 5, 7, "#35465b");
   for (const x of [102, 121, 140, 159, 178, 193]) {
-    rect(context, x, 165, 7, 9, "#343c3a");
-    rect(context, x + 1, 162, 5, 4, "#c49a77");
+    rect(context, x, 165, 7, 9, "#2e4054");
+    rect(context, x + 1, 162, 5, 4, "#ce9f76");
   }
-
-  // Administrative lines and a red stamped mark.
-  pixelText(context, "확인 항목", 239, 113, "#464940", "bold 7px sans-serif");
+  pixelText(context, "확인 항목", 239, 113, "#35475a", "bold 7px sans-serif");
   for (let i = 0; i < 4; i += 1) {
-    rect(context, 239, 130 + i * 15, 5, 5, "#8d816a");
-    rect(context, 249, 132 + i * 15, 113, 1, "#9f947b");
+    rect(context, 239, 130 + i * 15, 5, 5, "#df765c");
+    rect(context, 249, 132 + i * 15, 113, 1, "#82939b");
   }
-  rect(context, 75, 213, 300, 1, "#978b72");
-  rect(context, 75, 222, 180, 1, "#978b72");
-  rect(context, 350, 176, 57, 48, "#a44c43");
-  rect(context, 356, 182, 45, 36, "#e0d1b3");
-  rect(context, 360, 186, 37, 28, "#a44c43");
-  pixelText(context, "확인", 366, 195, "#f0dfc4", "bold 8px serif");
-
-  // Only a sleeve and hand enter the frame; no face or identity is shown.
-  rect(context, 416, 0, 64, 71, "#253a40");
-  rect(context, 409, 8, 71, 54, "#344c50");
-  rect(context, 402, 48, 52, 21, "#c3a27f");
-  rect(context, 394, 58, 47, 20, "#d2b18c");
-  rect(context, 389, 72, 38, 10, "#b88f70");
-  rect(context, 408, 35, 9, 29, "#bca879");
-  rect(context, 400, 33, 25, 8, "#d4c39e");
-
-  // The tear drops on the paper are small and secondary to the photograph.
-  rect(context, 205, 94, 3, 5, "#aabfc0");
-  rect(context, 202, 99, 5, 2, "#aabfc0");
-  rect(context, 219, 101, 2, 4, "#aabfc0");
-  rect(context, 217, 105, 4, 2, "#aabfc0");
+  rect(context, 75, 213, 300, 1, "#82939b");
+  rect(context, 75, 222, 180, 1, "#82939b");
+  rect(context, 350, 176, 57, 48, "#b53e43");
+  rect(context, 356, 182, 45, 36, "#f2d8c9");
+  rect(context, 360, 186, 37, 28, "#c94c4c");
+  pixelText(context, "확인", 366, 195, "#fff0dc", "bold 8px serif");
+  rect(context, 416, 0, 64, 71, "#294454");
+  rect(context, 409, 8, 71, 54, "#3d6371");
+  rect(context, 402, 48, 52, 21, "#bc886c");
+  rect(context, 394, 58, 47, 20, "#d5a17e");
+  rect(context, 389, 72, 38, 10, "#b78368");
+  rect(context, 408, 35, 9, 29, "#bba978");
+  rect(context, 400, 33, 25, 8, "#e4d7b9");
+  rect(context, 205, 94, 3, 5, "#8fc2d0");
+  rect(context, 202, 99, 5, 2, "#8fc2d0");
+  rect(context, 219, 101, 2, 4, "#8fc2d0");
+  rect(context, 217, 105, 4, 2, "#8fc2d0");
 }
 
 function drawPresentSchool(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#8c958c");
-  rect(context, 0, 0, 480, 110, "#a9b0a6");
-  rect(context, 0, 110, 480, 65, "#7b887f");
-  rect(context, 0, 175, 480, 95, "#505f58");
-  rect(context, 120, 46, 282, 137, "#3e4d48");
-  rect(context, 129, 38, 264, 145, "#6b756a");
-  rect(context, 144, 51, 234, 119, "#58675f");
-  rect(context, 144, 51, 234, 7, "#394a45");
-  rect(context, 162, 76, 38, 53, "#313f3c");
-  rect(context, 210, 76, 38, 53, "#313f3c");
-  rect(context, 296, 76, 38, 53, "#313f3c");
-  rect(context, 344, 76, 23, 53, "#313f3c");
-  rect(context, 162, 76, 38, 3, "#a1a18f");
-  rect(context, 210, 76, 38, 3, "#a1a18f");
-  rect(context, 296, 76, 38, 3, "#a1a18f");
-  rect(context, 344, 76, 23, 3, "#a1a18f");
-  rect(context, 262, 111, 31, 72, "#34443e");
-  rect(context, 275, 119, 3, 3, "#c5b58f");
-
-  // Gate bars establish distance and restriction without a supernatural motif.
-  rect(context, 0, 181, 480, 7, "#263631");
-  rect(context, 0, 187, 480, 4, "#9c9b84");
+  rect(context, 0, 0, 480, 270, "#91b6c3");
+  rect(context, 0, 0, 480, 110, "#b8d3d5");
+  rect(context, 0, 110, 480, 65, "#718da0");
+  rect(context, 0, 175, 480, 95, "#34495f");
+  rect(context, 120, 46, 282, 137, "#263e56");
+  rect(context, 129, 38, 264, 145, "#657f92");
+  rect(context, 144, 51, 234, 119, "#3b5b73");
+  rect(context, 144, 51, 234, 7, "#263e56");
+  for (const x of [162, 210, 296, 344]) rect(context, x, 76, x === 344 ? 23 : 38, 53, "#1c3147");
+  for (const x of [162, 210, 296, 344]) rect(context, x, 76, x === 344 ? 23 : 38, 3, "#d1e4dc");
+  rect(context, 262, 111, 31, 72, "#263d55");
+  rect(context, 275, 119, 3, 3, "#e5c58d");
+  rect(context, 0, 181, 480, 7, "#192e43");
+  rect(context, 0, 187, 480, 4, "#d96c59");
   for (let x = 12; x < 480; x += 32) {
-    rect(context, x, 184, 4, 76, "#283833");
-    rect(context, x + 1, 186, 1, 70, "#788276");
+    rect(context, x, 184, 4, 76, "#20384d");
+    rect(context, x + 1, 186, 1, 70, "#9bb1b7");
   }
-  rect(context, 0, 257, 480, 13, "#35443d");
-
-  // The notice sits in the foreground, aligned with the protagonist's point of view.
-  rect(context, 20, 137, 166, 121, "#27312d");
-  rect(context, 16, 133, 166, 121, "#9c9078");
-  rect(context, 20, 137, 158, 113, "#e0d4b9");
-  rect(context, 26, 143, 146, 101, "#eee4cd");
-  pixelText(context, "고교 배정 통지서", 39, 153, "#3a413b", "bold 8px sans-serif");
-  rect(context, 39, 169, 116, 2, "#948a73");
-  for (let i = 0; i < 4; i += 1) rect(context, 39, 183 + i * 11, 116 - (i % 2) * 18, 1, "#a49a82");
-  rect(context, 39, 229, 53, 7, "#c8b99a");
-  rect(context, 100, 229, 55, 7, "#c8b99a");
+  rect(context, 0, 257, 480, 13, "#24374c");
+  rect(context, 20, 137, 166, 121, "#24384c");
+  rect(context, 16, 133, 166, 121, "#e76c57");
+  rect(context, 20, 137, 158, 113, "#f2d58f");
+  rect(context, 26, 143, 146, 101, "#f6e7b9");
+  pixelText(context, "고교 배정 통지서", 39, 153, "#293e53", "bold 8px sans-serif");
+  rect(context, 39, 169, 116, 2, "#748695");
+  for (let i = 0; i < 4; i += 1) rect(context, 39, 183 + i * 11, 116 - (i % 2) * 18, 1, "#8d9b9d");
+  rect(context, 39, 229, 53, 7, "#d88a62");
+  rect(context, 100, 229, 55, 7, "#d88a62");
 }
 
 function drawPresentDetail(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#929a90");
-  rect(context, 0, 0, 480, 116, "#b2b7a9");
-  rect(context, 0, 116, 480, 154, "#4c5b53");
-  rect(context, 36, 27, 408, 154, "#37473f");
-  rect(context, 43, 34, 394, 140, "#737d70");
-  rect(context, 55, 46, 370, 115, "#58675e");
-  rect(context, 55, 46, 370, 5, "#36453e");
+  rect(context, 0, 0, 480, 270, "#7899a9");
+  rect(context, 0, 0, 480, 116, "#a9c7cb");
+  rect(context, 0, 116, 480, 154, "#32495f");
+  rect(context, 36, 27, 408, 154, "#233b52");
+  rect(context, 43, 34, 394, 140, "#718d9a");
+  rect(context, 55, 46, 370, 115, "#3d5e75");
+  rect(context, 55, 46, 370, 5, "#223a52");
   for (let x = 75; x < 425; x += 45) {
-    rect(context, x, 65, 25, 66, "#303f3a");
-    rect(context, x + 2, 67, 21, 62, "#68776d");
-    rect(context, x + 11, 67, 2, 62, "#404f48");
+    rect(context, x, 65, 25, 66, "#233b51");
+    rect(context, x + 2, 67, 21, 62, "#7597a0");
+    rect(context, x + 11, 67, 2, 62, "#344f66");
   }
-  rect(context, 0, 186, 480, 6, "#293832");
+  rect(context, 0, 186, 480, 6, "#df6e58");
   for (let x = 9; x < 480; x += 30) {
-    rect(context, x, 191, 4, 79, "#2b3933");
-    rect(context, x + 1, 193, 1, 72, "#879082");
+    rect(context, x, 191, 4, 79, "#1e354b");
+    rect(context, x + 1, 193, 1, 72, "#a6c1c2");
   }
-  // Closer framing makes the school gate feel larger than the player.
-  rect(context, 282, 115, 174, 142, "#27312d");
-  rect(context, 276, 109, 174, 142, "#9a8f78");
-  rect(context, 282, 115, 162, 130, "#e5dac1");
-  rect(context, 288, 121, 150, 118, "#f0e6d0");
-  pixelText(context, "배정 통지서", 310, 136, "#3c423c", "bold 9px sans-serif");
-  rect(context, 310, 154, 119, 2, "#938975");
-  for (let i = 0; i < 5; i += 1) rect(context, 310, 169 + i * 12, 118 - (i % 2) * 13, 1, "#a49a83");
-  rect(context, 310, 226, 52, 6, "#c7b99d");
-  rect(context, 368, 226, 61, 6, "#c7b99d");
+  rect(context, 282, 115, 174, 142, "#24384c");
+  rect(context, 276, 109, 174, 142, "#e66b57");
+  rect(context, 282, 115, 162, 130, "#f0d48d");
+  rect(context, 288, 121, 150, 118, "#f8ebc3");
+  pixelText(context, "배정 통지서", 310, 136, "#2c4054", "bold 9px sans-serif");
+  rect(context, 310, 154, 119, 2, "#758897");
+  for (let i = 0; i < 5; i += 1) rect(context, 310, 169 + i * 12, 118 - (i % 2) * 13, 1, "#99a3a0");
+  rect(context, 310, 226, 52, 6, "#d78c65");
+  rect(context, 368, 226, 61, 6, "#d78c65");
 }
 
 function drawFlower(
@@ -384,37 +342,50 @@ function drawFlower(
 }
 
 function drawFlowerField(context: PixelContext): void {
-  rect(context, 0, 0, 480, 270, "#aeb6a7");
-  rect(context, 0, 0, 480, 98, "#c1c5b5");
-  rect(context, 0, 98, 480, 37, "#a0aa96");
-  rect(context, 0, 135, 480, 54, "#718368");
-  rect(context, 0, 189, 480, 81, "#445d48");
-  rect(context, 0, 189, 480, 4, "#849074");
-  rect(context, 0, 241, 480, 29, "#354b3d");
-
-  // A low, open patch leaves room for the protagonist's lying pose.
-  rect(context, 105, 183, 92, 49, "#536746");
-  rect(context, 116, 190, 70, 32, "#71815b");
-  rect(context, 122, 196, 58, 21, "#7c8861");
-  rect(context, 112, 224, 79, 3, "#40573f");
-
-  // Flowers are grouped around the clearing rather than scattered as decoration.
-  drawFlower(context, 38, 158, "#d6c5aa", "#877d61", 42);
-  drawFlower(context, 83, 180, "#9da9bc", "#ddc99b", 34);
-  drawFlower(context, 210, 160, "#d3b2a9", "#e2c99d", 49);
-  drawFlower(context, 270, 172, "#c0b4d0", "#e3d2ad", 38);
-  drawFlower(context, 336, 157, "#d2c69f", "#7f765e", 51);
-  drawFlower(context, 420, 181, "#b3c0a4", "#e3d2ad", 37);
-  drawFlower(context, 16, 217, "#c5b5a8", "#e4d2a9", 27);
-  drawFlower(context, 232, 218, "#b6c1a3", "#d9c59a", 31);
-  drawFlower(context, 385, 220, "#c8b2bd", "#e0c99c", 29);
-
-  // Low stems and broad leaves establish a foreground layer.
-  for (let x = 0; x < 480; x += 24) {
-    rect(context, x, 255 - (x % 3) * 4, 2, 15 + (x % 4) * 2, "#344b3b");
-    rect(context, x + 2, 262 - (x % 2) * 4, 9, 3, "#526b48");
+  rect(context, 0, 0, 480, 270, "#9bd6df");
+  rect(context, 0, 0, 480, 76, "#bfe7df");
+  rect(context, 22, 22, 54, 5, "#eaf0d5");
+  rect(context, 30, 17, 38, 5, "#eaf0d5");
+  rect(context, 340, 35, 72, 5, "#eaf0d5");
+  rect(context, 350, 30, 52, 5, "#eaf0d5");
+  context.fillStyle = "#7c94b5";
+  context.beginPath();
+  context.moveTo(0,112); context.lineTo(68,83); context.lineTo(130,110);
+  context.lineTo(205,78); context.lineTo(280,112); context.lineTo(360,88);
+  context.lineTo(480,116); context.lineTo(480,160); context.lineTo(0,160);
+  context.closePath(); context.fill();
+  context.fillStyle = "#6a9d82";
+  context.beginPath();
+  context.moveTo(0,137); context.lineTo(76,115); context.lineTo(152,143);
+  context.lineTo(236,119); context.lineTo(322,146); context.lineTo(398,116);
+  context.lineTo(480,141); context.lineTo(480,190); context.lineTo(0,190);
+  context.closePath(); context.fill();
+  rect(context, 0, 160, 480, 110, "#47775c");
+  rect(context, 0, 196, 480, 74, "#315d4b");
+  rect(context, 0, 212, 480, 58, "#254d43");
+  rect(context, 111, 169, 91, 60, "#8bbd76");
+  rect(context, 119, 176, 76, 45, "#a8cf7d");
+  rect(context, 127, 183, 61, 31, "#b6d58a");
+  rect(context, 116, 223, 85, 5, "#547c50");
+  drawFlower(context, 26, 120, "#f28a78", "#f5d875", 54);
+  drawFlower(context, 78, 154, "#e7a6cf", "#ffdf7f", 42);
+  drawFlower(context, 214, 132, "#f2d56d", "#9b5b87", 66);
+  drawFlower(context, 270, 159, "#a9a4e3", "#f4d56f", 45);
+  drawFlower(context, 350, 126, "#f17f73", "#f4d16b", 62);
+  drawFlower(context, 421, 155, "#e7b8da", "#f8df8d", 46);
+  drawFlower(context, 26, 205, "#f4d478", "#9b5b87", 28);
+  drawFlower(context, 224, 207, "#f18c83", "#f4dc81", 31);
+  drawFlower(context, 385, 204, "#b4b0ed", "#f6d77b", 34);
+  for (let x = 0; x < 480; x += 19) {
+    const y = 246 + (x % 4) * 3;
+    rect(context, x, y, 2, 15 + (x % 3) * 3, "#183e39");
+    rect(context, x + 2, y + 4, 7, 3, "#5b9a59");
   }
-  rect(context, 0, 268, 480, 2, "#293c32");
+  for (const x of [18, 58, 240, 312, 455]) {
+    rect(context, x, 235, 4, 4, "#f5d875");
+    rect(context, x - 3, 239, 10, 3, "#f28a78");
+  }
+  rect(context, 0, 268, 480, 2, "#183d37");
 }
 
 function drawBullySprite(context: PixelContext): void {
@@ -508,8 +479,8 @@ function drawRescueArc(context: PixelContext): void {
 }
 
 export function createPixelIntroTextures(scene: Phaser.Scene): void {
-  createCanvasTexture(scene, "underfail-title-pixel", 480, 270, drawTitleDesk);
-  createCanvasTexture(scene, "underfail-name-entry-pixel", 480, 270, drawNameEntryDesk);
+  createCanvasTexture(scene, "underfail-title-pixel", 480, 270, drawTitleHallway);
+  createCanvasTexture(scene, "underfail-name-entry-pixel", 480, 270, drawNameEntryHall);
   createCanvasTexture(scene, "opening-past-school-pixel", 480, 270, drawPastSchool);
   createCanvasTexture(scene, "opening-past-school-detail-pixel", 480, 270, drawPastSchoolDetail);
   createCanvasTexture(scene, "opening-closure-pixel", 480, 270, drawClosureDocument);

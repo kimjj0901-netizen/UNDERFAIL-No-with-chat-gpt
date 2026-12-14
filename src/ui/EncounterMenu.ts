@@ -69,6 +69,64 @@ export function drawEncounterCommandRow(
   return objects;
 }
 
+
+export interface EncounterCommandStripOptions {
+  centerX?: number;
+  centerY?: number;
+  width?: number;
+  height?: number;
+  depth?: number;
+}
+
+/** One continuous command bar for encounters that need a compact menu. */
+export function drawEncounterCommandStrip(
+  scene: Phaser.Scene,
+  items: EncounterCommandItem[],
+  selectedIndex: number,
+  onSelect: (index: number) => void,
+  options: EncounterCommandStripOptions = {},
+): Phaser.GameObjects.GameObject[] {
+  const centerX = options.centerX ?? 480;
+  const centerY = options.centerY ?? 450;
+  const width = options.width ?? 864;
+  const height = options.height ?? 62;
+  const depth = options.depth ?? 35;
+  const left = Math.round(centerX - width / 2);
+  const top = Math.round(centerY - height / 2);
+  const segmentWidth = width / items.length;
+  const objects: Phaser.GameObjects.GameObject[] = [];
+  const frame = scene.add.graphics().setDepth(depth);
+  frame.fillStyle(0x050a12, 0.98).fillRect(left, top, width, height);
+  frame.lineStyle(2, 0xf0f1ec, 1).strokeRect(left, top, width, height);
+  frame.lineStyle(1, 0xe96c59, 0.95).strokeRect(left + 5, top + 5, width - 10, height - 10);
+
+  items.forEach((item, index) => {
+    const segmentX = left + index * segmentWidth;
+    const selected = index === selectedIndex;
+    if (selected) {
+      frame.fillStyle(0x63353a, 0.96).fillRect(segmentX + 6, top + 6, segmentWidth - 12, height - 12);
+      frame.lineStyle(2, 0xffc66d, 1).strokeRect(segmentX + 6, top + 6, segmentWidth - 12, height - 12);
+    }
+    if (index > 0) {
+      frame.lineStyle(1, 0x718596, 0.82).lineBetween(segmentX, top + 12, segmentX, top + height - 12);
+    }
+    const label = scene.add.text(segmentX + segmentWidth / 2, centerY,
+      (selected ? "▶ " : "") + item.label, {
+        fontFamily: "monospace",
+        fontSize: "16px",
+        fontStyle: "bold",
+        color: selected ? "#ffd36f" : (item.muted ? "#8494a4" : "#f0f1ec"),
+      }).setOrigin(0.5).setDepth(depth + 1);
+    const hitArea = scene.add.rectangle(
+      segmentX + segmentWidth / 2, centerY, segmentWidth, height, 0xffffff, 0.001,
+    ).setDepth(depth + 2).setInteractive({ useHandCursor: true });
+    hitArea.on("pointerdown", () => onSelect(index));
+    objects.push(label, hitArea);
+  });
+  objects.unshift(frame);
+  return objects;
+}
+
 export interface EncounterChoiceListOptions {
   left?: number;
   top?: number;

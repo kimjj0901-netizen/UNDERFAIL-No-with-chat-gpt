@@ -50,7 +50,7 @@ export class FlowerFieldScene extends Phaser.Scene {
     });
 
     this.bully = this.add.image(1004, 355, "character-bully-pixel")
-      .setDisplaySize(112, 168)
+      .setDisplaySize(84, 126)
       .setDepth(13);
 
     this.tweens.add({
@@ -64,32 +64,32 @@ export class FlowerFieldScene extends Phaser.Scene {
     this.add.text(52, 38, "낯선 꽃밭", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "16px",
-      color: "#f0ead8",
-      stroke: "#35473b",
+      color: "#fff3e8",
+      stroke: "#20384a",
       strokeThickness: 4,
     }).setDepth(20);
 
     this.add.text(480, 108, "꽃잎 사이에서 정신을 차렸다.", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "22px",
-      color: "#f1eadb",
-      stroke: "#35473b",
+      color: "#fff3e8",
+      stroke: "#20384a",
       strokeThickness: 4,
     }).setOrigin(0.5).setDepth(20);
 
     this.add.text(712, 250, "불리", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "13px",
-      color: "#f2e6cb",
-      backgroundColor: "#35483b",
+      color: "#fff0df",
+      backgroundColor: "#24394f",
       padding: { x: 6, y: 3 },
     }).setOrigin(0.5).setDepth(20);
 
     this.prompt = this.add.text(480, 492, "Z / ENTER / E  —  앞의 사람에게 다가가기", {
       fontFamily: "monospace",
       fontSize: "12px",
-      color: "#f0e4c9",
-      stroke: "#35473b",
+      color: "#fff2db",
+      stroke: "#20384a",
       strokeThickness: 3,
     }).setOrigin(0.5).setDepth(25);
 

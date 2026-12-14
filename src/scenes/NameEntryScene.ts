@@ -16,18 +16,21 @@ export class NameEntryScene extends Phaser.Scene {
     this.add.image(480, 270, "underfail-name-entry-pixel")
       .setDisplaySize(960, 540)
       .setDepth(0);
+    this.add.rectangle(480, 295, 620, 360, 0x101d30, 0.92)
+      .setStrokeStyle(3, 0x8ecbd2, 0.96).setDepth(1);
+    this.add.rectangle(480, 119, 620, 5, 0xe96c59, 1).setDepth(2);
 
     this.add.text(480, 148, "이름을 적어 주세요", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "29px",
-      color: "#363d37",
+      color: "#fff5e9",
       fontStyle: "bold",
     }).setOrigin(0.5).setDepth(2);
 
     this.add.text(480, 199, "이 이야기에서 당신을 부를 이름입니다.", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "15px",
-      color: "#6b6a5d",
+      color: "#b9d3dc",
     }).setOrigin(0.5).setDepth(2);
 
     const input = document.createElement("input");
@@ -45,11 +48,11 @@ export class NameEntryScene extends Phaser.Scene {
     const submit = this.add.text(480, 378, "이 이름으로 시작  ▶", {
       fontFamily: "'Noto Sans KR', 'Malgun Gothic', sans-serif",
       fontSize: "17px",
-      color: "#43483d",
+      color: "#fff0dc",
       fontStyle: "bold",
     }).setOrigin(0.5).setDepth(3).setInteractive({ useHandCursor: true });
 
-    this.add.rectangle(480, 404, 198, 2, 0x8f826a, 0.9).setDepth(3);
+    this.add.rectangle(480, 404, 198, 2, 0xe96c59, 0.95).setDepth(3);
     submit.on("pointerdown", () => this.submitName());
     input.addEventListener("keydown", this.handleInputKey);
     input.addEventListener("input", this.handleInputEdit);
@@ -57,7 +60,7 @@ export class NameEntryScene extends Phaser.Scene {
     this.add.text(480, 444, "ENTER로 확정", {
       fontFamily: "monospace",
       fontSize: "11px",
-      color: "#777665",
+      color: "#b9d3dc",
     }).setOrigin(0.5).setDepth(3);
 
     this.errorText = this.add.text(480, 474, "", {

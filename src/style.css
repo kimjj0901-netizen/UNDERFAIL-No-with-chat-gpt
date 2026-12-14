@@ -49,24 +49,26 @@ body {
   width: min(390px, 68vw);
   padding: 8px 10px 10px;
   border: 0;
-  border-bottom: 2px solid #81745f;
+  border-bottom: 3px solid #e96c59;
   border-radius: 0;
   outline: 2px solid transparent;
-  background: rgba(238, 229, 207, 0.04);
-  color: #343c36;
+  background: rgba(5, 12, 22, 0.78);
+  color: #fff5e9;
   font: 20px "Noto Sans KR", "Malgun Gothic", sans-serif;
   text-align: center;
   letter-spacing: 0;
   box-shadow: none;
   transition: border-color 120ms ease, background-color 120ms ease;
+
+
 }
 
-.underfail-name-input::placeholder { color: #948b78; }
+.underfail-name-input::placeholder { color: #a9bfcb; }
 
 .underfail-name-input:focus {
   outline-color: transparent;
-  border-bottom-color: #a44e43;
-  background: rgba(255, 248, 230, 0.24);
+  border-bottom-color: #ffd36f;
+  background: rgba(26, 48, 68, 0.94);
   box-shadow: none;
 }
 

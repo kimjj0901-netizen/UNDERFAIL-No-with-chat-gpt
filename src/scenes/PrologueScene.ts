@@ -40,54 +40,57 @@ interface OpeningLayout {
 const OPENING_LAYOUTS: OpeningLayout[] = [
   {
     texture: "opening-past-school-pixel",
-    panelX: 56, panelY: 44, panelWidth: 450, panelHeight: 150,
-    panelColor: 0x202b28, panelAlpha: 0.88, strokeColor: 0x697367, strokeAlpha: 0.55,
-    textX: 82, kickerY: 64, bodyY: 112, pageX: 82, pageY: 174,
-    continueX: 480, continueY: 179, wrapWidth: 390,
-    kickerSize: 27, bodySize: 18, kickerColor: "#e8d9b7", bodyColor: "#f0ead9", pageColor: "#b7b9a8",
-    fromX: -4, toX: 0, fromY: 0, toY: 0, fromScale: 2, toScale: 2.015,
+    panelX: 44, panelY: 40, panelWidth: 430, panelHeight: 162,
+    panelColor: 0x17283d, panelAlpha: 0.91, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
+    textX: 68, kickerY: 62, bodyY: 111, pageX: 68, pageY: 185,
+    continueX: 452, continueY: 190, wrapWidth: 376,
+    kickerSize: 27, bodySize: 18, kickerColor: "#ffd36f", bodyColor: "#fff5e9", pageColor: "#b9dce0",
+    fromX: -3, toX: 0, fromY: 0, toY: 0, fromScale: 2, toScale: 2.015,
     duration: 2500, ease: "Sine.Out",
   },
   {
     texture: "opening-past-school-detail-pixel",
-    panelX: 58, panelY: 285, panelWidth: 450, panelHeight: 190,
-    panelColor: 0x29332e, panelAlpha: 0.92, strokeColor: 0x8f8b77, strokeAlpha: 0.6,
-    textX: 84, kickerY: 307, bodyY: 354, pageX: 84, pageY: 439,
-    continueX: 480, continueY: 455, wrapWidth: 398,
-    kickerSize: 24, bodySize: 17, kickerColor: "#ead9b5", bodyColor: "#f0ead8", pageColor: "#c1c1ae",
-    fromX: 7, toX: -3, fromY: 0, toY: 0, fromScale: 2.04, toScale: 2,
+    panelX: 530, panelY: 36, panelWidth: 410, panelHeight: 212,
+    panelColor: 0x25223e, panelAlpha: 0.93, strokeColor: 0xe98a68, strokeAlpha: 0.95,
+    textX: 554, kickerY: 60, bodyY: 108, pageX: 554, pageY: 220,
+    continueX: 916, continueY: 232, wrapWidth: 354,
+    kickerSize: 22, bodySize: 17, kickerColor: "#ffd28a", bodyColor: "#fff2e7", pageColor: "#e6c5b5",
+    fromX: 5, toX: -2, fromY: 0, toY: 0, fromScale: 2.04, toScale: 2,
     duration: 2100, ease: "Sine.InOut",
   },
   {
     texture: "opening-closure-pixel",
     panelX: 38, panelY: 382, panelWidth: 884, panelHeight: 136,
-    panelColor: 0x1c2524, panelAlpha: 0.95, strokeColor: 0xa39a80, strokeAlpha: 0.7,
+    panelColor: 0x111a2b, panelAlpha: 0.96, strokeColor: 0xe96c59, strokeAlpha: 1,
     textX: 68, kickerY: 395, bodyY: 438, pageX: 68, pageY: 499,
     continueX: 892, continueY: 502, wrapWidth: 812,
-    kickerSize: 24, bodySize: 16, kickerColor: "#ead9b7", bodyColor: "#f0e8d5", pageColor: "#c7c3b0",
+    kickerSize: 24, bodySize: 16, kickerColor: "#ff8876", bodyColor: "#fff3e8", pageColor: "#d9c3bd",
     fromX: 0, toX: 0, fromY: 5, toY: 0, fromScale: 2.02, toScale: 2,
     duration: 900, ease: "Quad.Out",
   },
   {
     texture: "opening-present-pixel",
-    panelX: 592, panelY: 42, panelWidth: 324, panelHeight: 192,
-    panelColor: 0x29332e, panelAlpha: 0.9, strokeColor: 0x879083, strokeAlpha: 0.6,
-    textX: 618, kickerY: 62, bodyY: 110, pageX: 618, pageY: 200,
-    continueX: 892, continueY: 214, wrapWidth: 278,
-    kickerSize: 21, bodySize: 15, kickerColor: "#eadfca", bodyColor: "#f0eadb", pageColor: "#d0cbb9",
+    panelX: 600, panelY: 42, panelWidth: 320, panelHeight: 204,
+    panelColor: 0x172b43, panelAlpha: 0.94, strokeColor: 0x8ecbd2, strokeAlpha: 0.9,
+    textX: 622, kickerY: 62, bodyY: 108, pageX: 622, pageY: 220,
+    continueX: 894, continueY: 229, wrapWidth: 274,
+    kickerSize: 20, bodySize: 15, kickerColor: "#aee1df", bodyColor: "#fff5e9", pageColor: "#c0d9dc",
     fromX: -5, toX: 0, fromY: 0, toY: 0, fromScale: 2, toScale: 2.025,
     duration: 3000, ease: "Sine.InOut",
   },
   {
     texture: "opening-present-detail-pixel",
-    panelX: 42, panelY: 365, panelWidth: 570, panelHeight: 158,
-    panelColor: 0x222c29, panelAlpha: 0.93, strokeColor: 0x879083, strokeAlpha: 0.55,
-    textX: 70, kickerY: 380, bodyY: 426, pageX: 70, pageY: 498,
-    continueX: 586, continueY: 505, wrapWidth: 518,
-    kickerSize: 22, bodySize: 17, kickerColor: "#e8dfcb", bodyColor: "#f0eadb", pageColor: "#c5c4b5",
+    panelX: 42, panelY: 366, panelWidth: 565, panelHeight: 158,
+    panelColor: 0x20223c, panelAlpha: 0.95, strokeColor: 0xe96c59, strokeAlpha: 0.95,
+    textX: 68, kickerY: 380, bodyY: 428, pageX: 68, pageY: 500,
+    continueX: 585, continueY: 506, wrapWidth: 508,
+    kickerSize: 22, bodySize: 17, kickerColor: "#ffb56f", bodyColor: "#fff3e8", pageColor: "#d8c6c0",
     fromX: 0, toX: 5, fromY: 0, toY: 0, fromScale: 2.04, toScale: 2,
     duration: 2200, ease: "Sine.Out",
   },
+
+
+
 ];
 
 export class PrologueScene extends Phaser.Scene {
@@ -165,11 +168,10 @@ export class PrologueScene extends Phaser.Scene {
       .setTexture(layout.texture)
       .setPosition(480 + layout.fromX, 270 + layout.fromY)
       .setScale(layout.fromScale)
-      .setAlpha(0.86);
+      .setAlpha(1);
 
     this.tweens.add({
       targets: this.backdrop,
-      alpha: 1,
       x: 480 + layout.toX,
       y: 270 + layout.toY,
       scale: layout.toScale,

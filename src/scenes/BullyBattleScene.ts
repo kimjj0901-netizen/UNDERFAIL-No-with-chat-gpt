@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 import { GameInput } from "../input/GameInput";
-import { drawEncounterCommandRow, drawEncounterPanel } from "../ui/EncounterMenu";
+import { drawEncounterCommandStrip, drawEncounterPanel } from "../ui/EncounterMenu";
 import { Atmosphere } from "../audio/Atmosphere";
 import { GameSession } from "../state/GameSession";
 
@@ -34,7 +34,7 @@ export class BullyBattleScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.cameras.main.setBackgroundColor("#090e11");
+    this.cameras.main.setBackgroundColor("#050a12");
     this.controls = new GameInput(this);
     this.lastHitAt = -1000;
     this.drawArena();
@@ -65,40 +65,37 @@ export class BullyBattleScene extends Phaser.Scene {
 
   private drawArena(): void {
     this.add.image(480, 270, "opening-flower-field-pixel")
-      .setDisplaySize(960, 540)
-      .setAlpha(0.72);
-    this.add.rectangle(480, 270, 960, 540, 0x07121b, 0.48);
+      .setDisplaySize(960, 540).setAlpha(0.62);
+    this.add.rectangle(480, 270, 960, 540, 0x030711, 0.72);
     const g = this.add.graphics();
-
-    for (let i = 0; i < 22; i += 1) {
-      const x = 35 + i * 43;
-      g.lineStyle(1, 0x6e6152, 0.16);
-      g.lineBetween(x, 70, x + 160, 500);
-    }
-
-    g.fillStyle(0x0b1113, 0.9).fillRect(48, 70, 864, 386);
-    g.lineStyle(2, 0xb8a878, 0.9).strokeRect(48, 70, 864, 386);
-    g.lineStyle(1, 0x56645f, 0.8).strokeRect(58, 80, 844, 366);
-
+    g.fillStyle(0x060b14, 0.98).fillRect(32, 58, 896, 410);
+    g.lineStyle(3, 0xf0f1ec, 0.96).strokeRect(36, 62, 888, 402);
+    g.lineStyle(2, 0xe96c59, 0.94).strokeRect(48, 74, 864, 378);
+    g.fillStyle(0x233c54, 1).fillRect(48, 74, 864, 4);
     this.enemy = this.drawEnemy();
     this.add.text(84, 92, "첫 번째 조우   /   꽃밭", {
       fontFamily: "'Noto Sans KR', sans-serif",
       fontSize: "12px",
-      color: "#d8c9a7",
-      backgroundColor: "#17272a",
+      color: "#fff2e7",
+      backgroundColor: "#17283d",
       padding: { x: 9, y: 5 },
     }).setDepth(10);
   }
 
+
   private drawEnemy(): Phaser.GameObjects.Container {
     const c = this.add.container(480, 188);
-    const aura = this.add.graphics();
-    aura.lineStyle(2, 0xc58d8d, 0.3).strokeCircle(0, 8, 82);
-    aura.lineStyle(1, 0xe5d1a9, 0.23).strokeCircle(0, 8, 98);
+    const frame = this.add.graphics();
+    frame.fillStyle(0x14253a, 0.98).fillRect(-62, -78, 124, 156);
+    frame.lineStyle(2, 0xe96c59, 0.95).strokeRect(-62, -78, 124, 156);
+    frame.fillStyle(0xf0f1ec, 1);
+    frame.fillRect(-62, -78, 18, 3);
+    frame.fillRect(44, 75, 18, 3);
     const portrait = this.add.image(0, 0, "character-bully-pixel").setDisplaySize(84, 126);
-    c.add([aura, portrait]);
+    c.add([frame, portrait]);
     return c;
   }
+
 
   private showIntro(): void {
     this.mode = "intro";
@@ -136,33 +133,30 @@ export class BullyBattleScene extends Phaser.Scene {
     this.message?.destroy();
     this.message = undefined;
     this.clearMenu();
-    const menuPanel = drawEncounterPanel(this, { centerX: 480, centerY: 414, width: 874, height: 158, depth: 28 });
-    const items = [
-      { label: "FIGHT", subtitle: "밀어내기" },
-      { label: "ACT", subtitle: "상황 살피기" },
-      { label: "ITEM", subtitle: "소지품" },
-      { label: "MERCY", subtitle: "물러나기" },
-    ];
-    this.menuObjects.push(...drawEncounterCommandRow(
+    this.menuObjects.push(...drawEncounterCommandStrip(
       this,
-      items,
+      [
+        { label: "FIGHT", subtitle: "밀어내기" },
+        { label: "ACT", subtitle: "상황 살피기" },
+        { label: "ITEM", subtitle: "소지품" },
+        { label: "MERCY", subtitle: "물러나기" },
+      ],
       this.menuIndex,
       (index) => {
         this.menuIndex = index;
         this.confirmMenu();
       },
-      { centerX: 480, centerY: 460, cardWidth: 184, cardHeight: 58, gap: 36, depth: 29 },
+      { centerX: 480, centerY: 460, width: 874, height: 64, depth: 29 },
     ));
-    this.menuObjects.push(menuPanel);
-
     this.message = this.add.text(84, 330, this.getMenuDescription(), {
       fontFamily: '"Noto Sans KR", "Malgun Gothic", sans-serif',
       fontSize: "16px",
-      color: "#e7dfcc",
+      color: "#f3eee6",
       wordWrap: { width: 790 },
       lineSpacing: 7,
     }).setDepth(30);
   }
+
 
   private menuObjects: Phaser.GameObjects.GameObject[] = [];
 
