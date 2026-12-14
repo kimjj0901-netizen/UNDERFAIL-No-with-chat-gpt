@@ -24,7 +24,7 @@ export class FlowerFieldScene extends Phaser.Scene {
     this.add.rectangle(480, 270, 960, 540, 0x091621, 0.12);
 
     this.player = this.add.image(302, 397, "character-player")
-      .setDisplaySize(66, 99)
+      .setDisplaySize(60, 96)
       .setAngle(70)
       .setDepth(12);
     this.tweens.add({

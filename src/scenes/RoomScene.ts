@@ -60,7 +60,7 @@ export class RoomScene extends Phaser.Scene {
       { id: "door", label: "교육복지실 안쪽 문", x: 480, y: 88, radius: 72 },
     ];
 
-    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(43, 65).setDepth(20);
+    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(40, 64).setDepth(20);
     this.drawPlayer();
     this.drawHud();
 

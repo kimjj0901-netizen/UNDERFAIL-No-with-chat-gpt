@@ -39,7 +39,7 @@ export class GeneralClassroomScene extends Phaser.Scene {
       { id: "return", label: "교육복지실 쪽으로 돌아가기", x: 86, y: 438, radius: 76 },
       { id: "homeEconomics", label: "가정실로 들어가기", x: 874, y: 438, radius: 82 },
     ];
-    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(42, 63).setDepth(24);
+    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(40, 64).setDepth(24);
     this.prompt = this.add.text(480, 480, "", {
       fontFamily: "'Noto Sans KR', sans-serif",
       fontSize: "13px",
