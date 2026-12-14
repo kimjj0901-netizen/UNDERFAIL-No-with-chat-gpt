@@ -27,6 +27,7 @@ const config: Phaser.Types.Core.GameConfig = {
   width: 960,
   height: 540,
   backgroundColor: "#10151b",
+  render: { pixelArt: true },
   dom: { createContainer: true },
   scene: [
     BootScene,

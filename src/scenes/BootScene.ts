@@ -1,4 +1,5 @@
 import Phaser from "phaser";
+import { createPixelPlayerTexture, createPixelTitleTexture } from "../art/PixelArt";
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -7,13 +8,11 @@ export class BootScene extends Phaser.Scene {
 
   preload(): void {
     // Shared original SVG assets are loaded once and reused by later Scenes.
-    this.load.svg("title-art", "/assets/title/title_art.svg", { width: 960, height: 540 });
     this.load.svg("opening-past-school", "/assets/opening/past_school.svg", { width: 960, height: 540 });
     this.load.svg("opening-closure", "/assets/opening/closure_document.svg", { width: 960, height: 540 });
     this.load.svg("opening-present", "/assets/opening/present_school.svg", { width: 960, height: 540 });
     this.load.svg("opening-flower-field", "/assets/opening/flower_field.svg", { width: 960, height: 540 });
 
-    this.load.svg("character-player", "/assets/characters/player_student.svg", { width: 120, height: 180 });
     this.load.svg("character-bully", "/assets/characters/bully_student.svg", { width: 180, height: 240 });
     this.load.svg("character-domitoriell", "/assets/characters/domitoriell_teacher.svg", { width: 190, height: 260 });
     this.load.svg("character-proggithub", "/assets/characters/proggithub.svg", { width: 120, height: 150 });
@@ -51,6 +50,8 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
+    createPixelTitleTexture(this);
+    createPixelPlayerTexture(this);
     this.scene.start("TitleScene");
   }
 }
