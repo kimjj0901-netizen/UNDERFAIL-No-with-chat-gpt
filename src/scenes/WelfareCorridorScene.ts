@@ -205,7 +205,7 @@ export class WelfareCorridorScene extends Phaser.Scene {
 
     const snackSign = this.add.graphics().setDepth(11);
     snackSign.fillStyle(0x142823, 0.94).fillRoundedRect(300, 126, 122, 58, 8);
-    snackSign.lineStyle(2, 0xbba477, 0.9).strokeRoundedRect(300, 126, 122, 58, 8);
+    snackSign.lineStyle(2, 0xd6d2c8, 1).strokeRect(300, 126, 122, 58);
     this.add.text(361, 143, "간식 코너", {
       fontFamily: "'Noto Serif KR', serif",
       fontSize: "13px",

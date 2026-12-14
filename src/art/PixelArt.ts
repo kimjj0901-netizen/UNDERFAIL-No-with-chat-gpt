@@ -197,3 +197,171 @@ export function createPixelPlayerLyingTexture(scene: Phaser.Scene): void {
     rect(28, 8, 3, 4, "#25292c");
   });
 }
+
+
+function drawWelfareClassroom(context: PixelContext): void {
+  const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  };
+
+  // Room shell and floor.
+  rect(0, 0, 480, 270, "#222a2a");
+  rect(24, 22, 432, 168, "#665d50");
+  rect(27, 25, 426, 162, "#969184");
+  rect(30, 28, 420, 156, "#a8a294");
+  rect(24, 190, 432, 56, "#696e63");
+  rect(27, 193, 426, 50, "#8b887b");
+  rect(24, 187, 432, 4, "#514b42");
+
+  // Wall trim and simple, repeated floor boards.
+  rect(30, 178, 420, 3, "#6e6251");
+  rect(30, 184, 420, 2, "#b5a88b");
+  for (let y = 202; y < 243; y += 10) rect(27, y, 426, 1, "#77776d");
+  for (let x = 48; x < 455; x += 48) rect(x, 194, 1, 49, "#76766c");
+
+  // North entry arch. The room name is not implied by any extra lore.
+  rect(207, 22, 66, 62, "#3f403d");
+  rect(211, 25, 58, 57, "#625546");
+  rect(216, 29, 48, 50, "#8d8270");
+  rect(222, 34, 36, 42, "#4b5553");
+  rect(238, 34, 4, 42, "#b5a889");
+  rect(212, 78, 56, 4, "#4a4339");
+
+  // Windows on the left and right walls.
+  for (const x of [47, 347]) {
+    rect(x - 3, 59, 91, 48, "#494946");
+    rect(x, 62, 85, 42, "#657e83");
+    rect(x + 3, 65, 79, 36, "#9aabad");
+    rect(x + 41, 65, 3, 36, "#5b6f72");
+    rect(x + 3, 82, 79, 3, "#5b6f72");
+    rect(x - 6, 108, 97, 4, "#695e4e");
+  }
+
+  // Bulletin board and a plain classroom notice.
+  rect(143, 70, 84, 34, "#564a3d");
+  rect(146, 73, 78, 28, "#b39b72");
+  rect(151, 78, 31, 18, "#e0d8c4");
+  rect(187, 78, 32, 3, "#666961");
+  rect(187, 84, 26, 2, "#666961");
+  rect(187, 90, 29, 2, "#666961");
+  rect(151, 99, 67, 1, "#78684f");
+  rect(255, 72, 73, 29, "#465a54");
+  rect(260, 77, 63, 19, "#313f3d");
+  rect(264, 82, 48, 2, "#c4b58f");
+  rect(264, 89, 41, 2, "#c4b58f");
+
+  // Puzzle station, aligned with the existing interaction/collision area.
+  rect(207, 117, 71, 44, "#343f3c");
+  rect(210, 120, 65, 38, "#74644f");
+  rect(214, 124, 57, 30, "#4a5b4e");
+  rect(218, 128, 49, 22, "#253b3b");
+  for (const x of [223, 242, 261]) {
+    rect(x, 132, 9, 9, "#b6a17a");
+    rect(x + 2, 134, 5, 5, "#424d43");
+    rect(x + 4, 136, 1, 1, "#e4d8bb");
+  }
+
+  // Desk and cabinet silhouettes for the two student positions.
+  rect(82, 106, 41, 47, "#514638");
+  rect(85, 109, 35, 40, "#8b6d4e");
+  rect(89, 114, 27, 26, "#baa17b");
+  rect(86, 150, 33, 3, "#403a32");
+  rect(342, 110, 44, 47, "#4a443c");
+  rect(345, 113, 38, 41, "#76604a");
+  rect(349, 118, 30, 28, "#a18a6a");
+  rect(347, 154, 34, 3, "#403a32");
+
+  // Shared book shelf and wall phone.
+  rect(44, 184, 59, 26, "#514333");
+  rect(47, 187, 53, 20, "#7c6145");
+  rect(48, 196, 51, 3, "#d0b78d");
+  for (let x = 51; x <= 91; x += 8) rect(x, 188, 4, 7, "#d3c5a3");
+  rect(410, 110, 24, 49, "#444a46");
+  rect(413, 113, 18, 43, "#7d725d");
+  rect(416, 117, 12, 11, "#a5aaa0");
+  rect(417, 133, 3, 3, "#e0d6b9");
+  rect(422, 133, 3, 3, "#e0d6b9");
+  rect(417, 140, 3, 3, "#e0d6b9");
+  rect(422, 140, 3, 3, "#e0d6b9");
+  rect(416, 108, 12, 3, "#3b3e3a");
+}
+
+function drawWelfareCorridor(context: PixelContext): void {
+  const rect = (x: number, y: number, width: number, height: number, color: string): void => {
+    context.fillStyle = color;
+    context.fillRect(x, y, width, height);
+  };
+
+  // Long corridor shell and tiled floor.
+  rect(0, 0, 480, 270, "#323a38");
+  rect(0, 0, 480, 195, "#9b988d");
+  rect(0, 0, 480, 12, "#6a6b65");
+  rect(0, 12, 480, 5, "#c8c1b3");
+  rect(0, 180, 480, 15, "#77766d");
+  rect(0, 195, 480, 75, "#777c72");
+  rect(0, 195, 480, 4, "#d2c6a9");
+  for (let y = 207; y < 270; y += 16) rect(0, y, 480, 1, "#5e6661");
+  for (let x = 0; x < 480; x += 42) rect(x, 199, 1, 71, "#646b65");
+
+  // Three high corridor windows.
+  for (const x of [140, 215, 290]) {
+    rect(x - 2, 39, 68, 60, "#494c49");
+    rect(x + 1, 42, 62, 54, "#70898c");
+    rect(x + 4, 45, 56, 48, "#9eada8");
+    rect(x + 30, 45, 3, 48, "#53696b");
+    rect(x + 4, 67, 56, 3, "#53696b");
+  }
+
+  // Distant arched doorways frame the passage without suggesting a time of day.
+  rect(23, 88, 79, 108, "#4a4741");
+  rect(28, 93, 69, 103, "#6d6557");
+  rect(34, 100, 57, 96, "#4e6261");
+  rect(376, 83, 82, 113, "#4a4741");
+  rect(381, 88, 72, 108, "#6d6557");
+  rect(387, 95, 60, 101, "#4e6261");
+
+  // Bulletin board and hallway noticeboard.
+  rect(128, 121, 91, 43, "#53483c");
+  rect(132, 125, 83, 35, "#ae9b78");
+  rect(137, 130, 31, 24, "#dfd6c3");
+  rect(174, 130, 34, 3, "#63665f");
+  rect(174, 137, 29, 2, "#63665f");
+  rect(174, 144, 32, 2, "#63665f");
+  rect(137, 157, 70, 1, "#77684f");
+
+  // A snack-corner sign and wall-mounted phone, aligned with scene overlays.
+  rect(150, 62, 61, 30, "#403f3a");
+  rect(153, 65, 55, 24, "#6f604b");
+  rect(157, 69, 47, 16, "#3a4743");
+  rect(300, 120, 35, 48, "#454a45");
+  rect(303, 123, 29, 42, "#7f765f");
+  rect(307, 127, 21, 12, "#aab0a2");
+  rect(309, 131, 17, 2, "#64716b");
+  for (const x of [308, 317, 326]) {
+    rect(x, 145, 3, 3, "#d9caa5");
+    rect(x, 153, 3, 3, "#d9caa5");
+  }
+
+  // Side shelf and central pillar match existing scene collision regions.
+  rect(21, 163, 84, 31, "#4b4034");
+  rect(24, 166, 78, 25, "#82694b");
+  rect(25, 178, 76, 3, "#d0b88e");
+  for (let x = 28; x < 99; x += 10) rect(x, 167, 5, 9, "#d6c5a2");
+  rect(226, 122, 27, 73, "#50574e");
+  rect(229, 125, 21, 67, "#8f8771");
+  rect(223, 120, 33, 4, "#5a554b");
+  rect(223, 191, 33, 4, "#5a554b");
+
+  // The blocked right-hand passage is a plain gate, not a magical portal.
+  rect(419, 58, 49, 169, "#48443d");
+  rect(423, 62, 41, 161, "#8a806b");
+  rect(428, 69, 31, 154, "#3c4b47");
+  for (let x = 432; x < 459; x += 9) rect(x, 76, 3, 140, "#a0a08f");
+  rect(424, 217, 40, 6, "#554b40");
+}
+
+export function createPixelWelfareTextures(scene: Phaser.Scene): void {
+  createCanvasTexture(scene, "welfare-classroom", 480, 270, drawWelfareClassroom);
+  createCanvasTexture(scene, "welfare-corridor", 480, 270, drawWelfareCorridor);
+}
