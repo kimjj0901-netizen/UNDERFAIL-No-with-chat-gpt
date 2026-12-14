@@ -185,3 +185,31 @@ npm run build
 - 실제 브라우저 캡처 QA가 없으면 시각 품질은 UNVERIFIED다.
 - 전체 타일셋·방별 팔레트·방향별 캐릭터 애니메이션은 후속 구간이다.
 - 상세 절차: docs/design/PIXEL_ART_PIPELINE.md, docs/design/PIXEL_ART_REBUILD_PLAN.md.
+
+
+## M2L — 픽셀 아트 공간 전환 2차 (2026-12-14)
+
+### 실제 적용
+- src/art/PixelArt.ts에서 직접 그린 480×270 CanvasTexture를 사용한다.
+- 타이틀: 학교 복도 픽셀 배경. 이전 별·달·밤하늘 SVG는 사용하지 않는다.
+- 주인공: 20×32 픽셀 스프라이트. 꽃밭 기상 장면은 별도 32×20 누운 포즈에서 정면 스프라이트로 교차 전환한다.
+- 교육복지실과 연결 복도: welfare-classroom, welfare-corridor 키를 픽셀 배경으로 대체.
+- 가정실과 일반 교실 연결 복도: home-economics-room, classroom-wing-room 키를 픽셀 배경으로 대체.
+- 공통 조우 UI는 단색 직각 프레임으로 바꾸고 기존 명령 입력 및 선택 callback을 유지한다.
+- 주인공 표시 크기는 탐험 Scene 10곳에서 픽셀 원본의 2배 또는 3배 정수 배율에 맞췄다.
+- 기존 논리 해상도 960×540, Scene 이벤트, 상호작용 ID, 충돌 좌표, 전투 로직은 변경하지 않았다.
+
+### 검증
+- GitHub Actions run 49238364764, HEAD ac87d96229ea6541ccac229b4d1402f8ef7d1e3a: completed / success.
+- TypeScript 및 Vite production build: PASS.
+- Node test suite: 41 tests / 41 pass / 0 fail.
+- 실제 브라우저 플레이·캡처·화면 크기별 시각 QA: UNVERIFIED.
+
+### 아직 남은 시각 전환
+- 꽃밭 배경 및 오프닝 컷신 배경.
+- GeneralClassroomScene의 현재 Graphics 기반 배경.
+- 물이 흐르는 구관의 모든 배경.
+- 도미토리엘, 불리, 파프리카, 프로깃허브, 너드스타블룩 등 주요 캐릭터의 정식 픽셀 시트.
+- 방향별 걷기, 대기, 감정별 표정, 대화 포즈.
+- 모든 Scene의 조사 프롬프트/상태 UI 통일.
+- 실제 브라우저 시각 QA.

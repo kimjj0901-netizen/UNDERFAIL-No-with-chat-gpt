@@ -638,3 +638,29 @@
 - GitHub Actions: 이 커밋 이후 확인 예정.
 - 브라우저 직접 플레이/캡처: 미실행 시 UNVERIFIED로 유지.
 - 나머지 지역 SVG/캐릭터의 전면 교체: 미완료.
+
+
+## 2026-12-14 — 픽셀 아트 공간 전환 2차
+
+### 구현
+- src/art/PixelArt.ts에 학교 실내 배경을 위한 직접 제작 CanvasTexture를 추가했다.
+- 교육복지실, 교육복지실 연결 복도, 가정실, 일반 교실 연결 복도를 480×270 픽셀 원본 배경으로 교체했다.
+- 각 배경의 텍스처 key는 유지해 기존 Scene과 전투 배경 참조를 보존했다.
+- BootScene은 더 이상 해당 방의 SVG를 로드하지 않고, CanvasTexture를 생성한다. SVG 원본 파일은 삭제하지 않았다.
+- HomeEconomicsScene의 실습 표식과 연결문 프레임, ClassroomWingScene의 주요 카드형 장식은 직각 프레임으로 전환했다.
+- FlowerFieldScene의 회전 기상 모션을 별도 누운 픽셀 포즈와 정면 스프라이트의 교차 페이드로 교체했다. 스토리 기능은 유지하고 픽셀 회전 왜곡을 피했다.
+
+### 적용 범위
+- 타이틀·주인공·기상 포즈.
+- 교육복지실 및 복도.
+- 가정실 및 일반 교실 연결 복도.
+- 공통 전투 패널·명령·선택 목록.
+- 10개 탐험 Scene의 주인공 표시 크기 정수 배율 조정.
+
+### 검증
+- 최신 HEAD: ac87d96229ea6541ccac229b4d1402f8ef7d1e3a.
+- GitHub Actions run 49238364764: completed / success.
+- TypeScript/Vite production build: PASS.
+- Node tests: 41/41 PASS.
+- 브라우저 직접 플레이 및 실제 화면 캡처: NOT RUN / UNVERIFIED.
+- 다른 주요 캐릭터와 구관 배경 등 전체 프로젝트의 픽셀 아트 전환은 미완료다.

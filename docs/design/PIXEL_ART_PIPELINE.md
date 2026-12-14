@@ -57,3 +57,21 @@
 - 공통 조우 패널/명령 UI: 1차 전환.
 - 나머지 지역 배경과 캐릭터: 기존 자산 유지, 전환 대기.
 - 실제 브라우저 캡처: 실행 도구가 확보되지 않으면 UNVERIFIED.
+
+
+## 7. 적용된 배경과 캐릭터
+
+createPixelWelfareTextures():
+- welfare-classroom
+- welfare-corridor
+
+createPixelSchoolRoomTextures():
+- home-economics-room
+- classroom-wing-room
+
+createPixelGeneralClassroomTextures()는 아직 구현되지 않았다. GeneralClassroomScene은 기존 Graphics 기반 배경을 사용하므로 전환 대기다.
+
+캐릭터:
+- character-player: 20×32 [PROTOTYPE].
+- character-player-lying: 32×20 [PROTOTYPE].
+- Domitoriell, Bully, Paprika, SANZ, Chamber 등 나머지 캐릭터의 정식 픽셀 시트는 미완료다.

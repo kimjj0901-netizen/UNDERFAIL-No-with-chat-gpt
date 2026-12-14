@@ -85,3 +85,15 @@ UNDERTALE에서 참고하는 것은 낮은 해상도의 표현 방식, 작은 �
 - Phaser 4.2.1 CanvasTexture: https://docs.phaser.io/api-documentation/4.2.1/class/textures-canvastexture
 - Toby Fox, “Game Design Deep Dive: Undertale's action-based RPG battles” (2015-10-30): https://www.gamedeveloper.com/design/game-design-deep-dive-i-undertale-i-action-based-rpg-battles
 - Joel Couture, “Book Excerpt: Heartache and Compassion in Undertale” (2017-08-03): https://www.gamedeveloper.com/design/book-excerpt-heartache-and-compassion-in-i-undertale-i-
+
+
+## 9. 2026-12-14 적용 상태 보충
+
+직접 제작한 480×270 CanvasTexture로 다음 배경을 전환했다.
+- 타이틀: 학교 복도 실내 [PROTOTYPE].
+- 교육복지실.
+- 교육복지실 연결 복도.
+- 가정실.
+- 일반 교실 연결 복도.
+
+주인공은 20×32 정면 스프라이트와 32×20 누운 포즈를 사용한다. 도미토리엘 및 기타 캐릭터, 꽃밭·오프닝·구관 등 나머지 배경은 기존 자산 상태다. 전체 게임이 픽셀 아트로 전환되었다고 간주하지 않는다.

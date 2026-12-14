@@ -90,3 +90,15 @@
 - 기존 SVG는 새 에셋과 사용처 전환을 확인하기 전까지 삭제하지 않는다.
 - 이번 전환에서 실제로 교체한 항목과 아직 SVG인 항목을 구분해 보고한다.
 - UNDERTALE의 제작 원리와 화면 위계만 참고하고 원작의 고유 자산을 복제하지 않는다.
+
+
+## 픽셀 아트 전환 진행 상태 — 2026-12-14
+
+- 타이틀·주인공·주인공 기상 포즈는 직접 만든 CanvasTexture다.
+- 픽셀 배경으로 전환한 곳: 교육복지실, 교육복지실 연결 복도, 가정실, 일반 교실 연결 복도.
+- src/ui/EncounterMenu.ts의 공통 조우 패널·명령·선택 목록은 직각 단색 프레임이다.
+- HomeEconomicsScene와 ClassroomWingScene의 일부 프레임도 정리했다.
+- GeneralClassroomScene, 꽃밭 배경, 구관 배경, 나머지 캐릭터는 아직 전환되지 않았다. 이 상태를 숨기지 말고 PIXEL ART REBUILD PLAN에 기록한다.
+- 기존 SVG는 원본 보존용으로 남긴다. 새 CanvasTexture 키가 해당 Scene에서 실제 사용되는지 확인한 뒤에만 삭제 여부를 검토한다.
+- 최신 시각 기준 커밋 ac87d96229ea6541ccac229b4d1402f8ef7d1e3a의 GitHub Actions run 49238364764: TypeScript/Vite production build PASS, Node tests 41/41 PASS.
+- 실제 브라우저 캡처 QA는 수행하지 않았으므로 UNVERIFIED다.
