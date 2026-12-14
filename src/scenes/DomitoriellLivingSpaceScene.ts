@@ -58,7 +58,7 @@ export class DomitoriellLivingSpaceScene extends Phaser.Scene {
     ];
 
     this.player = this.add.image(this.x, this.y, "character-player")
-      .setDisplaySize(42, 63)
+      .setDisplaySize(40, 64)
       .setDepth(24);
 
     this.status = this.add.text(22, 514, "", {

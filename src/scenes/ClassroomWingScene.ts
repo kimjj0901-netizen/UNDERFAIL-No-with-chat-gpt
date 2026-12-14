@@ -28,7 +28,7 @@ export class ClassroomWingScene extends Phaser.Scene {
   create():void{
     this.add.image(480,270,"classroom-wing-room").setDisplaySize(960,540).setDepth(0);
     this.drawForeground();
-    this.player=this.add.image(this.x,this.y,"character-player").setDisplaySize(42,63).setDepth(24);
+    this.player=this.add.image(this.x,this.y,"character-player").setDisplaySize(40,64).setDepth(24);
     this.prompt=this.add.text(480,493,"",{fontFamily:"'Noto Sans KR', sans-serif",fontSize:"12px",color:"#ead5a7",backgroundColor:"#101c21",padding:{x:10,y:6}}).setOrigin(0.5).setDepth(42);
     this.status=this.add.text(480,72,"",{fontFamily:"monospace",fontSize:"10px",color:"#e4d4b1",backgroundColor:"#223831",padding:{x:8,y:5}}).setOrigin(0.5).setDepth(35);
     this.targets=[

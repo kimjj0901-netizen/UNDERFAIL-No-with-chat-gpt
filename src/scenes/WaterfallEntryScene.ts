@@ -69,7 +69,7 @@ export class WaterfallEntryScene extends Phaser.Scene {
     }
 
     this.player = this.add.image(this.x, this.y, "character-player")
-      .setDisplaySize(42, 63)
+      .setDisplaySize(40, 64)
       .setDepth(28);
     this.prompt = this.add.text(480, 494, "", {
       fontFamily: "'Noto Sans KR', sans-serif",

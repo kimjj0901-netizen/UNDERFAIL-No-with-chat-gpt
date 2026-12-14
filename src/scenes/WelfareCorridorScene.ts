@@ -71,7 +71,7 @@ export class WelfareCorridorScene extends Phaser.Scene {
     this.buildTargets();
 
     this.player = this.add.image(this.x, this.y, "character-player")
-      .setDisplaySize(42, 63)
+      .setDisplaySize(40, 64)
       .setDepth(24);
     this.drawPlayer();
 

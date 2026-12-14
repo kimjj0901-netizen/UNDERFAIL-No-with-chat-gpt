@@ -57,7 +57,7 @@ export class WaterfallContinuationScene extends Phaser.Scene {
     this.add.image(480, 270, this.backgroundKey()).setDisplaySize(960, 540).setDepth(0);
     this.drawEnvironment();
     this.drawStageCharacters();
-    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(40, 60).setDepth(35);
+    this.player = this.add.image(this.x, this.y, "character-player").setDisplaySize(40, 64).setDepth(35);
     this.prompt = this.add.text(480, 500, "", {
       fontFamily: "'Noto Sans KR', sans-serif", fontSize: "12px", color: "#ead5a7",
       backgroundColor: "#101c21", padding: { x: 10, y: 6 },
